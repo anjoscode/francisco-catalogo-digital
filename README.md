@@ -119,22 +119,7 @@ cd C:\Users\anjos\francisco-project\frontend
 npm install
 npm run dev -- --port 3000
 ```
-* Acesse no navegador: `http://localhost:3000`
-
----
-
-## 🔐 Acesso ao Painel Administrativo
-
-Para testar o gerenciamento do catálogo no frontend:
-* **Botão:** Clique no botão superior direito **`⚙️ Admin`**.
-* **E-mail:** `admin@francisco.com`
-* **Senha:** `admin123`
-
-No painel você pode:
-* Cadastrar novos perfumes com foto, descrição e preço;
-* Ativar/desativar produtos ou marcar como destaque;
-* Acompanhar os pedidos gerados e mudar seus status;
-* Alterar o número do WhatsApp da loja onde os pedidos chegam.
+* Acesse no navegador: `http://localhost:3000
 
 ---
 
