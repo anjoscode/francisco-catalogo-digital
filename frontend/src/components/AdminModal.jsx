@@ -14,8 +14,8 @@ function AdminModal({
   const [activeTab, setActiveTab] = useState('products'); // 'products', 'orders', 'settings'
 
   // Login form state
-  const [loginEmail, setLoginEmail] = useState('admin@francisco.com');
-  const [loginPassword, setLoginPassword] = useState('admin123');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
 
   // Products state in admin
@@ -216,11 +216,9 @@ function AdminModal({
                   type="password" 
                   value={loginPassword} 
                   onChange={(e) => setLoginPassword(e.target.value)}
+                  placeholder="Sua senha de administrador"
                   required 
                 />
-              </div>
-              <div className="login-hint">
-                <small>💡 Dica didática de acesso: <code>admin@francisco.com</code> / senha: <code>admin123</code></small>
               </div>
               <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '12px' }}>
                 Entrar no Painel

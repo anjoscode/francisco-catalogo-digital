@@ -12,6 +12,7 @@ const categoriesRoutes = require('./src/routes/categoriesRoutes');
 const productsRoutes = require('./src/routes/productsRoutes');
 const ordersRoutes = require('./src/routes/ordersRoutes');
 const adminRoutes = require('./src/routes/adminRoutes');
+const authRoutes = require('./src/routes/authRoutes');
 
 // Inicialização da aplicação Express
 const app = express();
@@ -22,6 +23,7 @@ app.use(cors()); // Permite requisições do frontend React
 app.use(express.json()); // Permite ler o corpo das requisições em formato JSON
 
 // Rotas da API REST
+app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/products', productsRoutes);
 app.use('/api/orders', ordersRoutes);

@@ -1,5 +1,5 @@
 // src/components/OrderDrawer.jsx
-// Slide-over Drawer lateral: "Meu Pedido" + Envio direto para o WhatsApp
+// Slide-over Drawer lateral: "Meu Pedido" + Logística de Entrega + Formas de Pagamento + WhatsApp
 import React, { useState, useEffect } from 'react';
 import {
   buildWhatsappLink,
@@ -15,12 +15,31 @@ function OrderDrawer({
   onUpdateQuantity,
   onRemoveItem,
   onClearCart,
-  storeSettings
+  storeSettings,
+  currentUser = null,
+  onShowToast = null,
 }) {
-  const [customerName, setCustomerName] = useState('');
+  // Estados do formulário de logística presencial
+  const [customerName, setCustomerName] = useState(() => currentUser?.name || '');
+  const [deliveryAddress, setDeliveryAddress] = useState(() => currentUser?.address || '');
+  const [paymentMethod, setPaymentMethod] = useState('pix'); // 'pix', 'card', 'cash'
+  const [changeFor, setChangeFor] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
+
+  // Estados de controle e validação visual
+  const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderSuccess, setOrderSuccess] = useState(null);
+
+  // Sincroniza dados se currentUser mudar
+  useEffect(() => {
+    if (currentUser?.name && !customerName) {
+      setCustomerName(currentUser.name);
+    }
+    if (currentUser?.address && !deliveryAddress) {
+      setDeliveryAddress(currentUser.address);
+    }
+  }, [currentUser, customerName, deliveryAddress]);
 
   // Fecha o drawer com a tecla ESC
   useEffect(() => {
@@ -58,19 +77,57 @@ function OrderDrawer({
 
   const whatsappNumber = resolveWhatsappNumber(storeSettings);
 
+  // Validação estrita dos campos obrigatórios
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!customerName.trim()) {
+      newErrors.name = 'Informe seu nome completo para identificação.';
+    }
+
+    if (!deliveryAddress.trim()) {
+      newErrors.address = 'Informe o endereço completo (Rua, Número, Bairro e Ponto de Referência).';
+    } else if (deliveryAddress.trim().length < 10) {
+      newErrors.address = 'Por favor, detalhe melhor o endereço de entrega presencial.';
+    }
+
+    if (!paymentMethod) {
+      newErrors.payment = 'Selecione uma forma de pagamento obrigatória.';
+    }
+
+    if (paymentMethod === 'cash') {
+      if (!changeFor.trim()) {
+        newErrors.change = 'Indique se precisa de troco e para quanto (ex: R$ 100 ou Não preciso).';
+      }
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleCheckout = async (e) => {
     e.preventDefault();
     if (cartItems.length === 0) return;
 
-    if (!customerName.trim()) {
-      alert('Por favor, informe seu nome para que possamos identificá-lo no atendimento.');
+    if (!validateForm()) {
+      if (onShowToast) {
+        onShowToast('Preencha os campos obrigatórios destacados para entrega e pagamento.', 'error');
+      }
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      // 1. Tenta registrar o pedido na API existente
+      // Descrição formatada da forma de pagamento
+      let paymentDesc = '🟢 PIX (Pagamento na entrega ou chave direta)';
+      if (paymentMethod === 'card') {
+        paymentDesc = '💳 Cartão de Crédito / Débito na Entrega (Levar maquininha)';
+      } else if (paymentMethod === 'cash') {
+        paymentDesc = `💵 Dinheiro na Entrega (Troco para: ${changeFor.trim()})`;
+      }
+
+      // 1. Tenta registrar o pedido na API Node.js/Express
       let whatsappTargetUrl = null;
       let orderIdCreated = null;
 
@@ -80,8 +137,11 @@ function OrderDrawer({
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             customer_name: customerName.trim(),
-            customer_phone: 'A confirmar no WhatsApp',
-            delivery_address: orderNotes.trim() || 'A combinar no WhatsApp',
+            customer_phone: currentUser?.phone || 'A confirmar no WhatsApp',
+            delivery_address: deliveryAddress.trim(),
+            payment_method: paymentMethod,
+            change_for: paymentMethod === 'cash' ? changeFor.trim() : '',
+            notes: orderNotes.trim(),
             items: pricedItems.map((item) => ({
               product_id: item.id,
               name: item.name,
@@ -100,39 +160,52 @@ function OrderDrawer({
         console.warn('API de pedidos indisponível no momento, usando contingência frontend:', apiErr);
       }
 
-      // 2. Fallback de formatação direta do WhatsApp se a API não estiver conectada
+      // 2. Fallback de formatação direta do WhatsApp se a API não devolver URL
       if (!whatsappTargetUrl) {
         if (!whatsappNumber) {
           alert('O WhatsApp de atendimento ainda não foi configurado. Entre em contato com a loja.');
+          setIsSubmitting(false);
           return;
         }
 
-        let msg = `🌿 *PEDIDO — FRANCISCO PRODUTOS & BEM-ESTAR*\n\n`;
-        msg += `Olá, Francisco! Gostaria de fazer o seguinte pedido:\n\n`;
+        let msg = `🌿 *PEDIDO — FRANCISCO PRODUTOS & BEM-ESTAR* 🌿\n\n`;
+        msg += `Olá, Francisco! Gostaria de confirmar o seguinte pedido para entrega presencial:\n\n`;
 
-        pricedItems.forEach((item) => {
+        msg += `🛍️ *ITENS DO PEDIDO:*\n`;
+        pricedItems.forEach((item, idx) => {
           const subtotal = item.unitPrice * item.quantity;
-          msg += `• ${item.name} (${item.quantity}x ${formatPrice(item.unitPrice)}) = *${formatPrice(subtotal)}*\n`;
+          msg += `${idx + 1}. ${item.name} (${item.quantity}x ${formatPrice(item.unitPrice)}) = *${formatPrice(subtotal)}*\n`;
         });
 
-        msg += `\n💰 *Total do Pedido: ${formatPrice(total)}*\n\n`;
-        msg += `👤 *Nome:* ${customerName.trim()}\n`;
+        msg += `\n💰 *VALOR TOTAL: ${formatPrice(total)}*\n\n`;
+        msg += `👤 *Nome do Cliente:* ${customerName.trim()}\n`;
+        msg += `📍 *Endereço de Entrega:* ${deliveryAddress.trim()}\n`;
+        msg += `💳 *Forma de Pagamento:* ${paymentDesc}\n`;
+
         if (orderNotes.trim()) {
-          msg += `📝 *Observação / Entrega:* ${orderNotes.trim()}\n`;
+          msg += `📝 *Observações do Pedido:* ${orderNotes.trim()}\n`;
         }
-        msg += `\nGostaria de confirmar a disponibilidade e prazo de entrega. ✨`;
+
+        msg += `\nAguardando confirmação para envio presencial! ✨`;
 
         whatsappTargetUrl = buildWhatsappLink(whatsappNumber, msg);
       }
 
-      // 3. Abre a janela do WhatsApp
+      // 3. Abre a conversa no WhatsApp
       window.open(whatsappTargetUrl, '_blank');
 
-      const fallbackId = 'WA-' + cartItems.length;
+      const fallbackId = 'WA-' + Date.now().toString().slice(-4);
       setOrderSuccess({
         id: orderIdCreated || fallbackId,
-        whatsappUrl: whatsappTargetUrl
+        whatsappUrl: whatsappTargetUrl,
+        customerName: customerName.trim(),
+        total: formatPrice(total),
+        payment: paymentDesc
       });
+
+      if (onShowToast) {
+        onShowToast('Pedido gerado com sucesso! Abrindo WhatsApp de atendimento...', 'success');
+      }
 
       onClearCart();
     } catch (err) {
@@ -145,8 +218,13 @@ function OrderDrawer({
 
   return (
     <div className="drawer-overlay" onClick={onClose} aria-label="Fundo do drawer de pedidos">
-      <div className="drawer-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Meu Pedido">
-        
+      <div
+        className="drawer-panel"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Meu Pedido"
+      >
         {/* Topo do Drawer */}
         <div className="drawer-header">
           <div className="drawer-header-title">
@@ -171,9 +249,13 @@ function OrderDrawer({
         {orderSuccess ? (
           <div className="drawer-success-view">
             <div className="success-badge-circle" aria-hidden="true">✓</div>
-            <h3>Pedido Pronto para Envio!</h3>
+            <h3>Pedido Encaminhado com Sucesso!</h3>
+            <p className="success-meta-desc">
+              Pedido <strong>#{orderSuccess.id}</strong> para <strong>{orderSuccess.customerName}</strong>.
+              Valor: <strong>{orderSuccess.total}</strong> ({orderSuccess.payment}).
+            </p>
             <p>
-              Preparamos sua mensagem com todos os itens do pedido e abrimos o WhatsApp de atendimento.
+              Sua mensagem formatada foi enviada ao WhatsApp de atendimento para confirmação de entrega e agendamento.
             </p>
 
             <a
@@ -216,6 +298,9 @@ function OrderDrawer({
                         src={item.image_url || '/images/atlantica-1.jpg'}
                         alt={item.name}
                         className="drawer-item-img"
+                        onError={(e) => {
+                          e.target.src = '/images/atlantica-1.jpg';
+                        }}
                       />
                       <div className="drawer-item-info">
                         <h4 className="drawer-item-title">{item.name}</h4>
@@ -273,33 +358,161 @@ function OrderDrawer({
                   </div>
                 </div>
 
-                {/* Formulário de Identificação e Checkout */}
-                <form className="drawer-form" onSubmit={handleCheckout}>
-                  <div className="drawer-form-field">
-                    <label htmlFor="drawer-name">Seu Nome *</label>
+                {/* Formulário de Logística de Entrega e Checkout */}
+                <form className="drawer-form" onSubmit={handleCheckout} noValidate>
+                  <div className="drawer-form-section-header">
+                    <h4>📦 Dados para Entrega Presencial</h4>
+                    <span className="section-help-text">Campos obrigatórios marcados com *</span>
+                  </div>
+
+                  {/* 1. Nome Obrigatório */}
+                  <div className={`drawer-form-field ${errors.name ? 'field-has-error' : ''}`}>
+                    <label htmlFor="drawer-name">
+                      Seu Nome <span className="label-required">*</span>
+                    </label>
                     <input
                       id="drawer-name"
                       type="text"
                       required
-                      placeholder="Como podemos te chamar?"
+                      placeholder="Nome e Sobrenome para identificação"
                       value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
+                      onChange={(e) => {
+                        setCustomerName(e.target.value);
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: null }));
+                      }}
                     />
+                    {errors.name && <span className="field-error-msg">{errors.name}</span>}
                   </div>
 
+                  {/* 2. Endereço Completo para Entrega Obrigatório */}
+                  <div className={`drawer-form-field ${errors.address ? 'field-has-error' : ''}`}>
+                    <label htmlFor="drawer-address">
+                      Endereço Completo para Entrega <span className="label-required">*</span>
+                    </label>
+                    <textarea
+                      id="drawer-address"
+                      rows="2"
+                      required
+                      placeholder="Rua, Número, Bairro, Complemento e Ponto de Referência"
+                      value={deliveryAddress}
+                      onChange={(e) => {
+                        setDeliveryAddress(e.target.value);
+                        if (errors.address) setErrors((prev) => ({ ...prev, address: null }));
+                      }}
+                    />
+                    {errors.address && <span className="field-error-msg">{errors.address}</span>}
+                  </div>
+
+                  {/* 3. Nova Seção: Forma de Pagamento Obrigatória */}
+                  <div className={`drawer-form-field payment-section ${errors.payment ? 'field-has-error' : ''}`}>
+                    <label>
+                      Forma de Pagamento <span className="label-required">*</span>
+                    </label>
+                    
+                    <div className="payment-options-grid" role="radiogroup" aria-label="Selecione a forma de pagamento">
+                      {/* Opção PIX */}
+                      <label className={`payment-card ${paymentMethod === 'pix' ? 'selected' : ''}`}>
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="pix"
+                          checked={paymentMethod === 'pix'}
+                          onChange={() => {
+                            setPaymentMethod('pix');
+                            if (errors.payment) setErrors((prev) => ({ ...prev, payment: null }));
+                          }}
+                        />
+                        <div className="payment-card-body">
+                          <span className="payment-icon">🟢</span>
+                          <div className="payment-text">
+                            <strong>PIX</strong>
+                            <small>Pagamento na entrega ou chave direta</small>
+                          </div>
+                        </div>
+                      </label>
+
+                      {/* Opção Cartão */}
+                      <label className={`payment-card ${paymentMethod === 'card' ? 'selected' : ''}`}>
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="card"
+                          checked={paymentMethod === 'card'}
+                          onChange={() => {
+                            setPaymentMethod('card');
+                            if (errors.payment) setErrors((prev) => ({ ...prev, payment: null }));
+                          }}
+                        />
+                        <div className="payment-card-body">
+                          <span className="payment-icon">💳</span>
+                          <div className="payment-text">
+                            <strong>Cartão na Entrega</strong>
+                            <small>Entregador levará a maquininha</small>
+                          </div>
+                        </div>
+                      </label>
+
+                      {/* Opção Dinheiro */}
+                      <label className={`payment-card ${paymentMethod === 'cash' ? 'selected' : ''}`}>
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="cash"
+                          checked={paymentMethod === 'cash'}
+                          onChange={() => {
+                            setPaymentMethod('cash');
+                            if (errors.payment) setErrors((prev) => ({ ...prev, payment: null }));
+                          }}
+                        />
+                        <div className="payment-card-body">
+                          <span className="payment-icon">💵</span>
+                          <div className="payment-text">
+                            <strong>Dinheiro na Entrega</strong>
+                            <small>Pagamento presencial em espécie</small>
+                          </div>
+                        </div>
+                      </label>
+                    </div>
+
+                    {errors.payment && <span className="field-error-msg">{errors.payment}</span>}
+
+                    {/* Sub-campo dinâmico de troco se selecionado Dinheiro */}
+                    {paymentMethod === 'cash' && (
+                      <div className={`dynamic-cash-field ${errors.change ? 'field-has-error' : ''}`}>
+                        <label htmlFor="drawer-change">
+                          Precisa de troco para quanto? <span className="label-required">*</span>
+                        </label>
+                        <input
+                          id="drawer-change"
+                          type="text"
+                          required
+                          placeholder="Ex: Troco para R$ 100,00 ou 'Não preciso de troco'"
+                          value={changeFor}
+                          onChange={(e) => {
+                            setChangeFor(e.target.value);
+                            if (errors.change) setErrors((prev) => ({ ...prev, change: null }));
+                          }}
+                        />
+                        {errors.change && <span className="field-error-msg">{errors.change}</span>}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 4. Campo Opcional de Observações */}
                   <div className="drawer-form-field">
                     <label htmlFor="drawer-notes">
-                      Observação / Endereço para entrega <span className="label-optional">(opcional)</span>
+                      Observações do Pedido <span className="label-optional">(opcional)</span>
                     </label>
                     <input
                       id="drawer-notes"
                       type="text"
-                      placeholder="Ex: Bairro, entrega a combinar, presente..."
+                      placeholder="Ex: Horário de preferência, embrulho para presente..."
                       value={orderNotes}
                       onChange={(e) => setOrderNotes(e.target.value)}
                     />
                   </div>
 
+                  {/* Botão de Envio com Validação Visual */}
                   <button
                     type="submit"
                     className="btn-drawer-whatsapp-submit"
@@ -314,15 +527,15 @@ function OrderDrawer({
                       </>
                     )}
                   </button>
+
                   <p className="drawer-disclaimer">
-                    🔒 Você será direcionado para o WhatsApp oficial da Francisco para confirmar disponibilidade e pagamento.
+                    🔒 Você será direcionado para o WhatsApp oficial com a lista completa para confirmação imediata da entrega.
                   </p>
                 </form>
               </>
             )}
           </div>
         )}
-
       </div>
     </div>
   );

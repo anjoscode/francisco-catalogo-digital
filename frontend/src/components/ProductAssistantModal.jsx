@@ -1,6 +1,6 @@
 // src/components/ProductAssistantModal.jsx
-// Assistente Interativo "✨ Encontre o Produto Ideal" — FRANCISCO — Produtos & Bem-Estar
-// Filtra produtos reais do catálogo MySQL/API sem criar dados falsos
+// Assistente Interativo "✨ Consultoria Rápida" — FRANCISCO — Produtos & Bem-Estar
+// Etapa 3 dinâmica por objetivo e filtro ESTRITO de gênero sem falsos positivos
 import React, { useState, useEffect } from 'react';
 
 const STEPS = [
@@ -12,28 +12,28 @@ const STEPS = [
       {
         id: 'perfumaria',
         title: 'Perfumaria Fina',
-        description: 'Fragrâncias marcantes, frascos pocket 15ml e alta fixação',
+        description: 'Fragrâncias marcantes, frascos pocket 15ml e frascos 100ml de alta fixação',
         icon: '🌸',
         categoryMatch: ['perfumes-femininos', 'perfumes-masculinos', 'perfumes']
       },
       {
         id: 'massagem',
         title: 'Alívio Muscular & Massagem',
-        description: 'Geoflex para dores, cansaço físico e recuperação pós-treino',
+        description: 'Geoflex para dores musculares, cansaço físico e recuperação pós-treino',
         icon: '💪',
-        categoryMatch: ['aromaterapia-bem-estar', 'massagem', 'geoflex']
+        categoryMatch: ['massagem-alivio', 'massagem', 'geoflex']
       },
       {
         id: 'saude',
         title: 'Energia, Saúde & Cafés',
-        description: 'Cafés funcionais Marita, ação termogênica e bem-estar',
+        description: 'Cafés funcionais Marita, ação termogênica e bem-estar diário',
         icon: '☕',
-        categoryMatch: ['saude-cafes', 'cafes', 'marita', 'aromaterapia-bem-estar']
+        categoryMatch: ['saude-cafes', 'cafes', 'marita']
       },
       {
         id: 'presente',
         title: 'Presente Especial',
-        description: 'Itens refinados e sofisticados para surpreender alguém',
+        description: 'Itens refinados e sofisticados para surpreender alguém com carinho',
         icon: '🎁',
         categoryMatch: ['all']
       }
@@ -47,14 +47,14 @@ const STEPS = [
       {
         id: 'feminino',
         title: 'Para Ela / Feminino',
-        description: 'Notas florais, envolventes ou delicadas',
+        description: 'Notas florais, refinadas ou sedutoras (estritamente feminino ou unissex)',
         icon: '👗',
         gender: 'fem'
       },
       {
         id: 'masculino',
         title: 'Para Ele / Masculino',
-        description: 'Notas amadeiradas, aromáticas ou vigorosas',
+        description: 'Notas amadeiradas, marcantes ou vigorosas (estritamente masculino ou unissex)',
         icon: '👔',
         gender: 'masc'
       },
@@ -70,39 +70,158 @@ const STEPS = [
   {
     id: 3,
     title: 'Preferência & Estilo',
-    question: 'Qual sensação mais combina com o que procura?',
-    options: [
-      {
-        id: 'marcante',
-        title: 'Marcante & Sofisticado',
-        description: 'Presença notável e alta fixação para momentos marcantes',
-        icon: '🔥',
-        keywords: ['marcante', 'sedutora', 'potente', 'especiarias', 'presença', 'clássicos']
-      },
-      {
-        id: 'refrescante',
-        title: 'Fresco, Leve & Diário',
-        description: 'Sensação de banho tomado, frescor e vitalidade',
-        icon: '🍃',
-        keywords: ['refrescante', 'revigorante', 'dia a dia', 'toque refrescante', 'leve']
-      },
-      {
-        id: 'alivio',
-        title: 'Alívio Muscular & Recuperação',
-        description: 'Ação pós-treino, alívio de dores e relaxamento corporal',
-        icon: '💪',
-        keywords: ['alivia', 'tensões musculares', 'cansaço', 'massagem', 'geoflex']
-      },
-      {
-        id: 'disposicao',
-        title: 'Energia & Disposição',
-        description: 'Foco, aceleração do metabolismo e bem-estar ativo',
-        icon: '⚡',
-        keywords: ['termogênico', 'antioxidante', 'disposição', 'energia', 'café', 'marita']
-      }
-    ]
+    question: 'Qual sensação mais combina com o que procura?'
+    // Opções calculadas dinamicamente com base na Etapa 1
   }
 ];
+
+// ── OPÇÕES DINÂMICAS DA ETAPA 3 CONFORME OBJETIVO DA ETAPA 1 ─────────────────
+const DYNAMIC_STYLE_OPTIONS = {
+  // 1. Perfumaria: opções puramente olfativas
+  perfumaria: [
+    {
+      id: 'marcante',
+      title: 'Marcante & Sofisticado',
+      description: 'Presença notável, acordes amadeirados ou orientais de alta fixação e elegância',
+      icon: '🔥',
+      keywords: ['marcante', 'sedutora', 'potente', 'especiarias', 'presença', 'clássicos', 'amadeirado', 'oriental']
+    },
+    {
+      id: 'refrescante',
+      title: 'Fresco, Leve & Diário',
+      description: 'Sensação de vitalidade e frescor aromático/cítrico para o dia a dia e trabalho',
+      icon: '🍃',
+      keywords: ['refrescante', 'revigorante', 'dia a dia', 'toque refrescante', 'leve', 'fresh', 'fresco', 'cítrico']
+    },
+    {
+      id: 'adocicado',
+      title: 'Adocicado & Envolvente',
+      description: 'Acordes florais refinados, toques sedutores e baunilha delicada e envolvente',
+      icon: '🌸',
+      keywords: ['adocicado', 'envolvente', 'floral', 'sedutora', 'delicada', 'baunilha', 'gourmand', 'suave']
+    }
+  ],
+
+  // 2. Geoflex / Massagem / Bem-Estar: opções corporais/físicas
+  massagem: [
+    {
+      id: 'alivio',
+      title: 'Alívio Muscular & Pós-Treino',
+      description: 'Alívio rápido de fadiga muscular, tensões físicas e recuperação pós-exercício',
+      icon: '💪',
+      keywords: ['alivia', 'tensões musculares', 'cansaço', 'massagem', 'geoflex', 'pós-treino', 'muscular']
+    },
+    {
+      id: 'relaxamento',
+      title: 'Relaxamento & Conforto Articular',
+      description: 'Ação refrescante prolongada, sensação revigorante e relaxamento diário',
+      icon: '🌿',
+      keywords: ['relaxamento', 'conforto', 'revigorante', 'refrescante', 'massagem', 'articular', 'alívio']
+    }
+  ],
+
+  // 3. Cafés Marita / Saúde: benefícios funcionais
+  saude: [
+    {
+      id: 'disposicao',
+      title: 'Energia, Disposição & Foco',
+      description: 'Ação termogênica potente, energia diária e reforço de disposição e foco mental',
+      icon: '⚡',
+      keywords: ['termogênico', 'antioxidante', 'disposição', 'energia', 'café verde', 'verde', '6.0', 'foco']
+    },
+    {
+      id: 'detox',
+      title: 'Detox & Controle de Apetite',
+      description: 'Laranja Moro, Psyllium e Colágeno para saciedade e equilíbrio de medidas',
+      icon: '🥗',
+      keywords: ['moro', 'psyllium', 'saciedade', '3.0', 'apetite', 'detox', 'medidas', 'metabolismo', 'queima']
+    }
+  ],
+
+  // 4. Presente Especial
+  presente: [
+    {
+      id: 'marcante',
+      title: 'Sofisticação Marcante (100ml)',
+      description: 'Eau de Parfum exuberante em frasco grande de 100ml com presença marcante',
+      icon: '🎁',
+      keywords: ['100ml', 'eau de parfum', 'sofisticado', 'marcante', 'luxo', 'frasco grande']
+    },
+    {
+      id: 'pocket',
+      title: 'Praticidade Pocket (15ml)',
+      description: 'Frasco de bolsa prático com alta concentração de essência para levar sempre',
+      icon: '✨',
+      keywords: ['15ml', 'pocket', 'prático', 'colônia', 'dia a dia', 'bolsa']
+    },
+    {
+      id: 'cuidado',
+      title: 'Kit Saúde & Cuidado Corporal',
+      description: 'Presente funcional que alia bem-estar diário, alívio e vitalidade',
+      icon: '🌿',
+      keywords: ['geoflex', 'marita', 'café', 'bem-estar', 'cuidado', 'saúde']
+    }
+  ]
+};
+
+// Funções utilitárias estritas para detecção e isolamento de gênero
+function isProductFeminine(product) {
+  if (!product) return false;
+  if (product.category_id === 1) return true;
+  const cat = (product.category_name || '').toLowerCase();
+  if (cat.includes('feminin')) return true;
+
+  const name = (product.name || '').toLowerCase();
+  const desc = (product.description || '').toLowerCase();
+  const full = `${name} ${desc}`;
+
+  return (
+    full.includes("521 sexy") ||
+    full.includes("royale") ||
+    full.includes("madeleine") ||
+    full.includes("lady million") ||
+    full.includes("amore") ||
+    full.includes("sublime velvet") ||
+    full.includes("feminina") ||
+    full.includes("mulher")
+  );
+}
+
+function isProductMasculine(product) {
+  if (!product) return false;
+  if (product.category_id === 2) return true;
+  const cat = (product.category_name || '').toLowerCase();
+  if (cat.includes('masculin')) return true;
+
+  const name = (product.name || '').toLowerCase();
+  const desc = (product.description || '').toLowerCase();
+  const full = `${name} ${desc}`;
+
+  return (
+    full.includes("imortal") ||
+    full.includes("zeus") ||
+    full.includes("fortune") ||
+    full.includes("phakar") ||
+    full.includes("polo club") ||
+    full.includes("vip men") ||
+    full.includes("racing car") ||
+    full.includes("club for men") ||
+    full.includes("invictus") ||
+    full.includes("sauvage") ||
+    full.includes("champion") ||
+    full.includes("masculina") ||
+    full.includes("homem") ||
+    full.includes("men's") ||
+    full.includes("men ")
+  );
+}
+
+function isPerfume(product) {
+  if (!product) return false;
+  if (product.category_id === 1 || product.category_id === 2) return true;
+  const cat = (product.category_name || '').toLowerCase();
+  return cat.includes('perfume') || (product.name || '').toLowerCase().includes('15ml') || (product.name || '').toLowerCase().includes('100ml');
+}
 
 function ProductAssistantModal({
   isOpen,
@@ -119,7 +238,7 @@ function ProductAssistantModal({
   });
   const [recommendedProducts, setRecommendedProducts] = useState([]);
 
-  // Fecha com ESC
+  // Fecha com tecla ESC
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) onClose();
@@ -133,6 +252,15 @@ function ProductAssistantModal({
   const currentStep = STEPS[currentStepIndex];
   const isFinished = currentStepIndex >= STEPS.length;
 
+  // Retorna as opções corretas para o passo ativo (dinâmicas para Etapa 3)
+  const getActiveOptions = () => {
+    if (currentStepIndex === 2) {
+      const focusKey = answers.focus?.id || 'perfumaria';
+      return DYNAMIC_STYLE_OPTIONS[focusKey] || DYNAMIC_STYLE_OPTIONS.perfumaria;
+    }
+    return currentStep?.options || [];
+  };
+
   const handleSelectOption = (option) => {
     const nextAnswers = { ...answers };
     if (currentStepIndex === 0) nextAnswers.focus = option;
@@ -144,12 +272,15 @@ function ProductAssistantModal({
     if (currentStepIndex < STEPS.length - 1) {
       setCurrentStepIndex((prev) => prev + 1);
     } else {
-      calculateRecommendations(nextAnswers);
+      calculateStrictRecommendations(nextAnswers);
       setCurrentStepIndex(STEPS.length);
     }
   };
 
-  const calculateRecommendations = (selectedAnswers) => {
+  /**
+   * Cálculo com FILTRAGEM ESTRITA por gênero e omissão de incompatibilidades
+   */
+  const calculateStrictRecommendations = (selectedAnswers) => {
     if (!products || products.length === 0) {
       setRecommendedProducts([]);
       return;
@@ -157,82 +288,97 @@ function ProductAssistantModal({
 
     const { focus, target, style } = selectedAnswers;
     const focusId = focus?.id;
-    const targetGender = target?.gender;
+    const targetGender = target?.gender; // 'fem', 'masc', 'all'
     const styleKeywords = style?.keywords || [];
 
-    // Score inteligente baseado nos dados reais do produto
-    const scoredList = products.map((prod) => {
-      let score = 0;
-      const catName = (prod.category_name || '').toLowerCase();
-      const pName = (prod.name || '').toLowerCase();
-      const pDesc = (prod.description || '').toLowerCase();
-      const fullText = `${pName} ${pDesc} ${catName}`;
+    // PASSO 1: FILTRAGEM ESTRITA DE CANDIDATOS
+    const strictlyEligibleProducts = products.filter((prod) => {
+      const isFem = isProductFeminine(prod);
+      const isMasc = isProductMasculine(prod);
+      const isPerf = isPerfume(prod);
 
-      // 1. Filtro de Foco
+      // Regra 1: Gênero Estrito
+      if (targetGender === 'masc') {
+        // Se usuário escolheu Masculino, PROÍBE terminantemente qualquer item feminino
+        if (isFem) return false;
+      } else if (targetGender === 'fem') {
+        // Se usuário escolheu Feminino, PROÍBE terminantemente qualquer item masculino
+        if (isMasc) return false;
+      }
+
+      // Regra 2: Foco / Categoria Estrita
       if (focusId === 'perfumaria') {
-        if (catName.includes('perfume') || fullText.includes('colônia') || fullText.includes('deo')) {
-          score += 5;
-        } else {
-          score -= 5;
-        }
+        // Omite categoricamente itens de massagem ou cafés se o objetivo for Perfumaria
+        if (!isPerf) return false;
+
+        // Se for perfumaria e escolheu masculino, DEVE ser perfume masculino
+        if (targetGender === 'masc' && !isMasc) return false;
+        // Se for perfumaria e escolheu feminino, DEVE ser perfume feminino
+        if (targetGender === 'fem' && !isFem) return false;
       } else if (focusId === 'massagem') {
-        if (fullText.includes('geoflex') || fullText.includes('massagem') || fullText.includes('muscular') || catName.includes('bem-estar')) {
-          score += 10;
-        } else {
-          score -= 10;
+        // Omite perfumes e cafés se o foco for alívio muscular/massagem
+        const full = `${prod.name} ${prod.description} ${prod.category_name}`.toLowerCase();
+        if (!full.includes('geoflex') && !full.includes('massagem') && prod.category_id !== 4) {
+          return false;
         }
       } else if (focusId === 'saude') {
-        if (fullText.includes('marita') || fullText.includes('café') || fullText.includes('termogênico') || fullText.includes('saúde')) {
-          score += 10;
-        } else if (catName.includes('bem-estar') || fullText.includes('geoflex')) {
-          score += 3;
-        } else {
-          score -= 5;
+        // Omite perfumes e massagem se o foco for cafés/saúde
+        const full = `${prod.name} ${prod.description} ${prod.category_name}`.toLowerCase();
+        if (!full.includes('marita') && !full.includes('café') && prod.category_id !== 5) {
+          return false;
         }
       } else if (focusId === 'presente') {
-        if (prod.is_featured) score += 3;
-        score += 2;
+        // Presente: respeita o gênero estrito selecionado
+        if (targetGender === 'masc' && isFem) return false;
+        if (targetGender === 'fem' && isMasc) return false;
       }
 
-      // 2. Filtro de Gênero / Destinatário
-      if (targetGender === 'fem') {
-        if (catName.includes('feminino') || fullText.includes('feminina') || fullText.includes('mulher')) {
-          score += 5;
-        } else if (catName.includes('masculino')) {
-          score -= 8;
-        }
-      } else if (targetGender === 'masc') {
-        if (catName.includes('masculino') || fullText.includes('homem') || fullText.includes('men')) {
-          score += 5;
-        } else if (catName.includes('feminino')) {
-          score -= 8;
-        }
-      }
+      return true;
+    });
 
-      // 3. Filtro de Estilo
+    // Se o filtro estrito não encontrou nenhum produto (cenário raro), faz fallback mantendo ESTRITAMENTE o gênero
+    let candidatePool = strictlyEligibleProducts;
+    if (candidatePool.length === 0) {
+      candidatePool = products.filter((prod) => {
+        if (targetGender === 'masc') return !isProductFeminine(prod);
+        if (targetGender === 'fem') return !isProductMasculine(prod);
+        return true;
+      });
+    }
+
+    // PASSO 2: PONTUAÇÃO (SCORE) DENTRO DO POOL ESTRITAMENTE VÁLIDO
+    const scoredList = candidatePool.map((prod) => {
+      let score = 10; // Base score para todos os elegíveis estritos
+      const fullText = `${prod.name} ${prod.description} ${prod.category_name}`.toLowerCase();
+
+      // Afinidade com o estilo escolhido dinamicamente
       styleKeywords.forEach((kw) => {
-        if (fullText.includes(kw)) {
-          score += 3;
+        if (fullText.includes(kw.toLowerCase())) {
+          score += 5;
         }
       });
 
+      // Bônus se o produto for destaque oficial
       if (prod.is_featured) {
-        score += 1;
+        score += 3;
+      }
+
+      // Bônus por correspondência direta de gênero
+      if (targetGender === 'masc' && isProductMasculine(prod)) {
+        score += 5;
+      }
+      if (targetGender === 'fem' && isProductFeminine(prod)) {
+        score += 5;
       }
 
       return { product: prod, score };
     });
 
-    // Ordena pelo maior score e pega os melhores resultados
+    // Ordena pelo maior score
     scoredList.sort((a, b) => b.score - a.score);
-    const validMatches = scoredList.filter((item) => item.score > 0).map((item) => item.product);
 
-    if (validMatches.length > 0) {
-      setRecommendedProducts(validMatches.slice(0, 3));
-    } else {
-      // Fallback gracioso com produtos em destaque do banco
-      setRecommendedProducts(products.slice(0, 2));
-    }
+    const finalRecommendations = scoredList.slice(0, 3).map((item) => item.product);
+    setRecommendedProducts(finalRecommendations);
   };
 
   const handlePrevStep = () => {
@@ -248,7 +394,9 @@ function ProductAssistantModal({
   };
 
   const formatPrice = (val) =>
-    parseFloat(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    parseFloat(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const activeOptions = getActiveOptions();
 
   return (
     <div
@@ -263,7 +411,7 @@ function ProductAssistantModal({
         {/* Cabeçalho do Assistente */}
         <header className="assistant-modal-header">
           <div className="assistant-header-titles">
-            <span className="assistant-badge-pill">✨ Assistente Inteligente</span>
+            <span className="assistant-badge-pill">✨ Consultoria Rápida</span>
             <h2>Encontre o Produto Ideal</h2>
           </div>
           <button
@@ -309,7 +457,7 @@ function ProductAssistantModal({
             <h3 className="assistant-question-text">{currentStep.question}</h3>
             
             <div className="assistant-options-grid">
-              {currentStep.options.map((option) => (
+              {activeOptions.map((option) => (
                 <button
                   key={option.id}
                   type="button"
@@ -341,12 +489,14 @@ function ProductAssistantModal({
           <div className="assistant-results-content">
             <div className="results-intro-banner">
               <span className="results-celebrate-icon">🌟</span>
-              <h3>Seleção Recomendada para Você</h3>
+              <h3>Seleção Recomendada com Precisão</h3>
               <p>
-                Com base no seu perfil (
-                <strong>{answers.focus?.title}</strong> · <strong>{answers.target?.title}</strong>
-                ), separamos os melhores produtos originais disponíveis no catálogo:
+                Perfil selecionado: <strong>{answers.focus?.title}</strong> · Destinatário:{' '}
+                <strong>{answers.target?.title}</strong> · Sensação: <strong>{answers.style?.title}</strong>.
               </p>
+              <span className="results-strict-note">
+                ✓ Recomendações estritamente filtradas de acordo com o destinatário e categorias compatíveis.
+              </span>
             </div>
 
             <div className="assistant-recommendations-list">
@@ -366,8 +516,8 @@ function ProductAssistantModal({
                     <h4 className="rec-card-title">{prod.name}</h4>
                     <p className="rec-card-desc">
                       {prod.description
-                        ? prod.description.length > 85
-                          ? `${prod.description.slice(0, 85)}...`
+                        ? prod.description.length > 90
+                          ? `${prod.description.slice(0, 90)}...`
                           : prod.description
                         : 'Produto original Atlântica Natural.'}
                     </p>
@@ -401,7 +551,7 @@ function ProductAssistantModal({
 
             <div className="assistant-results-actions">
               <button type="button" className="btn-assistant-restart" onClick={handleRestart}>
-                🔄 Refazer Escolha
+                🔄 Refazer Consultoria
               </button>
               <button type="button" className="btn-assistant-finish" onClick={onClose}>
                 Ver Catálogo Completo
@@ -416,4 +566,3 @@ function ProductAssistantModal({
 }
 
 export default ProductAssistantModal;
-

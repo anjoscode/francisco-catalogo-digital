@@ -1,0 +1,18 @@
+// src/routes/authRoutes.js
+// Definição das rotas de autenticação (Cadastro de Clientes, Login e Perfil)
+const express = require('express');
+const router = express.Router();
+const authController = require('../controllers/authController');
+const { verifyToken } = require('../middlewares/authMiddleware');
+
+// POST /api/auth/register -> Cadastro de novos clientes
+router.post('/register', authController.register);
+
+// POST /api/auth/login -> Login unificado (clientes e administradores)
+router.post('/login', authController.login);
+
+// GET /api/auth/me -> Consulta dados do usuário autenticado via JWT
+router.get('/me', verifyToken, authController.getProfile);
+
+module.exports = router;
+

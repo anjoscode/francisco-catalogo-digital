@@ -284,17 +284,97 @@ const initialMockData = {
       created_at: new Date()
     }
   ],
+  users: [
+    {
+      id: 1,
+      name: 'Francisco Gestor',
+      email: 'admin@francisco.com',
+      password_hash: '$2b$10$wT8.kZzK7fP4aV8i7U4WqeR9sN6qVz4mZ6q4y7qKj4U6v8mK4y9Wy',
+      role: 'admin',
+      phone: '5511999999999',
+      address: 'Sede Administrativa Francisco',
+      created_at: new Date('2026-01-10T10:00:00Z')
+    },
+    {
+      id: 2,
+      name: 'Mariana Souza',
+      email: 'mariana@exemplo.com',
+      password_hash: '$2b$10$wT8.kZzK7fP4aV8i7U4WqeR9sN6qVz4mZ6q4y7qKj4U6v8mK4y9Wy',
+      role: 'client',
+      phone: '11987654321',
+      address: 'Rua das Camélias, 240, Apto 32 - Bairro Jardim',
+      created_at: new Date('2026-02-15T14:30:00Z')
+    }
+  ],
   administrators: [
     {
       id: 1,
-      name: 'Francisco Admin',
+      name: 'Francisco Gestor',
       email: 'admin@francisco.com',
       password_hash: '$2b$10$wT8.kZzK7fP4aV8i7U4WqeR9sN6qVz4mZ6q4y7qKj4U6v8mK4y9Wy',
+      role: 'admin',
       created_at: new Date()
     }
   ],
-  orders: [],
-  order_items: [],
+  orders: [
+    {
+      id: 101,
+      customer_name: 'Camila Fernandes',
+      customer_phone: '11987654321',
+      delivery_address: 'Av. Paulista, 1500, Bela Vista - Ponto Ref: Próximo ao MASP',
+      payment_method: 'pix',
+      change_for: '',
+      notes: 'Por favor, embalar com papel de presente elegante.',
+      total_amount: 280.00,
+      status: 'entregue',
+      created_at: new Date(Date.now() - 86400000 * 3)
+    },
+    {
+      id: 102,
+      customer_name: 'Rodrigo Medeiros',
+      customer_phone: '11976543210',
+      delivery_address: 'Rua Augusta, 450, Consolação - Ponto Ref: Portaria 2',
+      payment_method: 'card',
+      change_for: '',
+      notes: 'Levar maquininha com aproximação.',
+      total_amount: 180.00,
+      status: 'confirmado',
+      created_at: new Date(Date.now() - 86400000 * 2)
+    },
+    {
+      id: 103,
+      customer_name: 'Beatriz Vasconcelos',
+      customer_phone: '11965432109',
+      delivery_address: 'Rua Oscar Freire, 820, Jardins',
+      payment_method: 'cash',
+      change_for: '200.00',
+      notes: 'Entregar preferencialmente após as 14h.',
+      total_amount: 135.00,
+      status: 'pendente',
+      created_at: new Date(Date.now() - 86400000 * 1)
+    },
+    {
+      id: 104,
+      customer_name: 'Lucas Antunes',
+      customer_phone: '11954321098',
+      delivery_address: 'Rua Vergueiro, 1200, Vila Mariana',
+      payment_method: 'pix',
+      change_for: '',
+      notes: '',
+      total_amount: 259.98,
+      status: 'preparando',
+      created_at: new Date()
+    }
+  ],
+  order_items: [
+    { id: 1, order_id: 101, product_id: 18, product_name: "Fragrância 521 Sexy's (15ml)", unit_price: 100.00, quantity: 1, category_name: 'Perfumes Femininos' },
+    { id: 2, order_id: 101, product_id: 21, product_name: "Fragrância 521 Sexy's (100ml)", unit_price: 180.00, quantity: 1, category_name: 'Perfumes Femininos' },
+    { id: 3, order_id: 102, product_id: 6, product_name: 'Fortune (100ml)', unit_price: 180.00, quantity: 1, category_name: 'Perfumes Masculinos' },
+    { id: 4, order_id: 103, product_id: 11, product_name: 'Geoflex Massageador Pós-Treino (120g)', unit_price: 35.00, quantity: 1, category_name: 'Massagem & Alívio (Geoflex)' },
+    { id: 5, order_id: 103, product_id: 3, product_name: 'Fortune (15ml)', unit_price: 100.00, quantity: 1, category_name: 'Perfumes Masculinos' },
+    { id: 6, order_id: 104, product_id: 12, product_name: 'Café Marita Moro (135g)', unit_price: 159.98, quantity: 1, category_name: 'Saúde & Cafés (Marita)' },
+    { id: 7, order_id: 104, product_id: 2, product_name: 'Zeus (15ml)', unit_price: 100.00, quantity: 1, category_name: 'Perfumes Masculinos' }
+  ],
   store_settings: {
     id: 1,
     store_name: process.env.STORE_NAME || 'FRANCISCO — Produtos & Bem-Estar',

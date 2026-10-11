@@ -53,8 +53,22 @@ CREATE TABLE products (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ====================================================================
--- 4. TABELA: administrators (Usuários Gestores)
+-- 4. TABELA: users (Autenticação de Clientes e Administradores)
 -- ====================================================================
+CREATE TABLE users (
+  id INT AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin', 'client') NOT NULL DEFAULT 'client',
+  phone VARCHAR(20),
+  address TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT pk_users PRIMARY KEY (id),
+  CONSTRAINT uq_users_email UNIQUE (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Retrocompatibilidade para administradores
 CREATE TABLE administrators (
   id INT AUTO_INCREMENT,
   name VARCHAR(100) NOT NULL,
@@ -72,7 +86,10 @@ CREATE TABLE orders (
   id INT AUTO_INCREMENT,
   customer_name VARCHAR(100) NOT NULL,
   customer_phone VARCHAR(20) NOT NULL,
-  delivery_address TEXT,
+  delivery_address TEXT NOT NULL,
+  payment_method VARCHAR(30) DEFAULT 'pix',
+  change_for VARCHAR(50),
+  notes TEXT,
   total_amount DECIMAL(10, 2) NOT NULL,
   status VARCHAR(20) DEFAULT 'pendente',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

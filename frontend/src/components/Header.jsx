@@ -1,5 +1,6 @@
 // src/components/Header.jsx
 // Cabeçalho Boutique Premium — FRANCISCO — Produtos & Bem-Estar
+// Suporte a Tema Claro/Escuro, autenticação de clientes, navegação administrativa e ações interativas
 import React from 'react';
 
 function Header({
@@ -9,14 +10,28 @@ function Header({
   onOpenOrderDrawer,
   onOpenAssistant,
   onOpenAdmin,
-  storeName
+  storeName,
+  currentUser = null,
+  onOpenAuth = null,
+  onLogout = null,
+  theme = 'light',
+  onToggleTheme = null,
+  onNavigateHome = null
 }) {
+  const firstName = currentUser?.name ? currentUser.name.split(' ')[0] : '';
+  const isAdmin = currentUser?.role === 'admin';
+
   return (
     <header className="header-boutique">
       <div className="header-boutique-inner">
 
-        {/* Marca / Identidade Boutique */}
-        <div className="brand-boutique" title={storeName || 'FRANCISCO — Produtos & Bem-Estar'}>
+        {/* Marca / Identidade Boutique com clique para Home */}
+        <div
+          className="brand-boutique"
+          title={storeName || 'FRANCISCO — Produtos & Bem-Estar'}
+          onClick={onNavigateHome}
+          style={{ cursor: onNavigateHome ? 'pointer' : 'default' }}
+        >
           <div className="brand-logo-mark" aria-hidden="true">
             <span>F</span>
           </div>
@@ -54,19 +69,37 @@ function Header({
         {/* Ações e Navegação */}
         <nav className="header-nav-actions" aria-label="Ações do cabeçalho">
           
-          {/* Assistente Inteligente */}
+          {/* 1. Alternador de Tema (Dark / Light Mode) */}
+          {onToggleTheme && (
+            <button
+              type="button"
+              className="btn-theme-toggle"
+              onClick={onToggleTheme}
+              title={theme === 'dark' ? 'Ativar Modo Claro ☀️' : 'Ativar Modo Escuro 🌙'}
+              aria-label={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+            >
+              <span className="theme-toggle-icon" aria-hidden="true">
+                {theme === 'dark' ? '☀️' : '🌙'}
+              </span>
+              <span className="theme-toggle-label">
+                {theme === 'dark' ? 'Claro' : 'Escuro'}
+              </span>
+            </button>
+          )}
+
+          {/* 2. Assistente Inteligente */}
           <button
             type="button"
             className="btn-header-quiz"
             onClick={onOpenAssistant}
-            title="Encontre o Produto Ideal"
+            title="Consultoria Rápida: Encontre o Produto Ideal"
             aria-label="Abrir assistente de produto ideal"
           >
             <span className="quiz-star-icon" aria-hidden="true">✨</span>
             <span className="quiz-header-text">Encontre o Ideal</span>
           </button>
 
-          {/* Botão Fixo/Destaque Meu Pedido */}
+          {/* 3. Botão Fixo/Destaque Meu Pedido */}
           <button
             type="button"
             className="btn-header-order"
@@ -81,16 +114,72 @@ function Header({
             </span>
           </button>
 
-          {/* Botão Discreto de Gestão */}
-          <button
-            type="button"
-            className="btn-header-admin-subtle"
-            onClick={onOpenAdmin}
-            title="Área Administrativa"
-            aria-label="Abrir painel de gestão"
-          >
-            ⚙️
-          </button>
+          {/* 4. Autenticação: Cliente ou Gestor */}
+          {currentUser ? (
+            <div className="header-user-menu">
+              <div className="user-greeting-box">
+                <span className="user-avatar-circle" aria-hidden="true">
+                  {firstName.charAt(0).toUpperCase()}
+                </span>
+                <div className="user-name-meta">
+                  <span className="user-greeting-name">Olá, {firstName}</span>
+                  <span className={`user-role-badge ${isAdmin ? 'role-admin' : 'role-client'}`}>
+                    {isAdmin ? 'Admin' : 'Cliente'}
+                  </span>
+                </div>
+              </div>
+
+              {isAdmin && (
+                <button
+                  type="button"
+                  className="btn-header-admin-nav"
+                  onClick={onOpenAdmin}
+                  title="Acessar Painel Administrativo (/admin)"
+                >
+                  Painel Gestor ⚙️
+                </button>
+              )}
+
+              {onLogout && (
+                <button
+                  type="button"
+                  className="btn-header-logout"
+                  onClick={onLogout}
+                  title="Encerrar sessão"
+                  aria-label="Sair da conta"
+                >
+                  Sair
+                </button>
+              )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="btn-header-auth"
+              onClick={onOpenAuth}
+              title="Acessar Conta ou Cadastrar-se"
+              aria-label="Acessar conta ou criar cadastro de cliente"
+            >
+              <span className="auth-user-icon" aria-hidden="true">👤</span>
+              <span className="auth-btn-label">Entrar / Cadastrar</span>
+            </button>
+          )}
+
+          {/* 5. Acesso Exclusivo à Gestão via Ícone de Engrenagem (leva para /admin) */}
+          {!isAdmin && (
+            <button
+              type="button"
+              className="btn-header-admin-subtle"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenAdmin();
+              }}
+              title="Acesso Gestor / Área Administrativa (/admin)"
+              aria-label="Abrir painel de gestão"
+            >
+              ⚙️
+            </button>
+          )}
 
         </nav>
 
