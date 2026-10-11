@@ -71,3 +71,53 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================================================
+   AJUSTE DE COR DAS LETRAS E TEXTOS PARA MODO ESCURO (DARK MODE)
+   ===================================================================== */
+
+[data-theme="dark"],
+[data-theme="dark"] body {
+  background-color: #12181b;
+  color: #F3F4F6;
+}
+
+/* Garante letras claras em todos os títulos, parágrafos, textos e links no modo escuro */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] a,
+[data-theme="dark"] li,
+[data-theme="dark"] label,
+[data-theme="dark"] div {
+  color: #E5E7EB;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  color: #FFFFFF !important;
+  background-color: #1F2937;
+  border-color: #374151;
+}
+
+[data-theme="dark"] input::placeholder {
+  color: #9CA3AF !important;
+}
+
+/* Força cor branca no texto do botão "Encontre o Produto Ideal" no Modo Escuro */
+[data-theme="dark"] button,
+[data-theme="dark"] .btn-quiz-teaser,
+[data-theme="dark"] .btn-encontre,
+[data-theme="dark"] [class*="encontre"],
+[data-theme="dark"] [class*="quiz"] {
+  color: #FFFFFF !important;
+}
