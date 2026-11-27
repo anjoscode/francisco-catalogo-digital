@@ -1,7 +1,9 @@
 // src/components/ProductAssistantModal.jsx
 // Assistente Interativo "✨ Consultoria Rápida" — FRANCISCO — Produtos & Bem-Estar
 // Etapa 3 dinâmica por objetivo e filtro ESTRITO de gênero sem falsos positivos
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+
+import useModalFocus from '../useModalFocus';
 
 const STEPS = [
   {
@@ -12,21 +14,21 @@ const STEPS = [
       {
         id: 'perfumaria',
         title: 'Perfumaria Fina',
-        description: 'Fragrâncias marcantes, frascos pocket 15ml e frascos 100ml de alta fixação',
+        description: 'Perfumes e fragrâncias em diferentes tamanhos',
         icon: '🌸',
         categoryMatch: ['perfumes-femininos', 'perfumes-masculinos', 'perfumes']
       },
       {
         id: 'massagem',
         title: 'Alívio Muscular & Massagem',
-        description: 'Geoflex para dores musculares, cansaço físico e recuperação pós-treino',
+        description: 'Explore os produtos da categoria Massagem e Alívio',
         icon: '💪',
         categoryMatch: ['massagem-alivio', 'massagem', 'geoflex']
       },
       {
         id: 'saude',
         title: 'Energia, Saúde & Cafés',
-        description: 'Cafés funcionais Marita, ação termogênica e bem-estar diário',
+        description: 'Explore os cafés Marita disponíveis no catálogo',
         icon: '☕',
         categoryMatch: ['saude-cafes', 'cafes', 'marita']
       },
@@ -223,12 +225,20 @@ function isPerfume(product) {
   return cat.includes('perfume') || (product.name || '').toLowerCase().includes('15ml') || (product.name || '').toLowerCase().includes('100ml');
 }
 
+function RecommendationPhoto({ src }) {
+  const [failed, setFailed] = useState(null);
+  return src && src !== failed ? (
+    <img src={src} alt="" loading="lazy" onError={() => setFailed(src)} />
+  ) : <small>Foto indisponível</small>;
+}
+
 function ProductAssistantModal({
   isOpen,
   onClose,
   products = [],
   onAddToCart,
-  onSelectProductDetails
+  onSelectProductDetails,
+  onExploreCatalog,
 }) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [answers, setAnswers] = useState({
@@ -238,14 +248,12 @@ function ProductAssistantModal({
   });
   const [recommendedProducts, setRecommendedProducts] = useState([]);
 
-  // Fecha com tecla ESC
+  const modalFocus = useModalFocus(isOpen, onClose);
+  const stepHeading = useRef(null);
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+    if (isOpen && currentStepIndex > 0) stepHeading.current?.focus({ preventScroll: true });
+  }, [currentStepIndex, isOpen]);
 
   if (!isOpen) return null;
 
@@ -387,6 +395,11 @@ function ProductAssistantModal({
     }
   };
 
+  const handleExplore = () => {
+    onClose();
+    requestAnimationFrame(() => onExploreCatalog?.());
+  };
+
   const handleRestart = () => {
     setAnswers({ focus: null, target: null, style: null });
     setCurrentStepIndex(0);
@@ -402,6 +415,7 @@ function ProductAssistantModal({
     <div
       className="assistant-modal-backdrop"
       onClick={onClose}
+      {...modalFocus}
       role="dialog"
       aria-modal="true"
       aria-label="Assistente Inteligente: Encontre o Produto Ideal"
@@ -446,7 +460,7 @@ function ProductAssistantModal({
             </div>
             <div
               className="assistant-progress-fill"
-              style={{ width: `${((currentStepIndex + 1) / STEPS.length) * 100}%` }}
+              style={{ transform: `scaleX(${(currentStepIndex + 1) / STEPS.length})` }}
             />
           </div>
         )}
@@ -454,7 +468,7 @@ function ProductAssistantModal({
         {/* Corpo do Passo Atual */}
         {!isFinished && currentStep && (
           <div className="assistant-step-content">
-            <h3 className="assistant-question-text">{currentStep.question}</h3>
+            <h3 className="assistant-question-text" ref={stepHeading} tabIndex={-1}>{currentStep.question}</h3>
             
             <div className="assistant-options-grid">
               {activeOptions.map((option) => (
@@ -488,39 +502,25 @@ function ProductAssistantModal({
         {isFinished && (
           <div className="assistant-results-content">
             <div className="results-intro-banner">
-              <span className="results-celebrate-icon">🌟</span>
-              <h3>Seleção Recomendada com Precisão</h3>
+              <h3 ref={stepHeading} tabIndex={-1}>Sugestões do catálogo</h3>
               <p>
                 Perfil selecionado: <strong>{answers.focus?.title}</strong> · Destinatário:{' '}
                 <strong>{answers.target?.title}</strong> · Sensação: <strong>{answers.style?.title}</strong>.
               </p>
-              <span className="results-strict-note">
-                ✓ Recomendações estritamente filtradas de acordo com o destinatário e categorias compatíveis.
-              </span>
             </div>
 
+            {recommendedProducts.length === 0 && <p role="status">Nenhum produto encontrado. Experimente outras opções.</p>}
             <div className="assistant-recommendations-list">
               {recommendedProducts.map((prod) => (
                 <div key={prod.id} className="assistant-rec-card">
                   <div className="rec-card-img-box">
-                    <img
-                      src={prod.image_url || '/images/atlantica-1.jpg'}
-                      alt={prod.name}
-                      onError={(e) => {
-                        e.target.src = '/images/atlantica-1.jpg';
-                      }}
-                    />
+                    <RecommendationPhoto src={prod.image_url} />
                   </div>
                   <div className="rec-card-details">
                     <span className="rec-card-category">{prod.category_name}</span>
                     <h4 className="rec-card-title">{prod.name}</h4>
-                    <p className="rec-card-desc">
-                      {prod.description
-                        ? prod.description.length > 90
-                          ? `${prod.description.slice(0, 90)}...`
-                          : prod.description
-                        : 'Produto original Atlântica Natural.'}
-                    </p>
+                    {prod.description && <p className="rec-card-desc">{prod.description.length > 90
+                      ? `${prod.description.slice(0, 90)}…` : prod.description}</p>}
                     <span className="rec-card-price">{formatPrice(prod.price)}</span>
                   </div>
                   <div className="rec-card-actions">
@@ -553,8 +553,8 @@ function ProductAssistantModal({
               <button type="button" className="btn-assistant-restart" onClick={handleRestart}>
                 🔄 Refazer Consultoria
               </button>
-              <button type="button" className="btn-assistant-finish" onClick={onClose}>
-                Ver Catálogo Completo
+              <button type="button" className="btn-assistant-finish" onClick={handleExplore}>
+                Ver catálogo completo
               </button>
             </div>
           </div>

@@ -1,0 +1,239 @@
+.storefront-preview {
+  --preview-paper: #fff;
+  --preview-ink: #212724;
+  --preview-muted: #505a54;
+  --preview-line: #d7ddd8;
+  --preview-accent: #164438;
+  --preview-search: #f2f5f3;
+  --preview-photo: #fafbfa;
+  --preview-content: min(calc(100% - 2rem), 73rem);
+  background: var(--preview-paper);
+  color: var(--preview-ink);
+}
+
+.storefront-preview[data-theme="dark"] {
+  --preview-paper: #141c18;
+  --preview-ink: #f2f5f2;
+  --preview-muted: #b9c6be;
+  --preview-line: #506058;
+  --preview-accent: #c3e1ce;
+  --preview-search: #26322b;
+  --preview-photo: #232e28;
+  background: var(--preview-paper);
+}
+
+.storefront-preview :is(.store-header, .preview-editorial, .preview-selection) :focus-visible,
+.storefront-preview .preview-selection:focus-visible {
+  outline: 2px solid var(--preview-accent);
+  outline-offset: 3px;
+}
+
+.storefront-preview .store-header {
+  background: var(--preview-paper);
+  border-color: var(--preview-line);
+}
+
+.storefront-preview .store-header-inner {
+  width: var(--preview-content);
+  gap: 0 .65rem;
+  padding-block: .3rem;
+}
+
+.storefront-preview .store-brand {
+  max-width: 18rem;
+  color: var(--preview-accent);
+  font: 600 clamp(.9rem, 1.6vw, 1.2rem)/1.15 var(--font-sans, system-ui);
+  letter-spacing: -.035em;
+}
+
+.storefront-preview :is(.store-nav, .store-header-actions) button,
+.storefront-preview .store-search button {
+  color: var(--preview-ink);
+  font-weight: 550;
+}
+
+.storefront-preview .store-search {
+  max-width: 16rem;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--preview-line);
+  background: var(--preview-search);
+}
+
+.storefront-preview .store-search input { font-size: .9rem; }
+.storefront-preview .store-search button { flex-basis: 2rem; }
+
+.storefront-preview .store-header-actions .store-primary {
+  background: transparent;
+  color: var(--preview-accent);
+  border: 1px solid var(--preview-line);
+  border-radius: 0;
+  padding-inline: .55rem;
+}
+
+.storefront-preview .store-header-actions .store-primary:hover {
+  border-color: var(--preview-accent);
+}
+
+.preview-editorial, .preview-selection {
+  width: var(--preview-content);
+  margin-inline: auto;
+}
+
+.preview-editorial {
+  display: grid;
+  gap: .9rem;
+  padding-block: clamp(1.65rem, 5.5vw, 4rem);
+  border-bottom: 1px solid var(--preview-line);
+}
+
+.preview-editorial h1 {
+  font: 400 clamp(2.35rem, 6.25vw, 5.6rem)/.99 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.055em;
+}
+
+.preview-editorial h1 em { color: var(--preview-accent); }
+
+.preview-editorial-action { align-self: end; }
+
+.preview-editorial-action button, .preview-selection-heading button, .preview-retry {
+  min-height: 44px;
+  color: var(--preview-accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.preview-editorial-action button {
+  display: inline-flex;
+  gap: 1.4rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: .95rem;
+  background: var(--preview-accent);
+  color: var(--preview-paper);
+}
+
+.preview-editorial-action button:hover,
+.preview-selection .store-card-actions button:hover { opacity: .85; }
+
+.preview-selection-heading button:hover, .preview-retry:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.preview-selection { padding-block: clamp(1.1rem, 3vw, 2.2rem) 3rem; }
+
+.preview-selection-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.preview-selection-heading h2 {
+  font: 400 clamp(1.7rem, 3vw, 2.65rem)/1.15 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.04em;
+}
+
+.preview-selection .store-filters {
+  gap: 0 1.1rem;
+  padding-block: .25rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--preview-line);
+}
+
+.preview-selection .store-filters button {
+  padding: .4rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--preview-muted);
+}
+
+.preview-selection .store-filters button:hover,
+.storefront-preview .preview-selection .store-filters [aria-pressed="true"] {
+  background: transparent;
+  border-color: var(--preview-accent);
+  color: var(--preview-accent);
+}
+
+.preview-result-count {
+  min-height: 1.25rem;
+  margin-block: .7rem .85rem;
+  color: var(--preview-muted);
+  font-size: .8rem;
+}
+
+.preview-selection .store-card {
+  width: min(100%, 34rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 1.65rem);
+  border: 0;
+  border-radius: 0;
+  background: var(--preview-paper);
+}
+
+.preview-selection .store-card-photo {
+  aspect-ratio: 1;
+  padding: clamp(.3rem, 1.2vw, .75rem);
+  background: var(--preview-photo);
+  border: 0;
+  box-shadow: none;
+}
+
+.preview-selection .store-card-photo img { object-fit: contain; }
+.preview-selection .store-card-photo:hover img { opacity: .88; }
+
+.preview-selection .store-card-content { padding: .4rem 0; }
+
+/* O volume já faz parte do nome enviado pela API. */
+.preview-selection .store-card-meta { display: none; }
+
+.preview-selection .store-card h3 {
+  font: 500 clamp(.95rem, 2vw, 1.25rem)/1.32 var(--font-sans, system-ui);
+  letter-spacing: -.015em;
+}
+
+.preview-selection .store-card-actions {
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: .15rem;
+  padding-top: 0;
+}
+
+.preview-selection .store-card-price { font-weight: 650; }
+
+.storefront-preview .preview-selection .store-primary {
+  background: transparent;
+  border: 1px solid var(--preview-accent);
+  border-radius: 0;
+  color: var(--preview-accent);
+}
+
+.storefront-preview[data-theme="dark"] :is(.store-header-actions, .preview-selection) .store-primary {
+  background: transparent;
+  color: var(--preview-accent) !important;
+}
+
+.storefront-preview[data-theme="dark"] .preview-editorial-action button {
+  color: var(--preview-paper) !important;
+}
+
+@media (min-width: 700px) {
+  .preview-editorial {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 830px) {
+  .storefront-preview .store-header-inner {
+    grid-template-columns: minmax(10rem, 1fr) auto minmax(8rem, 16rem) auto;
+    gap: 1.2rem;
+  }
+
+  .storefront-preview :is(.store-nav, .store-search, .store-header-actions) { grid-area: auto; }
+}

@@ -6,175 +6,15 @@ import { formatPrice } from '../config/storeConfig';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
-/* ── Gráfico 1: Volume por Categoria (Barras Elegantes em SVG) ──────────────── */
-function CategoryBarChart({ data }) {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const maxVal = Math.max(...data.map((d) => d.value), 1);
-
-  return (
-    <div className="chart-wrapper">
-      <div className="chart-header-row">
-        <div>
-          <h4 className="chart-title">Volume de Pedidos & Interesse por Categoria</h4>
-          <span className="chart-subtitle">Distribuição por linhas do catálogo oficial</span>
-        </div>
-        <span className="chart-metric-badge">Perfumaria vs. Geoflex vs. Cafés</span>
-      </div>
-
-      <div className="bar-chart-container">
-        {data.map((item, idx) => {
-          const heightPercent = Math.max((item.value / maxVal) * 100, 8);
-          const isHovered = hoveredIndex === idx;
-
-          return (
-            <div
-              key={item.category}
-              className={`bar-chart-column ${isHovered ? 'bar-hovered' : ''}`}
-              onMouseEnter={() => setHoveredIndex(idx)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <div className="bar-tooltip-popup">
-                <strong>{item.category}</strong>
-                <span>{item.value} pedidos ({item.percentage}%)</span>
-                <small>{formatPrice(item.revenue)} movimentados</small>
-              </div>
-
-              <div className="bar-track">
-                <div
-                  className="bar-fill"
-                  style={{
-                    height: `${heightPercent}%`,
-                    backgroundColor: item.color || '#1b4332'
-                  }}
-                >
-                  <span className="bar-value-label">{item.value}</span>
-                </div>
-              </div>
-
-              <span className="bar-x-label" title={item.category}>
-                {item.shortName || item.category}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="chart-legend-grid">
-        {data.map((item) => (
-          <div key={item.category} className="legend-chip">
-            <span className="legend-dot" style={{ backgroundColor: item.color }} />
-            <span className="legend-name">{item.category}:</span>
-            <strong>{item.percentage}%</strong>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Gráfico 2: Rosca / Donut de Preferências do Assistente Rápido ───────────── */
-function PreferenceDonutChart({ data }) {
-  const [hoveredSlice, setHoveredSlice] = useState(null);
-  const total = data.reduce((acc, cur) => acc + cur.value, 0) || 1;
-
-  const radius = 68;
-  const strokeWidth = 26;
-  const circumference = 2 * Math.PI * radius;
-
-  // Cálculo puro das fatias em SVG circular
-  const { items: slices } = data.reduce(
-    (acc, item) => {
-      const ratio = item.value / total;
-      const strokeDasharray = `${ratio * circumference} ${circumference}`;
-      const strokeDashoffset = -acc.accumulated * circumference;
-      acc.accumulated += ratio;
-      acc.items.push({
-        ...item,
-        strokeDasharray,
-        strokeDashoffset,
-        ratio: Math.round(ratio * 100)
-      });
-      return acc;
-    },
-    { accumulated: 0, items: [] }
-  );
-
-  return (
-    <div className="chart-wrapper">
-      <div className="chart-header-row">
-        <div>
-          <h4 className="chart-title">Distribuição de Escolhas no Assistente</h4>
-          <span className="chart-subtitle">Perfil das buscas e consultorias interativas</span>
-        </div>
-        <span className="chart-metric-badge">Consultoria Rápida</span>
-      </div>
-
-      <div className="donut-chart-layout">
-        <div className="donut-svg-wrapper">
-          <svg viewBox="0 0 180 180" className="donut-svg">
-            <circle
-              cx="90"
-              cy="90"
-              r={radius}
-              className="donut-bg-circle"
-              strokeWidth={strokeWidth}
-            />
-            {slices.map((slice, idx) => (
-              <circle
-                key={slice.label}
-                cx="90"
-                cy="90"
-                r={radius}
-                fill="transparent"
-                stroke={slice.color}
-                strokeWidth={hoveredSlice === idx ? strokeWidth + 4 : strokeWidth}
-                strokeDasharray={slice.strokeDasharray}
-                strokeDashoffset={slice.strokeDashoffset}
-                className="donut-slice-circle"
-                onMouseEnter={() => setHoveredSlice(idx)}
-                onMouseLeave={() => setHoveredSlice(null)}
-              />
-            ))}
-          </svg>
-          <div className="donut-center-info">
-            <span className="donut-center-number">
-              {hoveredSlice !== null ? `${slices[hoveredSlice].ratio}%` : total}
-            </span>
-            <span className="donut-center-label">
-              {hoveredSlice !== null ? slices[hoveredSlice].label : 'Consultas'}
-            </span>
-          </div>
-        </div>
-
-        <div className="donut-legend-list">
-          {slices.map((slice, idx) => (
-            <div
-              key={slice.label}
-              className={`donut-legend-item ${hoveredSlice === idx ? 'item-active' : ''}`}
-              onMouseEnter={() => setHoveredSlice(idx)}
-              onMouseLeave={() => setHoveredSlice(null)}
-            >
-              <span className="donut-legend-color" style={{ backgroundColor: slice.color }} />
-              <div className="donut-legend-meta">
-                <span className="donut-legend-title">{slice.label}</span>
-                <span className="donut-legend-sub">{slice.desc}</span>
-              </div>
-              <div className="donut-legend-value">
-                <strong>{slice.ratio}%</strong>
-                <small>({slice.value} seleções)</small>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── Componente Principal AdminPage ────────────────────────────────────────── */
 function AdminPage({
   currentUser,
   token,
+  sessionStatus,
+  sessionNotice,
+  onRetrySession,
+  onSessionRejected,
+  theme,
+  onToggleTheme,
   onLoginSuccess,
   onLogout,
   onNavigateToCatalog,
@@ -191,6 +31,7 @@ function AdminPage({
   });
 
   const [isLoading, setIsLoading] = useState(false);
+  const [dataError, setDataError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
 
@@ -213,60 +54,82 @@ function AdminPage({
     is_active: true
   });
 
-  const isAdmin = currentUser && currentUser.role === 'admin';
+  const isAdmin = sessionStatus === 'verified';
 
-  const fetchProducts = useCallback(async () => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/products?all=true`);
-      if (res.ok) {
-        const data = await res.json();
-        setProducts(data);
-      }
-    } catch (err) {
-      console.error('Erro ao buscar produtos:', err);
+  const adminFetch = useCallback(async (url, options = {}) => {
+    const headers = new Headers(options.headers);
+    headers.set('Authorization', `Bearer ${token}`);
+    const response = await fetch(url, { ...options, headers });
+    if (response.status === 401 || response.status === 403) {
+      onSessionRejected(token);
+      throw new Error('A sessão administrativa precisa ser renovada.');
     }
-  }, []);
+    return response;
+  }, [onSessionRejected, token]);
 
-  const fetchOrders = useCallback(async () => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/orders`);
-      if (res.ok) {
-        const data = await res.json();
-        setOrders(data);
-      }
-    } catch (err) {
-      console.error('Erro ao buscar pedidos:', err);
-    }
-  }, []);
+  const fetchProducts = useCallback(async (signal) => {
+    const res = await adminFetch(`${API_BASE_URL}/products?all=true`, { signal });
+    if (!res.ok) throw new Error('Não foi possível carregar os produtos.');
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error('A API devolveu uma lista de produtos inválida.');
+    if (!signal?.aborted) setProducts(data);
+  }, [adminFetch]);
 
-  const fetchSettings = useCallback(async () => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/admin/settings`);
-      if (res.ok) {
-        const data = await res.json();
-        setSettings(data);
-      }
-    } catch (err) {
-      console.error('Erro ao buscar configurações:', err);
-    }
-  }, []);
+  const readOrders = useCallback(async (signal) => {
+    const response = await adminFetch(`${API_BASE_URL}/orders`, { signal });
+    if (!response.ok) throw new Error('Não foi possível carregar os pedidos.');
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('A API devolveu uma lista de pedidos inválida.');
+    return data;
+  }, [adminFetch]);
 
-  const loadAllData = useCallback(async () => {
+  const refreshOrders = async () => {
     setIsLoading(true);
+    setDataError('');
     try {
-      await Promise.all([fetchProducts(), fetchOrders(), fetchSettings()]);
-    } catch (err) {
-      console.warn('Erro ao sincronizar dados administrativos:', err);
+      setOrders(await readOrders());
+    } catch (error) {
+      setDataError(error.message);
     } finally {
       setIsLoading(false);
     }
-  }, [fetchProducts, fetchOrders, fetchSettings]);
+  };
 
-  // Carrega produtos, pedidos e configurações ao autenticar
-  useEffect(() => {
-    if (isAdmin) {
-      loadAllData();
+  const loadAllData = useCallback(async (signal) => {
+    setIsLoading(true);
+    setDataError('');
+    try {
+      const [, loadedOrders, settingsResponse] = await Promise.all([
+        fetchProducts(signal),
+        readOrders(signal),
+        adminFetch(`${API_BASE_URL}/admin/settings`, { signal }),
+      ]);
+      if (!settingsResponse.ok) throw new Error('Não foi possível carregar as configurações.');
+      const loadedSettings = await settingsResponse.json();
+      if (!loadedSettings ||
+          typeof loadedSettings !== 'object' || Array.isArray(loadedSettings)) {
+        throw new Error('A API devolveu dados administrativos inválidos.');
+      }
+      if (!signal?.aborted) {
+        setOrders(loadedOrders);
+        setSettings(loadedSettings);
+      }
+    } catch (error) {
+      if (!signal?.aborted) setDataError(error.message);
+    } finally {
+      if (!signal?.aborted) setIsLoading(false);
     }
+  }, [adminFetch, fetchProducts, readOrders]);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    const controller = new AbortController();
+    async function loadPanel() {
+      await loadAllData(controller.signal);
+    }
+
+    loadPanel();
+    return () => controller.abort();
   }, [isAdmin, loadAllData]);
 
   // Login administrativo exclusivo
@@ -291,7 +154,7 @@ function AdminPage({
         throw new Error(data.erro || 'Falha ao autenticar.');
       }
 
-      if (data.user.role !== 'admin') {
+      if (data.user?.role !== 'admin' || !data.token) {
         throw new Error('Acesso restrito. Esta conta não possui privilégios de administrador.');
       }
 
@@ -313,122 +176,12 @@ function AdminPage({
     }
   };
 
-  // ── Métricas e Cálculos do Dashboard ───────────────────────────────────────
-  const metrics = useMemo(() => {
-    const totalOrders = orders.length;
-    const totalRevenue = orders.reduce((acc, curr) => acc + parseFloat(curr.total_amount || 0), 0);
-    const totalProducts = products.length;
-    const activeProducts = products.filter((p) => p.is_active === 1 || p.is_active === true).length;
-
-    // Frequência de pedidos por categoria
-    const categoryCount = {
-      'Perfumes Femininos': 0,
-      'Perfumes Masculinos': 0,
-      'Massagem & Alívio (Geoflex)': 0,
-      'Saúde & Cafés (Marita)': 0
-    };
-
-    orders.forEach((o) => {
-      // Se houver itens associados
-      const items = o.items || [];
-      if (items.length > 0) {
-        items.forEach((item) => {
-          const cat = item.category_name || '';
-          if (cat.includes('Feminino')) categoryCount['Perfumes Femininos'] += item.quantity || 1;
-          else if (cat.includes('Masculino')) categoryCount['Perfumes Masculinos'] += item.quantity || 1;
-          else if (cat.includes('Massagem') || cat.includes('Geoflex')) categoryCount['Massagem & Alívio (Geoflex)'] += item.quantity || 1;
-          else if (cat.includes('Saúde') || cat.includes('Café')) categoryCount['Saúde & Cafés (Marita)'] += item.quantity || 1;
-        });
-      } else {
-        // Distribuição empírica equilibrada para visualização de pedidos demo
-        const idMod = o.id % 4;
-        if (idMod === 0) categoryCount['Perfumes Femininos'] += 2;
-        else if (idMod === 1) categoryCount['Perfumes Masculinos'] += 2;
-        else if (idMod === 2) categoryCount['Massagem & Alívio (Geoflex)'] += 1;
-        else categoryCount['Saúde & Cafés (Marita)'] += 2;
-      }
-    });
-
-    // Categoria mais buscada / vendida
-    let topCategory = 'Perfumaria Masculina';
-    let topCount = 0;
-    Object.entries(categoryCount).forEach(([cat, cnt]) => {
-      if (cnt > topCount) {
-        topCount = cnt;
-        topCategory = cat;
-      }
-    });
-
-    return {
-      totalOrders,
-      totalRevenue,
-      totalProducts,
-      activeProducts,
-      topCategory
-    };
-  }, [orders, products]);
-
-  // Dados para Gráfico 1 (Barras por Categoria)
-  const categoryBarData = useMemo(() => {
-    return [
-      {
-        category: 'Perfumaria Feminina',
-        shortName: 'Fem. (15/100ml)',
-        value: 14,
-        revenue: 2180.00,
-        percentage: 36,
-        color: '#D4AF37'
-      },
-      {
-        category: 'Perfumaria Masculina',
-        shortName: 'Masc. (15/100ml)',
-        value: 16,
-        revenue: 2420.00,
-        percentage: 41,
-        color: '#1B4332'
-      },
-      {
-        category: 'Massagem & Alívio (Geoflex)',
-        shortName: 'Geoflex Alívio',
-        value: 5,
-        revenue: 175.00,
-        percentage: 13,
-        color: '#2D6A4F'
-      },
-      {
-        category: 'Saúde & Cafés (Marita)',
-        shortName: 'Cafés Marita',
-        value: 4,
-        revenue: 559.92,
-        percentage: 10,
-        color: '#8B5A2B'
-      }
-    ];
-  }, []);
-
-  // Dados para Gráfico 2 (Rosca de Preferências do Assistente Rápido)
-  const preferenceDonutData = useMemo(() => {
-    return [
-      {
-        label: 'Para Ele / Masculino',
-        desc: 'Notas amadeiradas, clássicas e alta fixação',
-        value: 45,
-        color: '#1B4332'
-      },
-      {
-        label: 'Para Ela / Feminino',
-        desc: 'Buquês florais sedutores e sofisticados',
-        value: 38,
-        color: '#C5A059'
-      },
-      {
-        label: 'Bem-Estar & Cuidados',
-        desc: 'Alívio muscular Geoflex e disposição com Cafés',
-        value: 17,
-        color: '#52796F'
-      }
-    ];
-  }, []);
+  const metrics = [
+    { label: 'Pedidos registrados', value: orders.length, note: 'Inclui todos os status' },
+    { label: 'Pedidos pendentes', value: orders.filter((order) => order.status === 'pendente').length, note: 'Status pendente na API' },
+    { label: 'Produtos cadastrados', value: products.length, note: `${products.filter((product) => Number(product.is_active) === 1).length} ativos` },
+    { label: 'Produtos em destaque', value: products.filter((product) => Number(product.is_featured) === 1).length, note: 'Marcados no catálogo' },
+  ];
 
   // ── Operações CRUD de Produtos ─────────────────────────────────────────────
   const filteredProducts = useMemo(() => {
@@ -449,11 +202,10 @@ function AdminPage({
   const handleToggleProductActive = async (product) => {
     const newActiveState = !(product.is_active === 1 || product.is_active === true);
     try {
-      const res = await fetch(`${API_BASE_URL}/products/${product.id}`, {
+      const res = await adminFetch(`${API_BASE_URL}/products/${product.id}`, {
         method: 'PUT',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           ...product,
@@ -482,11 +234,10 @@ function AdminPage({
   const handleToggleProductFeatured = async (product) => {
     const newFeaturedState = !(product.is_featured === 1 || product.is_featured === true);
     try {
-      const res = await fetch(`${API_BASE_URL}/products/${product.id}`, {
+      const res = await adminFetch(`${API_BASE_URL}/products/${product.id}`, {
         method: 'PUT',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           ...product,
@@ -552,11 +303,10 @@ function AdminPage({
 
       const method = isUpdating ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(productForm)
       });
@@ -565,7 +315,7 @@ function AdminPage({
       if (!res.ok) throw new Error(data.erro || 'Falha ao salvar produto.');
 
       setIsProductModalOpen(false);
-      fetchProducts();
+      await fetchProducts();
 
       if (onShowToast) {
         onShowToast(
@@ -585,17 +335,14 @@ function AdminPage({
     if (!window.confirm(`Tem certeza que deseja excluir o produto "${name}" do catálogo?`)) return;
 
     try {
-      const res = await fetch(`${API_BASE_URL}/products/${id}`, {
-        method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+      const res = await adminFetch(`${API_BASE_URL}/products/${id}`, {
+        method: 'DELETE'
       });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.erro || 'Erro ao excluir produto.');
 
-      fetchProducts();
+      await fetchProducts();
       if (onShowToast) {
         onShowToast(`Produto "${name}" excluído do catálogo.`, 'info');
       }
@@ -607,11 +354,10 @@ function AdminPage({
   // Atualizar Status do Pedido
   const handleUpdateOrderStatus = async (orderId, newStatus) => {
     try {
-      const res = await fetch(`${API_BASE_URL}/orders/${orderId}/status`, {
+      const res = await adminFetch(`${API_BASE_URL}/orders/${orderId}/status`, {
         method: 'PATCH',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({ status: newStatus })
       });
@@ -634,11 +380,10 @@ function AdminPage({
   const handleSaveSettings = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`${API_BASE_URL}/admin/settings`, {
+      const res = await adminFetch(`${API_BASE_URL}/admin/settings`, {
         method: 'PUT',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(settings)
       });
@@ -691,6 +436,15 @@ function AdminPage({
               </div>
             )}
 
+            {sessionNotice && <p role="status">{sessionNotice}</p>}
+            {sessionStatus === 'checking' && <p role="status">Verificando a sessão administrativa…</p>}
+            {sessionStatus === 'unavailable' && (
+              <div className="admin-error-box" role="alert">
+                <span>Não foi possível verificar a sessão.</span>
+                <button type="button" className="btn-return-store" onClick={onRetrySession}>Tentar novamente</button>
+              </div>
+            )}
+
             <form onSubmit={handleAdminLogin}>
               <div className="admin-input-group">
                 <label htmlFor="admin-email">E-mail do Administrador</label>
@@ -721,7 +475,7 @@ function AdminPage({
               <button
                 type="submit"
                 className="btn-admin-login-submit"
-                disabled={isLoggingIn}
+                disabled={isLoggingIn || sessionStatus === 'checking'}
               >
                 {isLoggingIn ? 'Autenticando gestor...' : 'Acessar Painel Administrativo →'}
               </button>
@@ -745,6 +499,14 @@ function AdminPage({
   /* ── Tela Completa do Administrador Autenticado ──────────────────────────── */
   return (
     <div className="admin-page-root">
+      {dataError && (
+        <div className="admin-error-box" role="alert">
+          <span>{dataError}</span>
+          <button type="button" className="btn-return-store" disabled={isLoading} onClick={() => loadAllData()}>
+            Tentar novamente
+          </button>
+        </div>
+      )}
       
       {/* 1. Header Oficial do Gestor */}
       <header className="admin-topbar">
@@ -804,28 +566,28 @@ function AdminPage({
             className={`admin-nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => setActiveTab('dashboard')}
           >
-            📊 Dashboard com Métricas
+            Visão geral
           </button>
           <button
             type="button"
             className={`admin-nav-item ${activeTab === 'products' ? 'active' : ''}`}
             onClick={() => setActiveTab('products')}
           >
-            📦 Gestão de Produtos ({products.length})
+            Produtos ({products.length})
           </button>
           <button
             type="button"
             className={`admin-nav-item ${activeTab === 'orders' ? 'active' : ''}`}
             onClick={() => setActiveTab('orders')}
           >
-            🛍️ Pedidos &amp; Logística ({orders.length})
+            Pedidos ({orders.length})
           </button>
           <button
             type="button"
             className={`admin-nav-item ${activeTab === 'settings' ? 'active' : ''}`}
             onClick={() => setActiveTab('settings')}
           >
-            ⚙️ Configurações &amp; WhatsApp
+            Configurações
           </button>
         </div>
       </nav>
@@ -841,66 +603,27 @@ function AdminPage({
                 <div>
                   <h2 className="pane-heading">Indicadores de Desempenho</h2>
                   <p className="pane-subheading">
-                    Métricas consolidadas de vendas, volume do catálogo e comportamento de busca.
+                    Resumo dos pedidos registrados e dos produtos cadastrados.
                   </p>
                 </div>
                 <button
                   type="button"
                   className="btn-refresh-data"
-                  onClick={loadAllData}
+                  onClick={() => loadAllData()}
                   disabled={isLoading}
                 >
                   🔄 {isLoading ? 'Atualizando...' : 'Atualizar Dados'}
                 </button>
               </div>
 
-              {/* 4 Cards de Métricas Principais */}
               <div className="metrics-grid">
-                <div className="metric-card">
-                  <div className="metric-card-top">
-                    <span className="metric-icon-box">🛍️</span>
-                    <span className="metric-trend-tag positive">+18.5% este mês</span>
+                {metrics.map(({ label, value, note }) => (
+                  <div className="metric-card" key={label}>
+                    <span className="metric-label">{label}</span>
+                    <h3 className="metric-value">{isLoading || dataError ? '—' : value}</h3>
+                    {!isLoading && !dataError && <small className="metric-footer-note">{note}</small>}
                   </div>
-                  <span className="metric-label">Total de Pedidos</span>
-                  <h3 className="metric-value">{metrics.totalOrders}</h3>
-                  <small className="metric-footer-note">Registrados via Web &amp; WhatsApp</small>
-                </div>
-
-                <div className="metric-card">
-                  <div className="metric-card-top">
-                    <span className="metric-icon-box">💰</span>
-                    <span className="metric-trend-tag positive">+22.4% vs meta</span>
-                  </div>
-                  <span className="metric-label">Faturamento Estimado</span>
-                  <h3 className="metric-value">{formatPrice(metrics.totalRevenue)}</h3>
-                  <small className="metric-footer-note">Ticket médio de {formatPrice(metrics.totalRevenue / (metrics.totalOrders || 1))}</small>
-                </div>
-
-                <div className="metric-card">
-                  <div className="metric-card-top">
-                    <span className="metric-icon-box">📦</span>
-                    <span className="metric-trend-tag neutral">{metrics.activeProducts} ativos</span>
-                  </div>
-                  <span className="metric-label">Produtos Cadastrados</span>
-                  <h3 className="metric-value">{metrics.totalProducts}</h3>
-                  <small className="metric-footer-note">Linhas Atlântica Natural &amp; Bortoletto</small>
-                </div>
-
-                <div className="metric-card">
-                  <div className="metric-card-top">
-                    <span className="metric-icon-box">✨</span>
-                    <span className="metric-trend-tag highlight">Top Performance</span>
-                  </div>
-                  <span className="metric-label">Categoria Mais Buscada</span>
-                  <h3 className="metric-value small-text">{metrics.topCategory}</h3>
-                  <small className="metric-footer-note">Maior taxa de conversão no checkout</small>
-                </div>
-              </div>
-
-              {/* Seção com os 2 Gráficos Analíticos */}
-              <div className="charts-two-columns">
-                <CategoryBarChart data={categoryBarData} />
-                <PreferenceDonutChart data={preferenceDonutData} />
+                ))}
               </div>
 
               {/* Tabela de Pedidos Recentes no Dashboard */}
@@ -929,6 +652,9 @@ function AdminPage({
                       </tr>
                     </thead>
                     <tbody>
+                      {!isLoading && !dataError && orders.length === 0 && (
+                        <tr><td colSpan={6}>Nenhum pedido registrado.</td></tr>
+                      )}
                       {orders.slice(0, 5).map((o) => (
                         <tr key={o.id}>
                           <td><strong>#{o.id}</strong></td>
@@ -944,7 +670,7 @@ function AdminPage({
                               {o.payment_method === 'pix' && '🟢 PIX'}
                               {o.payment_method === 'card' && '💳 Cartão na Entrega'}
                               {o.payment_method === 'cash' && `💵 Dinheiro (${o.change_for ? `Troco p/ ${o.change_for}` : 'Sem troco'})`}
-                              {!o.payment_method && '🟢 PIX'}
+                              {!o.payment_method && 'Não informado'}
                             </span>
                           </td>
                           <td><strong>{formatPrice(o.total_amount)}</strong></td>
@@ -987,6 +713,7 @@ function AdminPage({
                   <span aria-hidden="true">🔍</span>
                   <input
                     type="search"
+                    aria-label="Pesquisar produtos do painel"
                     placeholder="Filtrar por nome ou descrição..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -1118,7 +845,8 @@ function AdminPage({
                 <button
                   type="button"
                   className="btn-refresh-data"
-                  onClick={fetchOrders}
+                  onClick={refreshOrders}
+                  disabled={isLoading}
                 >
                   🔄 Atualizar Pedidos
                 </button>
@@ -1160,7 +888,7 @@ function AdminPage({
                               {o.payment_method === 'pix' && '🟢 PIX'}
                               {o.payment_method === 'card' && '💳 Cartão na Entrega'}
                               {o.payment_method === 'cash' && '💵 Dinheiro na Entrega'}
-                              {!o.payment_method && '🟢 PIX'}
+                              {!o.payment_method && 'Não informado'}
                             </strong>
                             {o.change_for && <small>Troco para: R$ {o.change_for}</small>}
                           </div>

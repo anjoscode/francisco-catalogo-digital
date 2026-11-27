@@ -1,7 +1,9 @@
 // src/components/AuthModal.jsx
 // Modal de Autenticação Unificada: Login e Cadastro de Clientes
 // Nenhuma credencial é exposta visualmente na interface
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+
+import useModalFocus from '../useModalFocus';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
@@ -27,19 +29,17 @@ function AuthModal({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Fecha com ESC
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
-  // Limpa estados ao fechar ou trocar modo
-  useEffect(() => {
+  const close = () => {
     setErrorMsg('');
-  }, [mode, isOpen]);
+    onClose();
+  };
+
+  const changeMode = (nextMode) => {
+    setErrorMsg('');
+    setMode(nextMode);
+  };
+
+  const modalFocus = useModalFocus(isOpen, close);
 
   if (!isOpen) return null;
 
@@ -139,7 +139,7 @@ function AuthModal({
   };
 
   return (
-    <div className="auth-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="auth-modal-backdrop" {...modalFocus} onClick={close} role="dialog" aria-modal="true" aria-label="Conta FRANCISCO">
       <div className="auth-modal-card" onClick={(e) => e.stopPropagation()}>
         
         {/* Topo do Modal */}
@@ -151,7 +151,7 @@ function AuthModal({
           <button
             type="button"
             className="btn-auth-close"
-            onClick={onClose}
+            onClick={close}
             aria-label="Fechar janela"
           >
             ✕
@@ -163,14 +163,14 @@ function AuthModal({
           <button
             type="button"
             className={`auth-tab-btn ${mode === 'login' ? 'active' : ''}`}
-            onClick={() => setMode('login')}
+            onClick={() => changeMode('login')}
           >
             Acessar Conta
           </button>
           <button
             type="button"
             className={`auth-tab-btn ${mode === 'register' ? 'active' : ''}`}
-            onClick={() => setMode('register')}
+            onClick={() => changeMode('register')}
           >
             Criar Cadastro de Cliente
           </button>
@@ -189,7 +189,7 @@ function AuthModal({
           <form className="auth-form-content" onSubmit={handleLoginSubmit}>
             <div className="auth-form-intro">
               <h3>Entrar no Sistema</h3>
-              <p>Acesse para acompanhar seus pedidos ou gerenciar o catálogo com sua conta oficial.</p>
+              <p>Use seu e-mail e senha para acessar sua conta.</p>
             </div>
 
             <div className="auth-input-group">
@@ -231,7 +231,7 @@ function AuthModal({
               <button
                 type="button"
                 className="btn-inline-toggle"
-                onClick={() => setMode('register')}
+                onClick={() => changeMode('register')}
               >
                 Cadastre-se gratuitamente
               </button>
@@ -333,7 +333,7 @@ function AuthModal({
               <button
                 type="button"
                 className="btn-inline-toggle"
-                onClick={() => setMode('login')}
+                onClick={() => changeMode('login')}
               >
                 Fazer login
               </button>

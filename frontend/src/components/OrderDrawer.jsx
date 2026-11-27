@@ -1,66 +1,93 @@
-// src/components/OrderDrawer.jsx
-// Slide-over Drawer lateral: "Meu Pedido" + Logística de Entrega + Formas de Pagamento + WhatsApp
-import React, { useState, useEffect } from 'react';
-import {
-  buildWhatsappLink,
-  resolvePrice,
-  resolveWhatsappNumber,
-  formatPrice,
-} from '../config/storeConfig';
+import { useEffect, useRef, useState } from 'react';
+import { buildWhatsappLink, resolvePrice, resolveWhatsappNumber, formatPrice } from '../config/storeConfig';
+import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
+import './OrderDrawer.css';
+
+const paymentOptions = [
+  { value: 'pix', icon: 'pix', title: 'PIX', description: 'Pagamento na entrega ou chave direta' },
+  { value: 'card', icon: 'card', title: 'Cartão na entrega', description: 'Entregador levará a maquininha' },
+  { value: 'cash', icon: 'cash', title: 'Dinheiro na entrega', description: 'Pagamento presencial em espécie' },
+];
+
+function errorAttributes(id, error) {
+  return {
+    'aria-invalid': Boolean(error),
+    'aria-describedby': error ? `${id}-error` : undefined,
+  };
+}
+
+function OrderField({ id, label, icon, error, optional, children }) {
+  return (
+    <div className="order-field">
+      <label htmlFor={id}>
+        {label} {optional
+          ? <span className="order-optional">(opcional)</span>
+          : <span className="order-required" aria-hidden="true">*</span>}
+      </label>
+      <div className="order-input"><StorefrontIcon name={icon} />{children}</div>
+      {error && <p className="order-error" id={`${id}-error`}>{error}</p>}
+    </div>
+  );
+}
 
 function OrderDrawer({
-  isOpen,
-  onClose,
-  cartItems,
-  onUpdateQuantity,
-  onRemoveItem,
-  onClearCart,
-  storeSettings,
-  currentUser = null,
-  onShowToast = null,
+  isOpen, onClose, onExplore, cartItems, onUpdateQuantity, onRemoveItem, onClearCart,
+  storeSettings, currentUser = null, onShowToast,
 }) {
-  // Estados do formulário de logística presencial
-  const [customerName, setCustomerName] = useState(() => currentUser?.name || '');
-  const [deliveryAddress, setDeliveryAddress] = useState(() => currentUser?.address || '');
-  const [paymentMethod, setPaymentMethod] = useState('pix'); // 'pix', 'card', 'cash'
+  const [draftName, setCustomerName] = useState(null);
+  const [draftAddress, setDeliveryAddress] = useState(null);
+  const customerName = draftName ?? currentUser?.name ?? '';
+  const deliveryAddress = draftAddress ?? currentUser?.address ?? '';
+  const [paymentMethod, setPaymentMethod] = useState('pix');
   const [changeFor, setChangeFor] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
-
-  // Estados de controle e validação visual
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [orderSuccess, setOrderSuccess] = useState(null);
+  const [preparedMessage, setPreparedMessage] = useState(null);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const submitting = useRef(false);
 
-  // Sincroniza dados se currentUser mudar
   useEffect(() => {
-    if (currentUser?.name && !customerName) {
-      setCustomerName(currentUser.name);
-    }
-    if (currentUser?.address && !deliveryAddress) {
-      setDeliveryAddress(currentUser.address);
-    }
-  }, [currentUser, customerName, deliveryAddress]);
-
-  // Fecha o drawer com a tecla ESC
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) onClose();
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    const opener = document.activeElement;
+    const priorOverflow = document.body.style.overflow;
+    const viewport = window.visualViewport;
+    const updateViewport = () => {
+      if (viewport && viewport.scale === 1) {
+        dialog.style.setProperty('--order-height', `${Math.round(viewport.height)}px`);
+      } else {
+        dialog.style.removeProperty('--order-height');
+      }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
 
-  // Bloqueia scroll do body quando o drawer estiver aberto
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = 'hidden';
+    dialog.showModal();
+    closeRef.current?.focus({ preventScroll: true });
+    updateViewport();
+    viewport?.addEventListener('resize', updateViewport);
+
     return () => {
-      document.body.style.overflow = '';
+      viewport?.removeEventListener('resize', updateViewport);
+      dialog.close();
+      document.body.style.overflow = priorOverflow;
+      opener?.focus({ preventScroll: true });
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen && !dialogRef.current.contains(document.activeElement)) {
+      const action = dialogRef.current.querySelector('.order-empty .order-primary');
+      (action || closeRef.current)?.focus({ preventScroll: true });
+    }
+  }, [isOpen, cartItems.length, preparedMessage]);
+
+  const updateField = (setter, field, value) => {
+    setter(value);
+    if (errors[field]) setErrors((previous) => ({ ...previous, [field]: null }));
+  };
 
   if (!isOpen) return null;
 
@@ -102,12 +129,19 @@ function OrderDrawer({
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const firstError = Object.keys(newErrors)[0];
+    if (firstError) {
+      const field = document.getElementById(`drawer-${firstError === 'payment' ? 'pix' : firstError}`);
+      field?.focus();
+      field?.scrollIntoView({ block: 'nearest' });
+    }
+    return !firstError;
   };
 
   const handleCheckout = async (e) => {
     e.preventDefault();
-    if (cartItems.length === 0) return;
+    if (!cartItems.length || submitting.current || !whatsappNumber) return;
+    setSubmitError('');
 
     if (!validateForm()) {
       if (onShowToast) {
@@ -116,6 +150,7 @@ function OrderDrawer({
       return;
     }
 
+    submitting.current = true;
     setIsSubmitting(true);
 
     try {
@@ -129,7 +164,6 @@ function OrderDrawer({
 
       // 1. Tenta registrar o pedido na API Node.js/Express
       let whatsappTargetUrl = null;
-      let orderIdCreated = null;
 
       try {
         const response = await fetch('http://localhost:5000/api/orders', {
@@ -153,7 +187,6 @@ function OrderDrawer({
 
         if (response.ok) {
           const data = await response.json();
-          orderIdCreated = data.order_id;
           whatsappTargetUrl = data.whatsapp_url;
         }
       } catch (apiErr) {
@@ -162,12 +195,6 @@ function OrderDrawer({
 
       // 2. Fallback de formatação direta do WhatsApp se a API não devolver URL
       if (!whatsappTargetUrl) {
-        if (!whatsappNumber) {
-          alert('O WhatsApp de atendimento ainda não foi configurado. Entre em contato com a loja.');
-          setIsSubmitting(false);
-          return;
-        }
-
         let msg = `🌿 *PEDIDO — FRANCISCO PRODUTOS & BEM-ESTAR* 🌿\n\n`;
         msg += `Olá, Francisco! Gostaria de confirmar o seguinte pedido para entrega presencial:\n\n`;
 
@@ -194,350 +221,172 @@ function OrderDrawer({
       // 3. Abre a conversa no WhatsApp
       window.open(whatsappTargetUrl, '_blank');
 
-      const fallbackId = 'WA-' + Date.now().toString().slice(-4);
-      setOrderSuccess({
-        id: orderIdCreated || fallbackId,
-        whatsappUrl: whatsappTargetUrl,
-        customerName: customerName.trim(),
-        total: formatPrice(total),
-        payment: paymentDesc
-      });
-
-      if (onShowToast) {
-        onShowToast('Pedido gerado com sucesso! Abrindo WhatsApp de atendimento...', 'success');
-      }
+      setPreparedMessage({ whatsappUrl: whatsappTargetUrl });
+      onShowToast?.('Mensagem preparada para o WhatsApp. Confira a conversa antes de enviar.', 'info');
 
       onClearCart();
     } catch (err) {
       console.error('Erro ao finalizar pedido:', err);
-      alert('Não foi possível iniciar o atendimento. Tente novamente.');
+      setSubmitError('Não foi possível preparar a mensagem. Tente novamente.');
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };
 
+  const selectedCount = pricedItems.reduce((count, item) => count + item.quantity, 0);
+  const messageReady = !selectedCount && preparedMessage;
+  const totalLabel = formatPrice(total);
+  const explore = () => {
+    setPreparedMessage(null);
+    onClose();
+    requestAnimationFrame(() => onExplore?.());
+  };
+
   return (
-    <div className="drawer-overlay" onClick={onClose} aria-label="Fundo do drawer de pedidos">
-      <div
-        className="drawer-panel"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Meu Pedido"
-      >
-        {/* Topo do Drawer */}
-        <div className="drawer-header">
-          <div className="drawer-header-title">
-            <span className="drawer-icon" aria-hidden="true">🛍️</span>
+    <dialog
+      ref={dialogRef}
+      className="order-drawer"
+      aria-labelledby="order-drawer-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <div className="order-panel">
+        <header className="order-header">
+          <div className="order-brand" aria-label={storeSettings?.store_name || 'FRANCISCO'}>
+            <StorefrontMark />
+            <span>FRANCISCO</span>
+            <small>Produtos & Bem-Estar</small>
+          </div>
+          <div className="order-heading">
+            <StorefrontIcon name="bag" />
             <div>
-              <h2>Meu Pedido</h2>
-              <span className="drawer-subtitle">
-                {cartItems.length} {cartItems.length === 1 ? 'item selecionado' : 'itens selecionados'}
-              </span>
+              <h2 id="order-drawer-title">Meu Pedido</h2>
+              <p aria-live="polite">{selectedCount} {selectedCount === 1 ? 'item selecionado' : 'itens selecionados'}</p>
             </div>
           </div>
-          <button
-            className="btn-drawer-close"
-            onClick={onClose}
-            aria-label="Fechar painel do pedido"
-          >
-            ✕
+          <button ref={closeRef} type="button" className="order-icon-button order-close" onClick={onClose} aria-label="Fechar painel do pedido">
+            <StorefrontIcon name="close" />
           </button>
+        </header>
+
+        <div className="order-scroll">
+          {messageReady ? (
+            <div className="order-empty">
+              <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
+              <h3 role="status">Mensagem pronta para o WhatsApp</h3>
+              <p>Confira a conversa e envie a mensagem para combinar a entrega com a loja.</p>
+              <a className="order-primary" href={preparedMessage.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <StorefrontIcon name="message" /> Abrir WhatsApp
+              </a>
+              <button type="button" className="order-text-button" onClick={explore}>Voltar ao catálogo</button>
+            </div>
+          ) : !selectedCount ? (
+            <div className="order-empty">
+              <div className="order-illustration"><StorefrontIcon name="bag" /><StorefrontMark /></div>
+              <h3>Seu pedido está vazio</h3>
+              <p>Adicione perfumes e produtos de bem-estar ao seu pedido e finalize pelo WhatsApp.</p>
+              <button className="order-primary" type="button" onClick={explore}>
+                <StorefrontIcon name="bag" /> Explorar catálogo <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          ) : (
+            <>
+              <section aria-labelledby="order-items-title">
+                <h3 className="order-section-title" id="order-items-title"><StorefrontIcon name="bag" /> Itens do pedido</h3>
+                <ul className="order-items">
+                  {pricedItems.map((item) => (
+                    <li className="order-item" key={item.id}>
+                      <div className="order-photo">
+                        <StorefrontIcon name="perfume" />
+                        {item.image_url && <img src={item.image_url} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}
+                      </div>
+                      <div className="order-item-info">
+                        <h4>{item.name}</h4>
+                        {item.category_name && <p>{item.category_name}</p>}
+                        <p>{formatPrice(item.unitPrice)} cada</p>
+                        <div className="order-qty">
+                          <button type="button" onClick={() => onUpdateQuantity(item.id, item.quantity - 1)} aria-label={`Diminuir quantidade de ${item.name}`}>−</button>
+                          <output aria-label={`Quantidade de ${item.name}`}>{item.quantity}</output>
+                          <button type="button" onClick={() => onUpdateQuantity(item.id, item.quantity + 1)} aria-label={`Aumentar quantidade de ${item.name}`}>+</button>
+                        </div>
+                      </div>
+                      <strong className="order-line-total">{formatPrice(item.unitPrice * item.quantity)}</strong>
+                      <button type="button" className="order-icon-button order-remove" onClick={() => onRemoveItem(item.id)} aria-label={`Remover ${item.name}`} title="Remover do pedido">
+                        <StorefrontIcon name="trash" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="order-summary" aria-labelledby="order-summary-title">
+                <h3 className="order-section-title" id="order-summary-title"><StorefrontIcon name="tag" /> Resumo do pedido</h3>
+                <dl>
+                  <div><dt>Subtotal</dt><dd>{totalLabel}</dd></div>
+                  <div><dt>Total estimado</dt><dd>{totalLabel}</dd></div>
+                </dl>
+              </section>
+
+              <form id="order-delivery-form" className="order-form" onSubmit={handleCheckout} noValidate>
+                <div className="order-form-heading">
+                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Dados para entrega presencial</h3>
+                  <p>Campos obrigatórios marcados com *</p>
+                </div>
+                <OrderField id="drawer-name" label="Seu nome" icon="user" error={errors.name}>
+                  <input id="drawer-name" name="name" autoComplete="name" required value={customerName} placeholder="Nome e sobrenome"
+                    {...errorAttributes('drawer-name', errors.name)} onChange={(event) => updateField(setCustomerName, 'name', event.target.value)} />
+                </OrderField>
+                <OrderField id="drawer-address" label="Endereço completo para entrega" icon="pin" error={errors.address}>
+                  <textarea id="drawer-address" name="street-address" autoComplete="street-address" required rows={2}
+                    value={deliveryAddress} placeholder="Rua, número, bairro, complemento e referência"
+                    {...errorAttributes('drawer-address', errors.address)} onChange={(event) => updateField(setDeliveryAddress, 'address', event.target.value)} />
+                </OrderField>
+                <fieldset className="order-payments" aria-describedby={errors.payment ? 'order-payment-error' : undefined}>
+                  <legend><StorefrontIcon name="card" /> Forma de pagamento <span className="order-required" aria-hidden="true">*</span></legend>
+                  {paymentOptions.map(({ value, icon, title, description }) => (
+                    <label className="order-payment" key={value}>
+                      <input type="radio" id={`drawer-${value}`} name="paymentMethod" value={value} required
+                        checked={paymentMethod === value} onChange={() => updateField(setPaymentMethod, 'payment', value)} />
+                      <StorefrontIcon name={icon} />
+                      <span><strong>{title}</strong><small>{description}</small></span>
+                    </label>
+                  ))}
+                  {errors.payment && <p className="order-error" id="order-payment-error">{errors.payment}</p>}
+                </fieldset>
+                {paymentMethod === 'cash' && (
+                  <OrderField id="drawer-change" label="Precisa de troco para quanto?" icon="cash" error={errors.change}>
+                    <input id="drawer-change" name="change" required value={changeFor}
+                      placeholder="Ex.: R$ 100,00 ou Não preciso de troco" {...errorAttributes('drawer-change', errors.change)}
+                      onChange={(event) => updateField(setChangeFor, 'change', event.target.value)} />
+                  </OrderField>
+                )}
+                <OrderField id="drawer-notes" label="Observações do pedido" icon="message" optional>
+                  <textarea id="drawer-notes" name="notes" rows={2} value={orderNotes}
+                    placeholder="Ex.: horário de preferência ou embrulho para presente"
+                    onChange={(event) => setOrderNotes(event.target.value)} />
+                </OrderField>
+              </form>
+            </>
+          )}
         </div>
 
-        {/* Conteúdo do Drawer */}
-        {orderSuccess ? (
-          <div className="drawer-success-view">
-            <div className="success-badge-circle" aria-hidden="true">✓</div>
-            <h3>Pedido Encaminhado com Sucesso!</h3>
-            <p className="success-meta-desc">
-              Pedido <strong>#{orderSuccess.id}</strong> para <strong>{orderSuccess.customerName}</strong>.
-              Valor: <strong>{orderSuccess.total}</strong> ({orderSuccess.payment}).
-            </p>
-            <p>
-              Sua mensagem formatada foi enviada ao WhatsApp de atendimento para confirmação de entrega e agendamento.
-            </p>
-
-            <a
-              href={orderSuccess.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-drawer-reopen-whatsapp"
-            >
-              Reabrir conversa no WhatsApp 📲
-            </a>
-
-            <button
-              className="btn-drawer-back-catalog"
-              onClick={() => {
-                setOrderSuccess(null);
-                onClose();
-              }}
-            >
-              Voltar ao Catálogo
-            </button>
-          </div>
-        ) : (
-          <div className="drawer-body">
-            {cartItems.length === 0 ? (
-              <div className="drawer-empty-state">
-                <span className="empty-cart-icon" aria-hidden="true">🌿</span>
-                <h3>Seu pedido está vazio</h3>
-                <p>Navegue pelo catálogo e escolha seus perfumes e itens de bem-estar favoritos.</p>
-                <button className="btn-drawer-explore" onClick={onClose}>
-                  Explorar Fragrâncias
-                </button>
-              </div>
-            ) : (
-              <>
-                {/* Lista de Itens do Pedido */}
-                <div className="drawer-items-list" role="list">
-                  {pricedItems.map((item) => (
-                    <div key={item.id} className="drawer-item" role="listitem">
-                      <img
-                        src={item.image_url || '/images/atlantica-1.jpg'}
-                        alt={item.name}
-                        className="drawer-item-img"
-                        onError={(e) => {
-                          e.target.src = '/images/atlantica-1.jpg';
-                        }}
-                      />
-                      <div className="drawer-item-info">
-                        <h4 className="drawer-item-title">{item.name}</h4>
-                        <span className="drawer-item-unit-price">
-                          {formatPrice(item.unitPrice)} cada
-                        </span>
-
-                        <div className="drawer-item-controls">
-                          <div className="drawer-qty-pill">
-                            <button
-                              type="button"
-                              onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-                              aria-label={`Diminuir quantidade de ${item.name}`}
-                            >
-                              −
-                            </button>
-                            <span>{item.quantity}</span>
-                            <button
-                              type="button"
-                              onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-                              aria-label={`Aumentar quantidade de ${item.name}`}
-                            >
-                              +
-                            </button>
-                          </div>
-
-                          <span className="drawer-item-subtotal">
-                            {formatPrice(item.unitPrice * item.quantity)}
-                          </span>
-
-                          <button
-                            type="button"
-                            className="btn-drawer-item-remove"
-                            onClick={() => onRemoveItem(item.id)}
-                            title="Remover do pedido"
-                            aria-label={`Remover ${item.name}`}
-                          >
-                            Remover
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Resumo de Valores */}
-                <div className="drawer-summary">
-                  <div className="drawer-summary-row">
-                    <span>Subtotal</span>
-                    <span>{formatPrice(total)}</span>
-                  </div>
-                  <div className="drawer-summary-row total-row">
-                    <span>Total Estimado</span>
-                    <span className="drawer-total-price">{formatPrice(total)}</span>
-                  </div>
-                </div>
-
-                {/* Formulário de Logística de Entrega e Checkout */}
-                <form className="drawer-form" onSubmit={handleCheckout} noValidate>
-                  <div className="drawer-form-section-header">
-                    <h4>📦 Dados para Entrega Presencial</h4>
-                    <span className="section-help-text">Campos obrigatórios marcados com *</span>
-                  </div>
-
-                  {/* 1. Nome Obrigatório */}
-                  <div className={`drawer-form-field ${errors.name ? 'field-has-error' : ''}`}>
-                    <label htmlFor="drawer-name">
-                      Seu Nome <span className="label-required">*</span>
-                    </label>
-                    <input
-                      id="drawer-name"
-                      type="text"
-                      required
-                      placeholder="Nome e Sobrenome para identificação"
-                      value={customerName}
-                      onChange={(e) => {
-                        setCustomerName(e.target.value);
-                        if (errors.name) setErrors((prev) => ({ ...prev, name: null }));
-                      }}
-                    />
-                    {errors.name && <span className="field-error-msg">{errors.name}</span>}
-                  </div>
-
-                  {/* 2. Endereço Completo para Entrega Obrigatório */}
-                  <div className={`drawer-form-field ${errors.address ? 'field-has-error' : ''}`}>
-                    <label htmlFor="drawer-address">
-                      Endereço Completo para Entrega <span className="label-required">*</span>
-                    </label>
-                    <textarea
-                      id="drawer-address"
-                      rows="2"
-                      required
-                      placeholder="Rua, Número, Bairro, Complemento e Ponto de Referência"
-                      value={deliveryAddress}
-                      onChange={(e) => {
-                        setDeliveryAddress(e.target.value);
-                        if (errors.address) setErrors((prev) => ({ ...prev, address: null }));
-                      }}
-                    />
-                    {errors.address && <span className="field-error-msg">{errors.address}</span>}
-                  </div>
-
-                  {/* 3. Nova Seção: Forma de Pagamento Obrigatória */}
-                  <div className={`drawer-form-field payment-section ${errors.payment ? 'field-has-error' : ''}`}>
-                    <label>
-                      Forma de Pagamento <span className="label-required">*</span>
-                    </label>
-                    
-                    <div className="payment-options-grid" role="radiogroup" aria-label="Selecione a forma de pagamento">
-                      {/* Opção PIX */}
-                      <label className={`payment-card ${paymentMethod === 'pix' ? 'selected' : ''}`}>
-                        <input
-                          type="radio"
-                          name="paymentMethod"
-                          value="pix"
-                          checked={paymentMethod === 'pix'}
-                          onChange={() => {
-                            setPaymentMethod('pix');
-                            if (errors.payment) setErrors((prev) => ({ ...prev, payment: null }));
-                          }}
-                        />
-                        <div className="payment-card-body">
-                          <span className="payment-icon">🟢</span>
-                          <div className="payment-text">
-                            <strong>PIX</strong>
-                            <small>Pagamento na entrega ou chave direta</small>
-                          </div>
-                        </div>
-                      </label>
-
-                      {/* Opção Cartão */}
-                      <label className={`payment-card ${paymentMethod === 'card' ? 'selected' : ''}`}>
-                        <input
-                          type="radio"
-                          name="paymentMethod"
-                          value="card"
-                          checked={paymentMethod === 'card'}
-                          onChange={() => {
-                            setPaymentMethod('card');
-                            if (errors.payment) setErrors((prev) => ({ ...prev, payment: null }));
-                          }}
-                        />
-                        <div className="payment-card-body">
-                          <span className="payment-icon">💳</span>
-                          <div className="payment-text">
-                            <strong>Cartão na Entrega</strong>
-                            <small>Entregador levará a maquininha</small>
-                          </div>
-                        </div>
-                      </label>
-
-                      {/* Opção Dinheiro */}
-                      <label className={`payment-card ${paymentMethod === 'cash' ? 'selected' : ''}`}>
-                        <input
-                          type="radio"
-                          name="paymentMethod"
-                          value="cash"
-                          checked={paymentMethod === 'cash'}
-                          onChange={() => {
-                            setPaymentMethod('cash');
-                            if (errors.payment) setErrors((prev) => ({ ...prev, payment: null }));
-                          }}
-                        />
-                        <div className="payment-card-body">
-                          <span className="payment-icon">💵</span>
-                          <div className="payment-text">
-                            <strong>Dinheiro na Entrega</strong>
-                            <small>Pagamento presencial em espécie</small>
-                          </div>
-                        </div>
-                      </label>
-                    </div>
-
-                    {errors.payment && <span className="field-error-msg">{errors.payment}</span>}
-
-                    {/* Sub-campo dinâmico de troco se selecionado Dinheiro */}
-                    {paymentMethod === 'cash' && (
-                      <div className={`dynamic-cash-field ${errors.change ? 'field-has-error' : ''}`}>
-                        <label htmlFor="drawer-change">
-                          Precisa de troco para quanto? <span className="label-required">*</span>
-                        </label>
-                        <input
-                          id="drawer-change"
-                          type="text"
-                          required
-                          placeholder="Ex: Troco para R$ 100,00 ou 'Não preciso de troco'"
-                          value={changeFor}
-                          onChange={(e) => {
-                            setChangeFor(e.target.value);
-                            if (errors.change) setErrors((prev) => ({ ...prev, change: null }));
-                          }}
-                        />
-                        {errors.change && <span className="field-error-msg">{errors.change}</span>}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* 4. Campo Opcional de Observações */}
-                  <div className="drawer-form-field">
-                    <label htmlFor="drawer-notes">
-                      Observações do Pedido <span className="label-optional">(opcional)</span>
-                    </label>
-                    <input
-                      id="drawer-notes"
-                      type="text"
-                      placeholder="Ex: Horário de preferência, embrulho para presente..."
-                      value={orderNotes}
-                      onChange={(e) => setOrderNotes(e.target.value)}
-                    />
-                  </div>
-
-                  {/* Botão de Envio com Validação Visual */}
-                  <button
-                    type="submit"
-                    className="btn-drawer-whatsapp-submit"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      'Preparando pedido...'
-                    ) : (
-                      <>
-                        <span>Finalizar Pedido pelo WhatsApp</span>
-                        <span className="btn-arrow" aria-hidden="true">→</span>
-                      </>
-                    )}
-                  </button>
-
-                  <p className="drawer-disclaimer">
-                    🔒 Você será direcionado para o WhatsApp oficial com a lista completa para confirmação imediata da entrega.
-                  </p>
-                </form>
-              </>
-            )}
-          </div>
+        {selectedCount > 0 && (
+          <footer className="order-footer">
+            {!whatsappNumber && <p className="order-error">O WhatsApp da loja ainda não está configurado.</p>}
+            {submitError && <p className="order-error" role="alert">{submitError}</p>}
+            {isSubmitting && <p className="order-sr-only" role="status">Preparando o pedido.</p>}
+            <div className="order-footer-row">
+              <div className="order-total"><span>Total estimado</span><strong>{totalLabel}</strong></div>
+              <button className="order-primary" type="submit" form="order-delivery-form" disabled={isSubmitting || !whatsappNumber}>
+                <StorefrontIcon name="message" />
+                <span>{isSubmitting ? 'Preparando pedido…' : 'Finalizar pedido pelo WhatsApp'}</span>
+              </button>
+            </div>
+          </footer>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }
 

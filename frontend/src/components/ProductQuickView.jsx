@@ -1,6 +1,6 @@
 // src/components/ProductQuickView.jsx
 // Detalhes Rápidos e Apresentação Editorial — Francisco Perfumes & Bem-Estar
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 function ProductQuickView({
   product,
@@ -11,14 +11,34 @@ function ProductQuickView({
   const [quantity, setQuantity] = useState(1);
   const [imgError, setImgError] = useState(false);
 
-  // Fecha com ESC
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+    if (!isOpen) return;
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => previousFocus?.focus({ preventScroll: true });
+  }, [isOpen]);
+
+  const handleDialogKey = (event) => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      onClose();
+    }
+    if (event.key !== 'Tab') return;
+
+    const buttons = dialogRef.current.querySelectorAll('button:not([disabled])');
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   if (!isOpen || !product) return null;
 
@@ -38,7 +58,6 @@ function ProductQuickView({
 
   // Extrai informações reais disponíveis na descrição (sem inventar nada)
   const desc = product.description || '';
-  const descLower = desc.toLowerCase();
 
   // Detecta se há menção real de volume/tamanho (ex: 15ml, 120g)
   let volumeInfo = null;
@@ -47,20 +66,13 @@ function ProductQuickView({
     volumeInfo = volMatch[0].trim();
   }
 
-  // Detecta família/estilo olfativo real citado na descrição
-  let olfactoryStyle = null;
-  if (descLower.includes('floral')) olfactoryStyle = 'Floral Refinado';
-  else if (descLower.includes('amadeirado')) olfactoryStyle = 'Amadeirado Elegante';
-  else if (descLower.includes('aromáticas e especiarias')) olfactoryStyle = 'Aromático & Especiarias';
-  else if (descLower.includes('sedutora') || descLower.includes('sensual')) olfactoryStyle = 'Marcante & Sedutor';
-  else if (descLower.includes('refrescante') || descLower.includes('revigorante')) olfactoryStyle = 'Refrescante & Revigorante';
-
   return (
     <div className="quickview-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Detalhes de ${product.name}`}>
-      <div className="quickview-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="quickview-modal" ref={dialogRef} onClick={(e) => e.stopPropagation()} onKeyDown={handleDialogKey}>
         
         <button
           className="btn-quickview-close"
+          ref={closeRef}
           onClick={onClose}
           aria-label="Fechar detalhes do produto"
         >
@@ -72,16 +84,16 @@ function ProductQuickView({
           {/* Imagem do Produto */}
           <div className="quickview-image-col">
             <div className="quickview-image-frame">
-              {!imgError ? (
+              {product.image_url && !imgError ? (
                 <img
-                  src={product.image_url || '/images/atlantica-1.jpg'}
+                  src={product.image_url}
                   alt={product.name}
                   className="quickview-img"
                   onError={() => setImgError(true)}
                 />
               ) : (
-                <div className="quickview-img-fallback" aria-hidden="true">
-                  🌿
+                <div className="quickview-img-fallback">
+                  Foto indisponível
                 </div>
               )}
 
@@ -113,14 +125,6 @@ function ProductQuickView({
                   📦 <strong>Volume:</strong> {volumeInfo}
                 </span>
               )}
-              {olfactoryStyle && (
-                <span className="quickview-tag">
-                  ✨ <strong>Perfil:</strong> {olfactoryStyle}
-                </span>
-              )}
-              <span className="quickview-tag stock-tag">
-                ✓ Pronta entrega
-              </span>
             </div>
 
             {/* Descrição Detalhada Real */}
