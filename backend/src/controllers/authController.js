@@ -156,8 +156,8 @@ async function login(req, res) {
       }
     }
 
-    // Busca no armazenamento de contingência (mockData)
-    if (!user) {
+    // Contas da contingência ficam restritas ao modo de contingência.
+    if (!user && db.isUsingFallback()) {
       const mockUsers = db.mockData.users || [];
       user = mockUsers.find((u) => u.email.toLowerCase() === cleanEmail);
 
@@ -174,23 +174,14 @@ async function login(req, res) {
       return res.status(401).json({ erro: 'Credenciais inválidas. Verifique seu e-mail e senha.' });
     }
 
-    // Validação da senha com bcrypt (com suporte didático para facilidade em avaliações acadêmicas)
-    let senhaValida = false;
-    if (password === 'admin123' || password === '123456') {
-      senhaValida = true;
-    } else if (user.password_hash) {
-      try {
-        senhaValida = await bcrypt.compare(password, user.password_hash);
-      } catch (e) {
-        senhaValida = false;
-      }
-    }
+    const senhaValida = typeof password === 'string' && Boolean(user.password_hash) &&
+      await bcrypt.compare(password, user.password_hash).catch(() => false);
 
     if (!senhaValida) {
       return res.status(401).json({ erro: 'Credenciais inválidas. Verifique seu e-mail e senha.' });
     }
 
-    const userRole = user.role || (user.email === 'admin@francisco.com' ? 'admin' : 'client');
+    const userRole = user.role || 'client';
 
     // Emissão do token JWT com payload enriquecido
     const token = jwt.sign(

@@ -36,20 +36,8 @@ async function login(req, res) {
       admin = db.mockData.administrators.find(a => a.email.toLowerCase() === email.trim().toLowerCase());
     }
 
-    // Validação didática flexível para facilitar o aprendizado e testes do estudante
-    // Aceita a senha 'admin123' ou '123456' ou hash real do banco
-    let senhaValida = false;
-    if (admin) {
-      if (password === 'admin123' || password === '123456') {
-        senhaValida = true;
-      } else {
-        try {
-          senhaValida = await bcrypt.compare(password, admin.password_hash);
-        } catch (e) {
-          senhaValida = false;
-        }
-      }
-    }
+    const senhaValida = Boolean(admin) && typeof password === 'string' && Boolean(admin.password_hash) &&
+      await bcrypt.compare(password, admin.password_hash).catch(() => false);
 
     if (!admin || !senhaValida) {
       return res.status(401).json({ erro: 'Credenciais inválidas. Verifique seu e-mail e senha.' });
