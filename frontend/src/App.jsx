@@ -90,9 +90,7 @@ function App() {
     try {
       const savedTheme = localStorage.getItem('francisco_theme');
       if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+      return 'light';
     } catch {
       return 'light';
     }
@@ -323,6 +321,14 @@ function App() {
     });
   }, [allProducts, searchTerm, selectedFilterKey]);
 
+  const searchSuggestions = useMemo(() => {
+    const term = normalizeSearch(searchTerm.trim());
+    if (term.length < 2) return [];
+    return [...new Set(allProducts.map((product) => product.name).filter((name) =>
+      normalizeSearch(name).includes(term) && normalizeSearch(name) !== term
+    ))].slice(0, 6);
+  }, [allProducts, searchTerm]);
+
   /* ── Operações do Pedido ─────────────────────────────────────────────── */
   const handleAddToCart = (product) => {
     setCartItems((prev) => {
@@ -374,12 +380,12 @@ function App() {
   const openCatalog = () => {
     resetCatalogFilters();
     setShowFullCatalog(true);
-    scrollToCatalog();
+    window.scrollTo(0, 0);
   };
 
   const openCategory = (id) => {
     setSelectedFilterKey(`cat-${id}`);
-    scrollToCatalog();
+    if (!showFullCatalog) window.scrollTo(0, 0);
   };
 
   const showHighlights = () => {
@@ -450,6 +456,7 @@ function App() {
 
         <Header
           searchTerm={searchTerm}
+          searchSuggestions={searchSuggestions}
           setSearchTerm={setSearchTerm}
           cartCount={totalCartCount}
           onOpenOrderDrawer={() => setIsOrderDrawerOpen(true)}
@@ -467,6 +474,8 @@ function App() {
           storefrontNavigation={!isPreview && (
             <StorefrontNavigation
               categories={catalogCategories}
+              isLoading={isLoading}
+              catalogActive={showFullCatalog || selectedFilterKey !== "all" || Boolean(searchTerm.trim())}
               onCategory={openCategory}
               onHome={navigateHome}
               onExplore={openCatalog}
@@ -533,6 +542,7 @@ function App() {
           onClose={() => setIsOrderDrawerOpen(false)}
           onExplore={isPreview ? scrollToCatalog : openCatalog}
           cartItems={cartItems}
+          catalogProducts={allProducts}
           onUpdateQuantity={handleUpdateQuantity}
           onRemoveItem={handleRemoveItem}
           onClearCart={handleClearCart}

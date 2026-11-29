@@ -3,6 +3,7 @@ import { StorefrontIcon } from './StorefrontIcon';
 
 function Header({
   searchTerm,
+  searchSuggestions = [],
   setSearchTerm,
   cartCount,
   onOpenOrderDrawer,
@@ -42,10 +43,16 @@ function Header({
           <input
             id="store-search-input"
             type="search"
+            list={searchSuggestions.length > 0 ? "store-search-suggestions" : undefined}
             placeholder={storefrontNavigation ? "Buscar produtos, categorias…" : "Buscar produtos"}
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
           />
+          {searchSuggestions.length > 0 && (
+            <datalist id="store-search-suggestions">
+              {searchSuggestions.map((name) => <option key={name} value={name} />)}
+            </datalist>
+          )}
           {searchTerm && (
             <button type="button" onClick={() => setSearchTerm('')} aria-label="Limpar busca">×</button>
           )}

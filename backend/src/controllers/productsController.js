@@ -1,6 +1,9 @@
 // src/controllers/productsController.js
 // Controlador de Produtos: gerencia o catálogo de perfumes e itens de bem-estar
 const db = require('../config/database');
+const { withOlfactoryProfile } = require('../config/bortolettoCatalog');
+
+const normalizeSearch = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 // 1. Listar todos os produtos (com filtros opcionais por categoria ou termo de busca)
 // GET /api/products?category_id=1&search=floral
@@ -38,7 +41,7 @@ async function getAllProducts(req, res) {
 
       sql += ' ORDER BY p.id DESC';
       const products = await db.query(sql, params);
-      return res.json(products);
+      return res.json(products.map(withOlfactoryProfile));
     }
 
     // Modo Contingência (Fallback)
@@ -53,14 +56,13 @@ async function getAllProducts(req, res) {
       filtered = filtered.filter(p => p.is_featured === 1 || p.is_featured === true);
     }
     if (search) {
-      const termo = search.toLowerCase();
+      const termo = normalizeSearch(search);
       filtered = filtered.filter(p =>
-        p.name.toLowerCase().includes(termo) ||
-        (p.description && p.description.toLowerCase().includes(termo))
+        normalizeSearch(p.name).includes(termo) || normalizeSearch(p.description).includes(termo)
       );
     }
 
-    return res.json(filtered);
+    return res.json(filtered.map(withOlfactoryProfile));
   } catch (error) {
     console.error('Erro ao listar produtos:', error);
     res.status(500).json({ erro: 'Erro interno ao buscar produtos.' });
@@ -84,7 +86,7 @@ async function getProductById(req, res) {
       if (rows.length === 0) {
         return res.status(404).json({ erro: 'Produto não encontrado.' });
       }
-      return res.json(rows[0]);
+      return res.json(withOlfactoryProfile(rows[0]));
     }
 
     // Modo Contingência
@@ -92,7 +94,7 @@ async function getProductById(req, res) {
     if (!produto) {
       return res.status(404).json({ erro: 'Produto não encontrado.' });
     }
-    return res.json(produto);
+    return res.json(withOlfactoryProfile(produto));
   } catch (error) {
     console.error('Erro ao buscar produto por ID:', error);
     res.status(500).json({ erro: 'Erro interno ao consultar produto.' });

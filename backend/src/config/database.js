@@ -1,6 +1,7 @@
 // src/config/database.js
 // Configuração do pool de conexões MySQL e Mock Store atualizado com a linha de produtos Francisco - Perfumes & Bem-Estar
 const mysql = require('mysql2/promise');
+const { loadBortolettoCatalog } = require('./bortolettoCatalog');
 require('dotenv').config();
 
 const poolConfig = {
@@ -25,17 +26,18 @@ const initialMockData = {
     { id: 2, name: 'Perfumes Masculinos', slug: 'perfumes-masculinos', created_at: new Date() },
     { id: 3, name: 'Óleos Corporais & Hidratantes', slug: 'oleos-e-hidratantes', created_at: new Date() },
     { id: 4, name: 'Massagem & Alívio (Geoflex)', slug: 'massagem-alivio', created_at: new Date() },
-    { id: 5, name: 'Saúde & Cafés (Marita)', slug: 'saude-cafes', created_at: new Date() }
+    { id: 5, name: 'Saúde & Cafés (Marita)', slug: 'saude-cafes', created_at: new Date() },
+    { id: 6, name: 'Cuidados Pessoais', slug: 'cuidados-pessoais', created_at: new Date() }
   ],
   products: [
-    // Perfumaria Masculina — Linha Pocket 15ml (R$ 100,00)
+    // Perfumaria Masculina — Linha Pocket 15ml (R$ 50,00)
     {
       id: 1,
       category_id: 2,
       category_name: 'Perfumes Masculinos',
       name: 'Imortal Black (15ml)',
       description: 'Fragrância masculina intensa e marcante em frasco pocket de 15ml. Fixação prolongada para o dia a dia.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/39bf9755-8129-4e3b-ac2a-ea8b99011c14.jpg',
       is_featured: 1,
       is_active: 1,
@@ -47,7 +49,7 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: 'Zeus (15ml)',
       description: 'Fragrância masculina poderosa e envolvente em frasco pocket de 15ml. Presença marcante em qualquer ocasião.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/dadd1172-cafb-4217-a68c-0c057eecadd0.jpg',
       is_featured: 1,
       is_active: 1,
@@ -59,7 +61,7 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: 'Fortune (15ml)',
       description: 'Fragrância masculina amadeirada e sofisticada em frasco pocket de 15ml. Ideal para o dia a dia.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/cf649d86-7a35-4c70-9892-35c57bd0f53a.jpg',
       is_featured: 1,
       is_active: 1,
@@ -71,7 +73,7 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: 'Phakar Black (15ml)',
       description: 'Fragrância masculina envigorante e marcante em frasco pocket de 15ml. Blend de especiarias e notas amadeiradas.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/7b36791f-8976-4c19-81d6-031753416390.jpg',
       is_featured: 1,
       is_active: 1,
@@ -83,21 +85,21 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: 'Polo Club (15ml)',
       description: 'Clássico masculino elegante e atemporal em frasco pocket de 15ml. Toque fresco e amadeirado, ideal para o dia a dia.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/1b7398c4-a30f-4c23-94c9-0db226efdba1.jpg',
       is_featured: 1,
       is_active: 1,
       created_at: new Date()
     },
 
-    // Perfumaria Masculina — Frasco Grande 100ml (R$ 180,00)
+    // Perfumaria Masculina — Frasco Grande 100ml (R$ 240,00)
     {
       id: 6,
       category_id: 2,
       category_name: 'Perfumes Masculinos',
       name: 'Fortune (100ml)',
       description: 'Eau de Parfum masculina amadeirada e sofisticada em frasco grande de 100ml. Projeção marcante e longa duração.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://http2.mlstatic.com/D_NQ_NP_666342-MLB89081656245_072025-O.webp',
       is_featured: 1,
       is_active: 1,
@@ -109,7 +111,7 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: '521 VIP Men (100ml)',
       description: 'Fragrância masculina fresca e vibrante em frasco grande de 100ml. Blend aromático com madeiras nobres.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/9c076407-311b-49c3-b74f-028394d3541a.jpg',
       is_featured: 1,
       is_active: 1,
@@ -123,7 +125,7 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: 'Imortal (100ml)',
       description: 'Deo Colônia masculina de alta concentração em frasco grande de 100ml. Clássico atemporal com excelente fixação.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/07845ddc-87a7-4d06-bc86-47b7d30350a0.jpg',
       is_featured: 1,
       is_active: 1,
@@ -135,7 +137,7 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: 'Racing Car (100ml)',
       description: 'Fragrância masculina esportiva e dinâmica em frasco grande de 100ml. Notas fresh e amadeiradas de alta projeção.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/8465cfcf-4a6b-4693-b9ab-80fd1b52cacb.jpg',
       is_featured: 1,
       is_active: 1,
@@ -149,7 +151,7 @@ const initialMockData = {
       category_name: 'Perfumes Masculinos',
       name: 'Club For Men (100ml)',
       description: 'Fragrância masculina elegante e marcante em frasco grande de 100ml. Equilíbrio entre frescores e madeiras.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/4f79d13b-41a3-48d4-adaa-bc091a256c5d.jpg',
       is_featured: 1,
       is_active: 1,
@@ -208,14 +210,14 @@ const initialMockData = {
       created_at: new Date()
     },
 
-    // ── Perfumaria Feminina — Linha Pocket 15ml (R$ 100,00) ───────────────
+    // ── Perfumaria Feminina — Linha Pocket 15ml (R$ 50,00) ───────────────
     {
       id: 18,
       category_id: 1,
       category_name: 'Perfumes Femininos',
       name: "Fragrância 521 Sexy's (15ml)",
       description: 'Fragrância feminina sedutora e marcante em frasco pocket de 15ml. Presença envolvente e ótima fixação para o dia a dia.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/a9e372ec-d10c-4ccc-877a-c9248ff32a00.jpeg',
       is_featured: 1,
       is_active: 1,
@@ -227,7 +229,7 @@ const initialMockData = {
       category_name: 'Perfumes Femininos',
       name: "Fragrância Royale (15ml)",
       description: 'Fragrância feminina elegante e sofisticada em frasco pocket de 15ml. Acordes florais refinados com toque amadeirado.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/73bf168b-db1e-4061-94de-7316065f78b7.jpg',
       is_featured: 1,
       is_active: 1,
@@ -239,21 +241,21 @@ const initialMockData = {
       category_name: 'Perfumes Femininos',
       name: 'Fragrância Madeleine (15ml)',
       description: 'Fragrância feminina delicada e envolvente em frasco pocket de 15ml. Floral sutil com projeção delicada para o dia a dia.',
-      price: 100.00,
+      price: 50.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/d94597e2-6af6-4f42-97bc-1777b0d7910a.jpg',
       is_featured: 1,
       is_active: 1,
       created_at: new Date()
     },
 
-    // ── Perfumaria Feminina — Frasco Grande 100ml (R$ 180,00) ─────────────
+    // ── Perfumaria Feminina — Frasco Grande 100ml (R$ 240,00) ─────────────
     {
       id: 21,
       category_id: 1,
       category_name: 'Perfumes Femininos',
       name: "Fragrância 521 Sexy's (100ml)",
       description: 'Fragrância feminina sedutora e marcante em frasco grande de 100ml. Alta concentração e longa duração.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/ae55a321-6c1f-4feb-a509-bcf58457010d.jpg',
       is_featured: 1,
       is_active: 1,
@@ -265,7 +267,7 @@ const initialMockData = {
       category_name: 'Perfumes Femininos',
       name: 'Fragrância Royale (100ml)',
       description: 'Fragrância feminina luxuosa e envolvente em frasco grande de 100ml. Floral orientado com acabamento amadeirado nobre.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/7d173f82-a4b2-43a8-8182-9b3237780ed2.jpg',
       is_featured: 1,
       is_active: 1,
@@ -277,9 +279,33 @@ const initialMockData = {
       category_name: 'Perfumes Femininos',
       name: 'Fragrância Madeleine (100ml)',
       description: 'Fragrância feminina romântica e marcante em frasco grande de 100ml. Buquê floral refinado com ótima fixação.',
-      price: 180.00,
+      price: 240.00,
       image_url: 'https://s3.amazonaws.com/atlanticafiles/produtos/a1360614-0cb7-4099-834c-b2c281816c92.jpg',
       is_featured: 1,
+      is_active: 1,
+      created_at: new Date()
+    },
+    {
+      id: 24,
+      category_id: 6,
+      category_name: "Cuidados Pessoais",
+      name: "Sabonete Antiacne (100 ml) — Atlântica Natural",
+      description: "Sabonete facial com enxofre e ácido salicílico para a limpeza da pele oleosa e com tendência à acne. Auxilia no controle da oleosidade.",
+      price: 59.90,
+      image_url: "/images/sabonete-antiacne-100ml.webp",
+      is_featured: 0,
+      is_active: 1,
+      created_at: new Date()
+    },
+    {
+      id: 25,
+      category_id: 1,
+      category_name: "Perfumes Femininos",
+      name: "Perfume 521 VIP Rose (15 ml) — Bortoletto",
+      description: "Fragrância feminina da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+      price: 50.00,
+      image_url: "/images/521-vip-rose-15ml.webp",
+      is_featured: 0,
       is_active: 1,
       created_at: new Date()
     }
@@ -382,6 +408,8 @@ const initialMockData = {
     greeting_message: 'Olá! Seja bem-vindo ao catálogo FRANCISCO — Produtos & Bem-Estar. Escolha seus produtos e envie seu pedido diretamente para nosso atendimento no WhatsApp.'
   }
 };
+
+loadBortolettoCatalog(initialMockData);
 
 async function testConnection() {
   try {

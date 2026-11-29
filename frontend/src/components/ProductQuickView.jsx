@@ -2,6 +2,8 @@
 // Detalhes Rápidos e Apresentação Editorial — Francisco Perfumes & Bem-Estar
 import React, { useState, useEffect, useRef } from 'react';
 
+import { productPhotos } from '../config/productMedia';
+
 function ProductQuickView({
   product,
   isOpen,
@@ -9,7 +11,9 @@ function ProductQuickView({
   onAddToCart
 }) {
   const [quantity, setQuantity] = useState(1);
-  const [imgError, setImgError] = useState(false);
+  const [failedPhoto, setFailedPhoto] = useState(null);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [zoom, setZoom] = useState(false);
 
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -41,6 +45,13 @@ function ProductQuickView({
   };
 
   if (!isOpen || !product) return null;
+
+  const photos = productPhotos(product);
+  const photo = photos[photoIndex] || photos[0];
+  const selectPhoto = (index) => {
+    setPhotoIndex(index);
+    setZoom(false);
+  };
 
   const formatPrice = (price) =>
     parseFloat(price).toLocaleString('pt-BR', {
@@ -83,13 +94,13 @@ function ProductQuickView({
           
           {/* Imagem do Produto */}
           <div className="quickview-image-col">
-            <div className="quickview-image-frame">
-              {product.image_url && !imgError ? (
+            <div className={`quickview-image-frame${zoom ? ' quickview-image-zoom' : ''}`}>
+              {photo && photo !== failedPhoto ? (
                 <img
-                  src={product.image_url}
-                  alt={product.name}
+                  src={photo}
+                  alt={`${product.name} — foto ${photoIndex + 1}`}
                   className="quickview-img"
-                  onError={() => setImgError(true)}
+                  onError={() => setFailedPhoto(photo)}
                 />
               ) : (
                 <div className="quickview-img-fallback">
@@ -97,12 +108,23 @@ function ProductQuickView({
                 </div>
               )}
 
-              {product.is_featured === 1 && (
-                <span className="quickview-badge-featured">
-                  ★ Seleção Especial
-                </span>
-              )}
             </div>
+            {(photos.length > 1 || (photo && photo !== failedPhoto)) && (
+              <div className="quickview-gallery" role="group" aria-label="Fotos do produto">
+                {photos.length > 1 && (
+                  <button type="button" aria-label="Foto anterior" onClick={() => selectPhoto((photoIndex + photos.length - 1) % photos.length)}>‹</button>
+                )}
+                {photos.length > 1 && photos.map((src, i) => (
+                  <button type="button" key={src} aria-label={`Ver foto ${i + 1}`} aria-pressed={photoIndex === i} onClick={() => selectPhoto(i)}>
+                    <img src={src} alt="" width="36" height="36" />
+                  </button>
+                ))}
+                {photos.length > 1 && (
+                  <button type="button" aria-label="Próxima foto" onClick={() => selectPhoto((photoIndex + 1) % photos.length)}>›</button>
+                )}
+                {photo !== failedPhoto && <button type="button" aria-pressed={zoom} onClick={() => setZoom((value) => !value)}>{zoom ? 'Reduzir' : 'Ampliar'}</button>}
+              </div>
+            )}
           </div>
 
           {/* Informações do Produto */}
@@ -131,6 +153,8 @@ function ProductQuickView({
             <div className="quickview-desc-section">
               <h3>Sobre esta escolha:</h3>
               <p>{desc || 'Item selecionado da curadoria FRANCISCO — Produtos & Bem-Estar.'}</p>
+              {product.olfactory_family && <p><strong>Família olfativa</strong> · {product.olfactory_family}</p>}
+              {product.olfactory_notes?.length > 0 && <p><strong>Notas olfativas</strong> · {product.olfactory_notes.join(', ')}</p>}
             </div>
 
             {/* Garantia de Revenda e Autenticidade */}

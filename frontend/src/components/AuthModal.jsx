@@ -4,6 +4,8 @@
 import React, { useState } from 'react';
 
 import useModalFocus from '../useModalFocus';
+import { StorefrontWordmark } from './StorefrontHome';
+import './AuthModal.css';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
@@ -26,16 +28,19 @@ function AuthModal({
   const [registerPassword, setRegisterPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
+  const [revealPassword, setRevealPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   const close = () => {
     setErrorMsg('');
+    setRevealPassword(false);
     onClose();
   };
 
   const changeMode = (nextMode) => {
     setErrorMsg('');
+    setRevealPassword(false);
     setMode(nextMode);
   };
 
@@ -139,15 +144,12 @@ function AuthModal({
   };
 
   return (
-    <div className="auth-modal-backdrop" {...modalFocus} onClick={close} role="dialog" aria-modal="true" aria-label="Conta FRANCISCO">
+    <div className="auth-modal-backdrop francisco-account" {...modalFocus} onClick={close} role="dialog" aria-modal="true" aria-label="Conta FRANCISCO">
       <div className="auth-modal-card" onClick={(e) => e.stopPropagation()}>
         
         {/* Topo do Modal */}
         <div className="auth-modal-header">
-          <div className="auth-brand-badge">
-            <span className="auth-logo-symbol">F</span>
-            <span>FRANCISCO</span>
-          </div>
+          <StorefrontWordmark storeName="FRANCISCO — Produtos & Bem-Estar" />
           <button
             type="button"
             className="btn-auth-close"
@@ -163,6 +165,7 @@ function AuthModal({
           <button
             type="button"
             className={`auth-tab-btn ${mode === 'login' ? 'active' : ''}`}
+            aria-pressed={mode === 'login'}
             onClick={() => changeMode('login')}
           >
             Acessar Conta
@@ -170,9 +173,10 @@ function AuthModal({
           <button
             type="button"
             className={`auth-tab-btn ${mode === 'register' ? 'active' : ''}`}
+            aria-pressed={mode === 'register'}
             onClick={() => changeMode('register')}
           >
-            Criar Cadastro de Cliente
+            Criar cadastro
           </button>
         </div>
 
@@ -188,7 +192,7 @@ function AuthModal({
         {mode === 'login' ? (
           <form className="auth-form-content" onSubmit={handleLoginSubmit}>
             <div className="auth-form-intro">
-              <h3>Entrar no Sistema</h3>
+              <h3>Acesse sua conta</h3>
               <p>Use seu e-mail e senha para acessar sua conta.</p>
             </div>
 
@@ -209,7 +213,7 @@ function AuthModal({
               <label htmlFor="login-password">Senha de Acesso</label>
               <input
                 id="login-password"
-                type="password"
+                type={revealPassword ? "text" : "password"}
                 required
                 placeholder="Sua senha secreta"
                 value={password}
@@ -217,6 +221,8 @@ function AuthModal({
                 autoComplete="current-password"
               />
             </div>
+
+            <button type="button" className="auth-password-visibility" aria-pressed={revealPassword} onClick={() => setRevealPassword(!revealPassword)}>{revealPassword ? "Ocultar senha" : "Mostrar senha"}</button>
 
             <button
               type="submit"
@@ -233,7 +239,7 @@ function AuthModal({
                 className="btn-inline-toggle"
                 onClick={() => changeMode('register')}
               >
-                Cadastre-se gratuitamente
+                Criar cadastro
               </button>
             </div>
           </form>
@@ -242,7 +248,7 @@ function AuthModal({
           <form className="auth-form-content" onSubmit={handleRegisterSubmit}>
             <div className="auth-form-intro">
               <h3>Cadastro de Cliente</h3>
-              <p>Cadastre seus dados para agilizar seus pedidos presenciais e receber novidades exclusivas.</p>
+              <p>Preencha seus dados para criar uma conta.</p>
             </div>
 
             <div className="auth-input-group">
@@ -286,7 +292,7 @@ function AuthModal({
                 <label htmlFor="reg-password">Senha (mín. 6 dígitos) *</label>
                 <input
                   id="reg-password"
-                  type="password"
+                  type={revealPassword ? "text" : "password"}
                   required
                   placeholder="Mínimo 6 caracteres"
                   value={registerPassword}
@@ -300,7 +306,7 @@ function AuthModal({
               <label htmlFor="reg-confirm">Confirmar Senha *</label>
               <input
                 id="reg-confirm"
-                type="password"
+                type={revealPassword ? "text" : "password"}
                 required
                 placeholder="Repita a senha digitada"
                 value={confirmPassword}
@@ -319,6 +325,8 @@ function AuthModal({
                 onChange={(e) => setAddress(e.target.value)}
               />
             </div>
+
+            <button type="button" className="auth-password-visibility" aria-pressed={revealPassword} onClick={() => setRevealPassword(!revealPassword)}>{revealPassword ? "Ocultar senha" : "Mostrar senha"}</button>
 
             <button
               type="submit"

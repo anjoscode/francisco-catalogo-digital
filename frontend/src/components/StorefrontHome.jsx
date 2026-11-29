@@ -1,12 +1,15 @@
+import { useState } from 'react';
 import CategoryFilter from './CategoryFilter';
 import HeroSection from './HeroSection';
 import ProductCard from './ProductCard';
+import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 
 const categoryDesign = {
+  'cuidados-pessoais': { label: 'Cuidados Pessoais', icon: 'care', order: 2 },
   'perfumes-masculinos': { label: 'Perfumes Masculinos', icon: 'perfume', order: 0 },
   'perfumes-femininos': { label: 'Perfumes Femininos', icon: 'leaf', order: 1 },
-  'oleos-e-hidratantes': { label: 'Bem-Estar e Cuidados', icon: 'care', order: 2 },
+  'oleos-e-hidratantes': { label: 'Óleos e Hidratantes', icon: 'care', order: 2 },
   'massagem-alivio': { label: 'Massagem e Alívio', icon: 'wellness', order: 3 },
   'saude-cafes': { label: 'Saúde & Cafés', icon: 'coffee', order: 4 },
 };
@@ -27,18 +30,20 @@ export function StorefrontWordmark({ storeName }) {
   );
 }
 
-export function StorefrontNavigation({ categories, onCategory, onHome, onExplore }) {
+export function StorefrontNavigation({ categories, isLoading, catalogActive, onCategory, onHome, onExplore }) {
+  const awaitingCategories = isLoading && categories.length === 0;
   const perfumes = categories.filter((category) => category.slug?.startsWith('perfumes-'));
   const wellness = categories.find((category) => category.slug === 'massagem-alivio');
-  const care = categories.find((category) => category.slug === 'oleos-e-hidratantes');
+  const care = categories.find((category) => category.slug === 'cuidados-pessoais')
+    || categories.find((category) => category.slug === 'oleos-e-hidratantes');
   const coffee = categories.find((category) => category.slug === 'saude-cafes');
 
   return (
     <>
-      <button type="button" className="francisco-nav-home" onClick={onHome}>Início</button>
-      {perfumes.length > 0 && (
+      <button type="button" aria-current={catalogActive ? undefined : "page"} onClick={onHome}>Início</button>
+      {(perfumes.length > 0 || awaitingCategories) && (
         <details className="francisco-nav-menu">
-          <summary>Perfumes</summary>
+          <summary aria-disabled={awaitingCategories || undefined} onClick={(event) => { if (awaitingCategories) event.preventDefault(); }}>Perfumes</summary>
           <div>
             {perfumes.map((category) => (
               <button type="button" key={category.id} onClick={(event) => {
@@ -49,17 +54,16 @@ export function StorefrontNavigation({ categories, onCategory, onHome, onExplore
           </div>
         </details>
       )}
-      {wellness && <button type="button" onClick={() => onCategory(wellness.id)}>Bem-Estar</button>}
-      {care && <button type="button" onClick={() => onCategory(care.id)}>Cuidados Pessoais</button>}
-      {coffee && <button type="button" onClick={() => onCategory(coffee.id)}>Saúde & Cafés</button>}
-      <button type="button" onClick={onExplore}>Catálogo</button>
+      {(wellness || awaitingCategories) && <button type="button" disabled={!wellness} onClick={() => onCategory(wellness.id)}>Bem-Estar</button>}
+      {(care || awaitingCategories) && <button type="button" disabled={!care} onClick={() => onCategory(care.id)}>Cuidados Pessoais</button>}
+      {(coffee || awaitingCategories) && <button type="button" disabled={!coffee} onClick={() => onCategory(coffee.id)}>Saúde & Cafés</button>}
+      <button type="button" aria-current={catalogActive ? "page" : undefined} onClick={onExplore}>Catálogo</button>
     </>
   );
 }
 
-function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssistant, onOpenAdmin, onCategory, whatsappHref }) {
+function InstitutionalBand() {
   return (
-    <>
       <section className="francisco-institutional" aria-label="Sobre a loja">
         <div className="francisco-shell">
           <div><StorefrontMark /><h2>Revenda Oficial<br />Atlântica Natural</h2></div>
@@ -68,6 +72,12 @@ function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssi
           <div><StorefrontIcon name="support" /><p>Atendimento<br />Personalizado</p></div>
         </div>
       </section>
+  );
+}
+
+function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssistant, onOpenAdmin, onCategory, whatsappHref }) {
+  return (
+    <>
       <footer className="francisco-footer">
         <div className="francisco-shell francisco-footer-grid">
           <div className="francisco-footer-brand">
@@ -110,33 +120,89 @@ function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssi
   );
 }
 
+const PAGE_SIZE = 16;
+const nameOrder = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+
+function perfumeVolume(product) {
+  if (!/^Perfumes (Femininos|Masculinos)$/i.test(product.category_name || '')) return '';
+  return /(?:^|[^\d.,])(15|100)\s*ml\b/i.exec(product.name)?.[1] || '';
+}
+
+function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively }) {
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  return (
+    <>
+      <div className="store-grid">
+        {(progressively ? products.slice(0, limit) : products).map((product) => (
+          <ProductCard editorial key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
+        ))}
+      </div>
+      {progressively && products.length > limit && (
+        <button type="button" className="francisco-text-action catalog-more" onClick={() => setLimit((value) => value + PAGE_SIZE)}>
+          Mostrar mais produtos
+        </button>
+      )}
+    </>
+  );
+}
+
 function StorefrontHome({
   categories, allProducts, products, selectedFilterKey, onSelectFilterKey, onCategory,
   showFullCatalog, onExplore, onShowHighlights, onHome, catalogSectionRef, isLoading, error,
   onRetry, onResetFilters, onAddToCart, onOpenQuickView, onOpenAssistant, onOpenAdmin,
   storeName, whatsappHref,
 }) {
+  const [volume, setVolume] = useState('');
+  const [family, setFamily] = useState('');
+  const [minimum, setMinimum] = useState('');
+  const [maximum, setMaximum] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const perfumeFamilies = [...new Set(products.map((product) => product.olfactory_family).filter(Boolean))].sort(nameOrder.compare);
+  const [sort, setSort] = useState('name');
   const sortedCategories = [...categories].sort((a, b) => categoryDetails(a).order - categoryDetails(b).order);
   const featured = products.filter((product) => Number(product.is_featured) === 1);
-  const showingHighlights = !showFullCatalog && featured.length > 0;
-  const referencePerfumes = ['Zeus (15ml)', 'Fortune (15ml)', 'Phakar Black (15ml)'];
-  const preferred = referencePerfumes.map((name) => featured.find((product) => product.name === name));
-  const women = categories.find((category) => category.slug === 'perfumes-femininos');
-  const feminineHighlight = featured.find((product) => String(product.category_id) === String(women?.id));
-  const highlights = Array.from(new Map(
-    [...preferred, feminineHighlight, ...featured].filter(Boolean).map((product) => [product.id, product])
-  ).values()).slice(0, 4);
-  const visibleProducts = showingHighlights ? highlights : products;
+  const showingHighlights = !showFullCatalog;
+  const highlightPool = featured.length ? featured : products;
+  const mensPerfume = highlightPool.find((product) => product.name === 'Zeus (15ml)');
+  const byCategory = new Map();
+  for (const product of [mensPerfume, ...highlightPool].filter(Boolean)) {
+    if (!byCategory.has(String(product.category_id))) byCategory.set(String(product.category_id), product);
+  }
+  const highlights = [...new Map([...byCategory.values(), ...highlightPool].map((product) => [product.id, product])).values()].slice(0, 4);
+  const visibleProducts = showingHighlights ? highlights : products
+    .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || product.olfactory_family === family)
+      && (minimum === '' || Number(product.price) >= Number(minimum))
+      && (maximum === '' || Number(product.price) <= Number(maximum)))
+    .sort((a, b) => {
+      const byName = nameOrder.compare(a.name, b.name);
+      if (sort === 'lowest') return Number(a.price) - Number(b.price) || byName;
+      if (sort === 'highest') return Number(b.price) - Number(a.price) || byName;
+      return byName;
+    });
+  const clear = () => {
+    setVolume('');
+    setFamily('');
+    setSort('name');
+    setMinimum('');
+    setMaximum('');
+    onResetFilters();
+  };
 
   return (
     <>
-      <HeroSection onExploreClick={onExplore} onOpenAssistant={onOpenAssistant} />
+      {showingHighlights && <HeroSection onExploreClick={onExplore} onOpenAssistant={onOpenAssistant} />}
       <main className="francisco-catalog francisco-shell" ref={catalogSectionRef} tabIndex={-1} aria-labelledby="store-catalog-title">
-        {sortedCategories.length > 0 && (
+        {showingHighlights && !sortedCategories.length && isLoading && (
+          <div className="francisco-category-tiles" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => <span className="francisco-category-placeholder" key={index} />)}
+          </div>
+        )}
+        {showingHighlights && sortedCategories.length > 0 && (
           <nav className="francisco-category-tiles" aria-label="Explore por categoria">
             {sortedCategories.map((category) => {
               const { label, icon } = categoryDetails(category);
-              const image = allProducts.find((product) => String(product.category_id) === String(category.id) && product.image_url);
+              const item = allProducts.find((product) => String(product.category_id) === String(category.id) && productMainPhoto(product));
+              const image = item && productMainPhoto(item);
               return (
                 <button
                   key={category.id}
@@ -144,26 +210,62 @@ function StorefrontHome({
                   aria-pressed={selectedFilterKey === `cat-${category.id}`}
                   onClick={() => onCategory(category.id)}
                 >
-                  {image && <img src={image.image_url} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />}
+                  {image && <img src={image} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />}
                   <span className="francisco-category-label"><StorefrontIcon name={icon} /><span>{label}</span></span>
                 </button>
               );
             })}
           </nav>
         )}
-        <div className="francisco-catalog-heading">
-          <h2 id="store-catalog-title">{showingHighlights ? 'Destaques do Catálogo' : 'Catálogo'}</h2>
+        {showingHighlights && <InstitutionalBand />}
+        <div className={showingHighlights ? "store-highlights" : undefined}>
+        <div className={showFullCatalog ? "catalog-masthead" : "francisco-catalog-heading"}>
+          <h2 id="store-catalog-title">{showingHighlights ? 'Destaques do catálogo' : 'Nossos Produtos'}</h2>
+          {showFullCatalog && <p>Explore nossas fragrâncias, cuidados pessoais e produtos de bem-estar.</p>}
           <button type="button" className="francisco-text-action" onClick={showFullCatalog ? onShowHighlights : onExplore}>
             {showFullCatalog ? 'Voltar aos destaques' : 'Ver catálogo completo'} <span aria-hidden="true">→</span>
           </button>
         </div>
+        <div className={showFullCatalog ? "catalog-layout" : undefined}>
         {showFullCatalog && (
-          <>
+          <aside className="catalog-sidebar" aria-label="Filtros do catálogo">
+            <button type="button" className="catalog-filter-toggle" aria-controls="catalog-filters" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>Filtros</button>
+            <div id="catalog-filters" className={filtersOpen ? "is-open" : undefined}>
+            <h3>Categorias</h3>
             <CategoryFilter categories={sortedCategories} selectedFilterKey={selectedFilterKey} onSelectFilterKey={onSelectFilterKey} />
-            {!isLoading && !error && <p className="francisco-count" role="status">{products.length} {products.length === 1 ? 'produto' : 'produtos'}</p>}
-          </>
+            <div className="catalog-tools">
+              <label>Volume do perfume
+                <select value={volume} onChange={(event) => setVolume(event.target.value)}>
+                  <option value="">Todos</option><option value="15">15 ml</option><option value="100">100 ml</option>
+                </select>
+              </label>
+              {(perfumeFamilies.length > 0 || family) && (
+                <label>Família olfativa
+                  <select value={family} onChange={(event) => setFamily(event.target.value)}>
+                    <option value="">Todas</option>
+                    {[...new Set([family, ...perfumeFamilies].filter(Boolean))].map((name) => <option key={name}>{name}</option>)}
+                  </select>
+                </label>
+              )}
+              <fieldset className="catalog-price-range">
+                <legend>Faixa de preço</legend>
+                <label>Mínimo (R$)<input type="number" min="0" step="0.01" value={minimum} onChange={(event) => setMinimum(event.target.value)} /></label>
+                <label>Máximo (R$)<input type="number" min="0" step="0.01" value={maximum} onChange={(event) => setMaximum(event.target.value)} /></label>
+              </fieldset>
+              <button className="francisco-text-action" type="button" onClick={clear}>Limpar filtros</button>
+            </div>
+            </div>
+          </aside>
         )}
         <section aria-label="Produtos" aria-busy={isLoading}>
+          {showFullCatalog && <div className="catalog-results-bar">
+              {!isLoading && !error && <p className="francisco-count" role="status">{visibleProducts.length} {visibleProducts.length === 1 ? "produto encontrado" : "produtos encontrados"}</p>}
+              <label>Ordenar por
+                <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                  <option value="name">Nome (A–Z)</option><option value="lowest">Menor preço</option><option value="highest">Maior preço</option>
+                </select>
+              </label>
+            </div>}
           {isLoading && (
             <>
               <p className="store-sr-only" role="status">Carregando produtos…</p>
@@ -186,19 +288,23 @@ function StorefrontHome({
             </div>
           )}
           {!isLoading && !error && (visibleProducts.length > 0 ? (
-            <div className="store-grid">
-              {visibleProducts.map((product) => (
-                <ProductCard editorial key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
-              ))}
-            </div>
+            <CatalogGrid
+              key={JSON.stringify([showFullCatalog, sort, volume, family, visibleProducts.map((product) => product.id)])}
+              products={visibleProducts}
+              progressively={showFullCatalog}
+              onAddToCart={onAddToCart}
+              onOpenQuickView={onOpenQuickView}
+            />
           ) : (
             <div className="store-state">
               <h3>Nenhum produto encontrado</h3>
               <p>Experimente outro termo ou categoria.</p>
-              {showFullCatalog && <button type="button" className="store-primary" onClick={onResetFilters}>Limpar busca e filtros</button>}
+              {showFullCatalog && <button type="button" className="store-primary" onClick={clear}>Limpar busca e filtros</button>}
             </div>
           ))}
         </section>
+        </div>
+        </div>
       </main>
       <StorefrontFooter
         categories={sortedCategories}

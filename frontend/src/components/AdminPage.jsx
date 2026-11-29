@@ -1047,7 +1047,9 @@ function AdminPage({
                 <label htmlFor="prod-image">URL da Imagem</label>
                 <input
                   id="prod-image"
-                  type="url"
+                  type="text"
+                  inputMode="url"
+                  pattern="https?://.+|/images/.+"
                   placeholder="https://... ou /images/exemplo.jpg"
                   value={productForm.image_url}
                   onChange={(e) => setProductForm({ ...productForm, image_url: e.target.value })}

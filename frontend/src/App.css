@@ -1094,6 +1094,36 @@
   border: 1px solid var(--border-light);
 }
 
+.quickview-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .5rem;
+}
+
+.quickview-gallery button {
+  min-height: 44px;
+  padding: .3rem .55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .4rem;
+  color: var(--text-main);
+}
+
+.quickview-gallery button img { object-fit: contain; }
+.quickview-image-frame.quickview-image-zoom { overflow: auto; }
+.quickview-image-zoom .quickview-img {
+  width: 170%;
+  height: 170%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.quickview-gallery [aria-pressed="true"] {
+  border-color: var(--gold-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .quickview-img {
   width: 100%;
   height: 100%;
@@ -1212,7 +1242,7 @@
 
 .quickview-guarantee p {
   font-size: 0.78rem;
-  color: var(--green-deep);
+  color: var(--text-main);
   line-height: 1.4;
 }
 
@@ -2724,195 +2754,6 @@
 /* =====================================================================
    22. MODAL DE AUTENTICAÇÃO (LOGIN & REGISTRO DE CLIENTES)
    ===================================================================== */
-.auth-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  background: rgba(19, 46, 35, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  animation: fadeIn 0.25s ease-out;
-}
-
-.auth-modal-card {
-  width: 100%;
-  max-width: 460px;
-  background: #FFFFFF;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-elevated);
-  border: 1px solid var(--border-light);
-  overflow: hidden;
-  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.auth-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 24px;
-  background: var(--green-deep);
-  color: #FFFFFF;
-}
-
-.auth-brand-badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  letter-spacing: 0.06em;
-}
-
-.auth-logo-symbol {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--gold-accent);
-  color: var(--green-deep);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 0.82rem;
-}
-
-.btn-auth-close {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 1.2rem;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: all var(--transition-fast);
-}
-
-.btn-auth-close:hover {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.auth-tab-selector {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--border-subtle);
-  background: var(--bg-surface-subtle);
-}
-
-.auth-tab-btn {
-  padding: 13px 10px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  border-bottom: 2px solid transparent;
-  transition: all var(--transition-fast);
-}
-
-.auth-tab-btn.active {
-  color: var(--green-primary);
-  border-bottom-color: var(--green-primary);
-  background: #FFFFFF;
-}
-
-.auth-error-banner {
-  margin: 16px 24px 0;
-  padding: 10px 14px;
-  background: #FEF2F2;
-  border: 1px solid #FCA5A5;
-  border-radius: var(--radius-sm);
-  color: #B91C1C;
-  font-size: 0.82rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.auth-form-content {
-  padding: 24px;
-}
-
-.auth-form-intro {
-  margin-bottom: 18px;
-}
-
-.auth-form-intro h3 {
-  font-size: 1.15rem;
-  color: var(--green-deep);
-  margin-bottom: 4px;
-}
-
-.auth-form-intro p {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-.auth-input-group {
-  margin-bottom: 14px;
-}
-
-.auth-input-group label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 5px;
-}
-
-.auth-input-group input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  font-size: 0.88rem;
-  transition: border-color var(--transition-fast);
-}
-
-.auth-input-group input:focus {
-  border-color: var(--green-primary);
-  outline: none;
-}
-
-.auth-input-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.btn-auth-submit {
-  width: 100%;
-  padding: 12px;
-  background: var(--green-primary);
-  color: #FFFFFF;
-  font-size: 0.92rem;
-  font-weight: 700;
-  border-radius: var(--radius-md);
-  margin-top: 10px;
-  transition: all var(--transition-fast);
-}
-
-.btn-auth-submit:hover:not(:disabled) {
-  background: var(--green-deep);
-  box-shadow: 0 4px 14px rgba(27, 67, 50, 0.2);
-}
-
-.auth-footer-prompt {
-  margin-top: 16px;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.btn-inline-toggle {
-  color: var(--green-primary);
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 /* =====================================================================
    23. TELA EXCLUSIVA DO ADMINISTRADOR (/admin)
    ===================================================================== */
@@ -4581,45 +4422,7 @@
   color: #9CA3AF;
 }
 
-[data-theme="dark"] .auth-tab-btn,
-.theme-dark .auth-tab-btn {
-  color: #9CA3AF;
-}
 
-[data-theme="dark"] .auth-tab-btn.active,
-.theme-dark .auth-tab-btn.active {
-  color: var(--gold-accent);
-  border-bottom-color: var(--gold-accent);
-}
-
-[data-theme="dark"] .auth-input-group label,
-.theme-dark .auth-input-group label {
-  color: #F3F4F6;
-}
-
-[data-theme="dark"] .auth-input-group input,
-.theme-dark .auth-input-group input {
-  background: #25333A;
-  border-color: rgba(255, 255, 255, 0.15);
-  color: #F3F4F6;
-}
-
-[data-theme="dark"] .auth-input-group input:focus,
-.theme-dark .auth-input-group input:focus {
-  border-color: var(--gold-accent);
-}
-
-[data-theme="dark"] .btn-auth-submit,
-.theme-dark .btn-auth-submit {
-  background: var(--gold-accent);
-  color: #12181B;
-  font-weight: 800;
-}
-
-[data-theme="dark"] .btn-auth-submit:hover,
-.theme-dark .btn-auth-submit:hover {
-  background: var(--gold-hover);
-}
 
 /* ── Painel Administrativo (/admin) ───────────────────────────────────────── */
 [data-theme="dark"] .admin-login-screen,

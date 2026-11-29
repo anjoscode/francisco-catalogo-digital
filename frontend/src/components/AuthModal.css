@@ -1,0 +1,68 @@
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #0b201a66;
+}
+.auth-modal-card {
+  --account-paper: #fcf7ee;
+  --account-ink: #173129;
+  --account-field: #fffaf3;
+  --account-edge: #c9bdab;
+  --account-accent: #135034;
+  --account-button: #123e2c;
+  --account-button-text: #fff7e8;
+  position: relative;
+  width: min(100%, 29rem);
+  max-height: 94dvh;
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--account-paper);
+  color: var(--account-ink);
+  border: 1px solid var(--account-edge);
+  border-radius: 1.2rem;
+}
+[data-theme="dark"] .auth-modal-card {
+  --account-paper: #102b20;
+  --account-ink: #fcf1df;
+  --account-field: #19372a;
+  --account-edge: #7c846e;
+  --account-accent: #efc576;
+  --account-button: #e8bd70;
+  --account-button-text: #14291f;
+}
+.auth-modal-header { display: flex; justify-content: center; padding: .55rem 2.25rem 1.35rem; }
+.auth-modal-header .francisco-wordmark svg { color: var(--account-accent); }
+.auth-modal-card .btn-auth-close { position: absolute; inset: .55rem .55rem auto auto; }
+.auth-tab-selector, .auth-input-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+.auth-modal-card button { min-height: 44px; }
+.auth-tab-btn, .auth-modal-card input {
+  width: 100%;
+  border: 1px solid var(--account-edge);
+  border-radius: .6rem;
+  background: var(--account-field);
+  color: var(--account-ink);
+}
+.auth-tab-btn.active { box-shadow: inset 0 -3px var(--account-accent); font-weight: 700; }
+.auth-form-content { display: grid; gap: .75rem; margin-top: 1rem; }
+.auth-form-intro h3 { font: 400 clamp(1.5rem,4vw,2rem)/1.12 Georgia, serif; margin: 0 0 .3rem; color: var(--account-ink); }
+.auth-form-intro p, .auth-footer-prompt { font-size: .88rem; color: var(--account-ink); }
+.auth-input-group { min-width: 0; }
+.auth-input-group label { display: block; margin-bottom: .25rem; font-size: .83rem; font-weight: 650; color: var(--account-ink); }
+.auth-modal-card input { min-height: 44px; padding: .65rem; }
+.auth-modal-card input::placeholder { color: var(--account-ink); opacity: .68; }
+.auth-modal-card .btn-auth-submit { background: var(--account-button); color: var(--account-button-text); font-weight: 750; border-radius: .65rem; }
+.auth-modal-card :is(.btn-inline-toggle,.auth-password-visibility) { color: var(--account-accent); text-decoration: underline; }
+.auth-password-visibility { justify-self: end; }
+.auth-footer-prompt { border-top: 1px solid var(--account-edge); padding-top: .4rem; }
+.auth-error-banner { margin-top: .65rem; padding: .65rem; border: 1px solid currentColor; border-radius: .55rem; color: var(--account-ink); }
+@media (max-width: 440px) { .auth-input-row { grid-template-columns: 1fr; } }
+
+.francisco-account .auth-modal-card .btn-auth-submit { color: var(--account-button-text) !important; }
+.francisco-account .auth-modal-card input::placeholder { color: var(--account-ink) !important; opacity: .75; }
+@media (min-width: 900px) {
+  .auth-modal-backdrop { justify-items: end; padding-inline: clamp(1.5rem,4vw,4rem); }
+}

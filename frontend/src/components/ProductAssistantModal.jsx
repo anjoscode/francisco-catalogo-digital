@@ -4,6 +4,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 import useModalFocus from '../useModalFocus';
+import { productMainPhoto } from '../config/productMedia';
 
 const STEPS = [
   {
@@ -31,6 +32,12 @@ const STEPS = [
         description: 'Explore os cafés Marita disponíveis no catálogo',
         icon: '☕',
         categoryMatch: ['saude-cafes', 'cafes', 'marita']
+      },
+      {
+        id: 'cuidados',
+        title: 'Cuidados Pessoais',
+        description: 'Explore os produtos da categoria Cuidados Pessoais',
+        icon: '🌿'
       },
       {
         id: 'presente',
@@ -79,6 +86,10 @@ const STEPS = [
 
 // ── OPÇÕES DINÂMICAS DA ETAPA 3 CONFORME OBJETIVO DA ETAPA 1 ─────────────────
 const DYNAMIC_STYLE_OPTIONS = {
+  cuidados: [
+    { id: 'facial', title: 'Limpeza facial', description: 'Sabonetes e produtos de limpeza facial', icon: '🌿', keywords: ['facial', 'sabonete'] },
+    { id: 'geral', title: 'Ver cuidados pessoais', description: 'Consulte os itens da categoria', icon: '🌿', keywords: [] },
+  ],
   // 1. Perfumaria: opções puramente olfativas
   perfumaria: [
     {
@@ -169,9 +180,10 @@ const DYNAMIC_STYLE_OPTIONS = {
 // Funções utilitárias estritas para detecção e isolamento de gênero
 function isProductFeminine(product) {
   if (!product) return false;
-  if (product.category_id === 1) return true;
   const cat = (product.category_name || '').toLowerCase();
   if (cat.includes('feminin')) return true;
+  if (cat.includes('masculin')) return false;
+  if (product.category_id === 1) return true;
 
   const name = (product.name || '').toLowerCase();
   const desc = (product.description || '').toLowerCase();
@@ -191,9 +203,10 @@ function isProductFeminine(product) {
 
 function isProductMasculine(product) {
   if (!product) return false;
-  if (product.category_id === 2) return true;
   const cat = (product.category_name || '').toLowerCase();
   if (cat.includes('masculin')) return true;
+  if (cat.includes('feminin')) return false;
+  if (product.category_id === 2) return true;
 
   const name = (product.name || '').toLowerCase();
   const desc = (product.description || '').toLowerCase();
@@ -335,6 +348,8 @@ function ProductAssistantModal({
         if (!full.includes('marita') && !full.includes('café') && prod.category_id !== 5) {
           return false;
         }
+      } else if (focusId === 'cuidados') {
+        if (prod.category_name !== 'Cuidados Pessoais') return false;
       } else if (focusId === 'presente') {
         // Presente: respeita o gênero estrito selecionado
         if (targetGender === 'masc' && isFem) return false;
@@ -346,7 +361,7 @@ function ProductAssistantModal({
 
     // Se o filtro estrito não encontrou nenhum produto (cenário raro), faz fallback mantendo ESTRITAMENTE o gênero
     let candidatePool = strictlyEligibleProducts;
-    if (candidatePool.length === 0) {
+    if (candidatePool.length === 0 && focusId !== 'cuidados') {
       candidatePool = products.filter((prod) => {
         if (targetGender === 'masc') return !isProductFeminine(prod);
         if (targetGender === 'fem') return !isProductMasculine(prod);
@@ -357,7 +372,7 @@ function ProductAssistantModal({
     // PASSO 2: PONTUAÇÃO (SCORE) DENTRO DO POOL ESTRITAMENTE VÁLIDO
     const scoredList = candidatePool.map((prod) => {
       let score = 10; // Base score para todos os elegíveis estritos
-      const fullText = `${prod.name} ${prod.description} ${prod.category_name}`.toLowerCase();
+      const fullText = [prod.name, prod.description, prod.category_name, prod.olfactory_family, ...(prod.olfactory_notes || [])].join(' ').toLowerCase();
 
       // Afinidade com o estilo escolhido dinamicamente
       styleKeywords.forEach((kw) => {
@@ -514,7 +529,7 @@ function ProductAssistantModal({
               {recommendedProducts.map((prod) => (
                 <div key={prod.id} className="assistant-rec-card">
                   <div className="rec-card-img-box">
-                    <RecommendationPhoto src={prod.image_url} />
+                    <RecommendationPhoto src={productMainPhoto(prod)} />
                   </div>
                   <div className="rec-card-details">
                     <span className="rec-card-category">{prod.category_name}</span>

@@ -145,18 +145,18 @@ INSERT INTO categories (id, name, slug) VALUES
 -- Produtos Reais com Imagens
 INSERT INTO products (id, category_id, name, description, price, image_url, is_featured, is_active) VALUES
   -- Perfumaria Fina — Linha Pocket 15ml
-  (1, 1, "Deo Colônia 521 Sexy's - 15ml", 'Fragrância feminina sedutora e marcante, perfeita para momentos especiais. Alta fixação em embalagem de bolso prática de 15ml.', 49.90, '/images/atlantica-1.jpg', TRUE, TRUE),
-  (2, 2, "Polo Club Men's - 15ml", 'Fragrância masculina elegante e clássica com toque refrescante e amadeirado. Ideal para o dia a dia e trabalho.', 32.00, '/images/atlantica-2.jpg', TRUE, TRUE),
-  (3, 1, "Amore (Inspirado em J'adore) - 15ml", 'Sofisticação floral refinada inspirada em um dos maiores clássicos da perfumaria mundial. Aroma luminoso e feminino.', 59.90, '/images/atlantica-3.jpg', TRUE, TRUE),
-  (4, 2, "Champion Men's - 15ml", 'Fragrância enérgica para homens de presença e determinação. Combinação potente de notas aromáticas e especiarias.', 98.50, '/images/atlantica-2.jpg', FALSE, TRUE),
+  (1, 1, "Deo Colônia 521 Sexy's - 15ml", 'Fragrância feminina sedutora e marcante, perfeita para momentos especiais. Alta fixação em embalagem de bolso prática de 15ml.', 50.00, '/images/atlantica-1.jpg', TRUE, TRUE),
+  (2, 2, "Polo Club Men's - 15ml", 'Fragrância masculina elegante e clássica com toque refrescante e amadeirado. Ideal para o dia a dia e trabalho.', 50.00, '/images/atlantica-2.jpg', TRUE, TRUE),
+  (3, 1, "Amore (Inspirado em J'adore) - 15ml", 'Sofisticação floral refinada inspirada em um dos maiores clássicos da perfumaria mundial. Aroma luminoso e feminino.', 50.00, '/images/atlantica-3.jpg', TRUE, TRUE),
+  (4, 2, "Champion Men's - 15ml", 'Fragrância enérgica para homens de presença e determinação. Combinação potente de notas aromáticas e especiarias.', 50.00, '/images/atlantica-2.jpg', FALSE, TRUE),
 
   -- Perfumaria Fina — Frascos Médios (50ml — R$ 100,00)
   (6, 1, 'Deo Colônia Lady Millionaire - Frasco Médio 50ml', 'Fragrância feminina marcante em frasco médio de 50ml. Buquê floral refinado com acordes de flor de laranjeira e mel. Ref. Lady Million.', 100.00, '/images/atlantica-1.jpg', TRUE, TRUE),
   (7, 2, 'Deo Colônia Invictus Men - Frasco Médio 50ml', 'Fragrância masculina vibrante em frasco médio de 50ml. Notas marinhas frescas com acordes amadeirados nobres. Ref. Invictus.', 100.00, '/images/atlantica-2.jpg', TRUE, TRUE),
 
-  -- Perfumaria Fina — Frascos Grandes (100ml — R$ 180,00)
-  (8, 1, 'Eau de Parfum Sublime Velvet - Frasco Grande 100ml', 'Fragrância floral oriental de alta concentração em frasco grande de 100ml. Elegância absoluta com projeção marcante. Ref. Good Girl.', 180.00, '/images/atlantica-3.jpg', TRUE, TRUE),
-  (9, 2, 'Eau de Parfum Sauvage Noir - Frasco Grande 100ml', 'Fragrância masculina nobre em frasco grande de 100ml. Bergamota fresca e âmbar potente com longa duração. Ref. Sauvage.', 180.00, '/images/atlantica-2.jpg', TRUE, TRUE),
+  -- Perfumaria Fina — Frascos Grandes (100ml — R$ 240,00)
+  (8, 1, 'Eau de Parfum Sublime Velvet - Frasco Grande 100ml', 'Fragrância floral oriental de alta concentração em frasco grande de 100ml. Elegância absoluta com projeção marcante. Ref. Good Girl.', 240.00, '/images/atlantica-3.jpg', TRUE, TRUE),
+  (9, 2, 'Eau de Parfum Sauvage Noir - Frasco Grande 100ml', 'Fragrância masculina nobre em frasco grande de 100ml. Bergamota fresca e âmbar potente com longa duração. Ref. Sauvage.', 240.00, '/images/atlantica-2.jpg', TRUE, TRUE),
 
   -- Massagem & Alívio Muscular (Geoflex — R$ 35,00)
   (5, 4, 'Geoflex Massageador Pós-Treino 120g', 'Gel massageador com ação refrescante e revigorante. Alivia tensões musculares, cansaço físico e auxilia na recuperação pós-treino.', 35.00, '/images/geoflex.jpg', TRUE, TRUE),
@@ -169,6 +169,30 @@ INSERT INTO products (id, category_id, name, description, price, image_url, is_f
   (14, 5, 'Café Marita 3.0 Plus (100g)', 'Blend gourmet enriquecido com Psyllium, Erva-Mate e Garcinia Mangostana na versão plus. Saciedade prolongada e equilíbrio digestivo.', 119.98, '/images/atlantica-1.jpg', TRUE, TRUE),
   (15, 5, 'Café Marita 3.0 (100g)', 'O consagrado café funcional com Psyllium, Erva-Mate e Garcinia Mangostana. Bloqueador natural de apetite e controle da saciedade.', 119.98, '/images/atlantica-1.jpg', TRUE, TRUE);
 
+INSERT INTO categories (name, slug)
+SELECT 'Cuidados Pessoais', 'cuidados-pessoais'
+WHERE NOT EXISTS (SELECT 1 FROM categories WHERE slug = 'cuidados-pessoais');
+
+INSERT INTO products (category_id, name, description, price, image_url, is_featured, is_active)
+SELECT c.id, 'Sabonete Antiacne (100 ml) — Atlântica Natural', 'Sabonete facial com enxofre e ácido salicílico para a limpeza da pele oleosa e com tendência à acne. Auxilia no controle da oleosidade.', 59.90, '/images/sabonete-antiacne-100ml.webp', FALSE, TRUE
+FROM categories AS c
+WHERE c.slug = 'cuidados-pessoais'
+  AND NOT EXISTS (
+    SELECT 1 FROM products AS existing
+    WHERE existing.category_id = c.id
+      AND (existing.name = 'Sabonete Antiacne (100 ml) — Atlântica Natural' OR existing.image_url = '/images/sabonete-antiacne-100ml.webp')
+  );
+
+INSERT INTO products (category_id, name, description, price, image_url, is_featured, is_active)
+SELECT c.id, 'Perfume 521 VIP Rose (15 ml) — Bortoletto', 'Fragrância feminina da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.', 50.00, '/images/521-vip-rose-15ml.webp', FALSE, TRUE
+FROM categories AS c
+WHERE c.slug = 'perfumes-femininos'
+  AND NOT EXISTS (
+    SELECT 1 FROM products AS existing
+    WHERE existing.category_id = c.id
+      AND (existing.name = 'Perfume 521 VIP Rose (15 ml) — Bortoletto' OR existing.image_url = '/images/521-vip-rose-15ml.webp')
+  );
+
 -- Administrador Padrão
 INSERT INTO administrators (name, email, password_hash) VALUES
   ('Francisco Admin', 'admin@francisco.com', '$2b$10$wT8.kZzK7fP4aV8i7U4WqeR9sN6qVz4mZ6q4y7qKj4U6v8mK4y9Wy');
@@ -176,3 +200,5 @@ INSERT INTO administrators (name, email, password_hash) VALUES
 -- Configurações da Loja
 INSERT INTO store_settings (id, store_name, whatsapp_number, greeting_message) VALUES
   (1, 'FRANCISCO — Produtos & Bem-Estar', '5511999999999', 'Olá! Seja bem-vindo ao catálogo FRANCISCO — Produtos & Bem-Estar. Escolha seus produtos e envie seu pedido diretamente para nosso atendimento no WhatsApp.');
+
+-- Carga adicional da linha Bortoletto: execute database/expandir_catalogo_bortoletto.sql.

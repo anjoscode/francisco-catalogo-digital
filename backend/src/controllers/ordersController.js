@@ -2,178 +2,138 @@
 // Controlador de Pedidos e Geração de Mensagem para o WhatsApp
 const db = require('../config/database');
 
-// 1. Criar novo pedido (Checkout do Cliente)
-// POST /api/orders
-// Body esperado:
-// {
-//   customer_name: "Maria Silva",
-//   customer_phone: "11988887777",
-//   delivery_address: "Rua das Rosas, 100",
-//   items: [ { product_id: 1, quantity: 2, price: 129.90, name: "Perfume..." } ]
-// }
-async function createOrder(req, res) {
+const MAX_TOTAL_CENTS = 9999999999;
+
+function requestedLines(items) {
+  if (!Array.isArray(items) || !items.length || items.length > 100) return null;
+  const lines = items.map((item) => ({
+    id: Number(item?.product_id ?? item?.id),
+    quantity: Number(item?.quantity ?? 1),
+    quotedName: typeof item?.name === 'string' ? item.name : null,
+    quotedPrice: item?.price ?? item?.unit_price,
+  }));
+  return lines.every(({ id, quantity }) =>
+    Number.isSafeInteger(id) && id > 0 && Number.isInteger(quantity) && quantity > 0 && quantity <= 2147483647
+  ) ? lines : null;
+}
+
+function priceOrder(lines, products) {
+  const catalog = new Map(products.filter((p) => Number(p.is_active) === 1).map((p) => [Number(p.id), p]));
+  const items = [];
+  let totalCents = 0;
+  for (const line of lines) {
+    const product = catalog.get(line.id);
+    if (!product || (line.quotedName && line.quotedName !== product.name)) return { error: 'Um produto do carrinho não está mais disponível. Remova o item e tente novamente.' };
+    const cents = Math.round(Number(product.price) * 100);
+    if (!Number.isSafeInteger(cents) || cents < 0) return { error: 'Não foi possível confirmar o preço de um dos produtos.' };
+    if (line.quotedPrice != null && Math.round(Number(line.quotedPrice) * 100) !== cents) {
+      return { error: 'O preço de um item mudou. Atualize o catálogo e confira o carrinho antes de continuar.' };
+    }
+    totalCents += cents * line.quantity;
+    if (totalCents > MAX_TOTAL_CENTS) return { error: 'O valor do pedido excede o limite aceito.' };
+    items.push({ product_id: Number(product.id), name: product.name, quantity: line.quantity, price: cents / 100 });
+  }
+  return { items, total: totalCents / 100 };
+}
+
+async function insertMysqlOrder(connection, order, items) {
+  const common = [order.customer_name, order.customer_phone];
+  let result;
   try {
-    const { 
-      customer_name, 
-      customer_phone, 
-      delivery_address, 
-      payment_method, 
-      change_for, 
-      notes, 
-      items 
-    } = req.body;
-
-    if (!customer_name || !items || !Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({ erro: 'Por favor, informe seu nome e ao menos um produto no carrinho.' });
-    }
-
-    if (!delivery_address || !delivery_address.trim()) {
-      return res.status(400).json({ erro: 'Por favor, informe o endereço completo para entrega.' });
-    }
-
-    // Calcula o valor total do pedido
-    const total_amount = items.reduce((total, item) => {
-      return total + (parseFloat(item.price || item.unit_price) * parseInt(item.quantity || 1));
-    }, 0);
-
-    // Obtém o número de WhatsApp da loja configurado no banco (parâmetro configurável)
-    let whatsappStore = process.env.WHATSAPP_NUMBER || '';
-    let storeName = process.env.STORE_NAME || 'FRANCISCO — Produtos & Bem-Estar';
-
-    const cleanPayment = payment_method || 'pix';
-    const cleanChange = change_for ? String(change_for).trim() : '';
-    const cleanNotes = notes ? String(notes).trim() : '';
-    const phoneInformado = customer_phone && customer_phone.trim() ? customer_phone.trim() : 'Direto no WhatsApp';
-
-    if (!db.isUsingFallback()) {
-      try {
-        const [settings] = await db.query('SELECT * FROM store_settings LIMIT 1');
-        if (settings && settings.whatsapp_number) {
-          whatsappStore = settings.whatsapp_number;
-          storeName = settings.store_name;
-        }
-
-        // 1. Tenta inserir com as novas colunas ou compatibilidade
-        let orderId = null;
-        try {
-          const orderSql = `
-            INSERT INTO orders (customer_name, customer_phone, delivery_address, total_amount, payment_method, change_for, notes, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, 'pendente')
-          `;
-          const orderResult = await db.query(orderSql, [
-            customer_name.trim(),
-            phoneInformado,
-            delivery_address.trim(),
-            total_amount.toFixed(2),
-            cleanPayment,
-            cleanChange,
-            cleanNotes
-          ]);
-          orderId = orderResult.insertId;
-        } catch (colErr) {
-          // Fallback para schema sem as colunas extras de pagamento
-          const simpleSql = `
-            INSERT INTO orders (customer_name, customer_phone, delivery_address, total_amount, status)
-            VALUES (?, ?, ?, ?, 'pendente')
-          `;
-          const orderResult = await db.query(simpleSql, [
-            customer_name.trim(),
-            phoneInformado,
-            `${delivery_address.trim()} [Pagamento: ${cleanPayment}${cleanChange ? ` | Troco: ${cleanChange}` : ''}] ${cleanNotes ? `(Obs: ${cleanNotes})` : ''}`,
-            total_amount.toFixed(2)
-          ]);
-          orderId = orderResult.insertId;
-        }
-
-        // 2. Insere itens
-        for (const item of items) {
-          const itemSql = `
-            INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity)
-            VALUES (?, ?, ?, ?, ?)
-          `;
-          await db.query(itemSql, [
-            orderId,
-            item.product_id || item.id,
-            item.name || item.product_name,
-            parseFloat(item.price || item.unit_price),
-            parseInt(item.quantity || 1)
-          ]);
-        }
-
-        const whatsappUrl = formatWhatsAppLink(
-          whatsappStore,
-          orderId,
-          customer_name.trim(),
-          phoneInformado,
-          delivery_address.trim(),
-          cleanPayment,
-          cleanChange,
-          cleanNotes,
-          items,
-          total_amount
-        );
-
-        return res.status(201).json({
-          mensagem: 'Pedido registrado com sucesso!',
-          order_id: orderId,
-          total_amount,
-          whatsapp_url: whatsappUrl
-        });
-      } catch (sqlError) {
-        console.warn('Erro ao gravar pedido no MySQL, utilizando contingência:', sqlError.message);
-      }
-    }
-
-    // Modo Contingência (Fallback)
-    const orderId = db.mockData.orders.length > 0 ? Math.max(...db.mockData.orders.map(o => o.id)) + 1 : 101;
-    const novoPedido = {
-      id: orderId,
-      customer_name: customer_name.trim(),
-      customer_phone: phoneInformado,
-      delivery_address: delivery_address.trim(),
-      payment_method: cleanPayment,
-      change_for: cleanChange,
-      notes: cleanNotes,
-      total_amount,
-      status: 'pendente',
-      created_at: new Date()
-    };
-    db.mockData.orders.unshift(novoPedido);
-
-    // Itens
-    items.forEach(item => {
-      db.mockData.order_items.push({
-        id: db.mockData.order_items.length + 1,
-        order_id: orderId,
-        product_id: item.product_id || item.id,
-        product_name: item.name || item.product_name,
-        unit_price: parseFloat(item.price || item.unit_price),
-        quantity: parseInt(item.quantity || 1)
-      });
-    });
-
-    const whatsappUrl = formatWhatsAppLink(
-      whatsappStore,
-      orderId,
-      customer_name.trim(),
-      phoneInformado,
-      delivery_address.trim(),
-      cleanPayment,
-      cleanChange,
-      cleanNotes,
-      items,
-      total_amount
+    [result] = await connection.query(
+      'INSERT INTO orders (customer_name, customer_phone, delivery_address, total_amount, payment_method, change_for, notes, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [...common, order.delivery_address, order.total_amount, order.payment_method, order.change_for, order.notes, order.status]
     );
+  } catch (error) {
+    if (error.code !== 'ER_BAD_FIELD_ERROR') throw error;
+    const details = [`Pagamento: ${order.payment_method}`, order.change_for && `Troco: ${order.change_for}`, order.notes && `Obs: ${order.notes}`].filter(Boolean);
+    [result] = await connection.query(
+      'INSERT INTO orders (customer_name, customer_phone, delivery_address, total_amount, status) VALUES (?, ?, ?, ?, ?)',
+      [...common, `${order.delivery_address} [${details.join(' | ')}]`, order.total_amount, order.status]
+    );
+  }
+  await connection.query(
+    'INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity) VALUES ?',
+    [items.map((item) => [result.insertId, item.product_id, item.name, item.price, item.quantity])]
+  );
+  return result.insertId;
+}
 
+async function createOrder(req, res) {
+  const { customer_name, customer_phone, delivery_address, payment_method, change_for, notes, items: requested } = req.body || {};
+  const lines = requestedLines(requested);
+  if (typeof customer_name !== 'string' || !customer_name.trim() ||
+      typeof delivery_address !== 'string' || !delivery_address.trim() || !lines) {
+    return res.status(400).json({ erro: 'Informe nome, endereço e produtos com quantidades válidas.' });
+  }
+
+  const phone = typeof customer_phone === 'string' ? customer_phone.trim() : '';
+  const order = {
+    customer_name: customer_name.trim(),
+    customer_phone: phone || 'Direto no WhatsApp',
+    delivery_address: delivery_address.trim(),
+    payment_method: payment_method || 'pix',
+    change_for: typeof change_for === 'string' ? change_for.trim() : '',
+    notes: typeof notes === 'string' ? notes.trim() : '',
+    status: 'pendente',
+  };
+
+  let connection;
+  let inTransaction = false;
+  try {
+    const fallback = db.isUsingFallback();
+    let products = db.mockData.products;
+    let settings = db.mockData.store_settings;
+    if (!fallback) {
+      connection = await db.pool.getConnection();
+      await connection.beginTransaction();
+      inTransaction = true;
+      const ids = [...new Set(lines.map(({ id }) => id))].sort((a, b) => a - b);
+      [products] = await connection.query('SELECT id, name, price, is_active FROM products WHERE id IN (?) ORDER BY id FOR UPDATE', [ids]);
+      [[settings]] = await connection.query('SELECT whatsapp_number FROM store_settings LIMIT 1');
+    }
+
+    const quote = priceOrder(lines, products);
+    if (quote.error) {
+      if (inTransaction) { await connection.rollback(); inTransaction = false; }
+      return res.status(409).json({ erro: quote.error });
+    }
+    order.total_amount = quote.total;
+    let orderId;
+    if (fallback) {
+      orderId = db.mockData.orders.length ? Math.max(...db.mockData.orders.map((p) => p.id)) + 1 : 101;
+      const nextItemId = db.mockData.order_items.reduce((max, item) => Math.max(max, item.id), 0) + 1;
+      const newItems = quote.items.map((item, index) => ({
+        id: nextItemId + index, order_id: orderId, product_id: item.product_id,
+        product_name: item.name, unit_price: item.price, quantity: item.quantity,
+      }));
+      db.mockData.orders.unshift({ id: orderId, ...order, created_at: new Date() });
+      db.mockData.order_items.push(...newItems);
+    } else {
+      orderId = await insertMysqlOrder(connection, order, quote.items);
+      await connection.commit();
+      inTransaction = false;
+    }
+
+    const configuredPhone = settings?.whatsapp_number || process.env.WHATSAPP_NUMBER || '';
+    const whatsappUrl = formatWhatsAppLink(
+      configuredPhone, orderId, order.customer_name, order.customer_phone, order.delivery_address,
+      order.payment_method, order.change_for, order.notes, quote.items, quote.total
+    );
     return res.status(201).json({
       mensagem: 'Pedido registrado com sucesso!',
       order_id: orderId,
-      total_amount,
-      whatsapp_url: whatsappUrl
+      total_amount: quote.total,
+      whatsapp_url: whatsappUrl,
     });
   } catch (error) {
-    console.error('Erro ao processar pedido:', error);
-    res.status(500).json({ erro: 'Erro interno ao salvar pedido.' });
+    if (inTransaction) {
+      try { await connection.rollback(); } catch (rollbackError) { console.error('Falha ao reverter pedido:', rollbackError.code); }
+    }
+    console.error('Erro ao processar pedido:', error.code || error.name);
+    return res.status(500).json({ erro: 'Não foi possível registrar o pedido.' });
+  } finally {
+    connection?.release();
   }
 }
 

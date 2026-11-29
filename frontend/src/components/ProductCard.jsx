@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { productMainPhoto } from '../config/productMedia';
 import { formatPrice } from '../config/storeConfig';
 import { StorefrontIcon } from './StorefrontIcon';
 
 function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false }) {
   const [failedImage, setFailedImage] = useState(null);
-  const { name, category_name: category, image_url: imageUrl, price } = product;
+  const { name, category_name: category, price } = product;
+  const imageUrl = productMainPhoto(product);
   const size = !editorial && name?.match(/\d+(?:[.,]\d+)?\s*(ml|g)\b/i)?.[0];
 
   return (
@@ -16,7 +18,7 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false 
         onClick={() => onOpenQuickView(product)}
       >
         {imageUrl && imageUrl !== failedImage ? (
-          <img src={imageUrl} alt="" loading="lazy" onError={() => setFailedImage(imageUrl)} />
+          <img src={imageUrl} alt="" loading="lazy" decoding="async" onError={() => setFailedImage(imageUrl)} />
         ) : (
           <span>Foto indisponível</span>
         )}

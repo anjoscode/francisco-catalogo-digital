@@ -1,0 +1,1969 @@
+[
+  {
+    "key": "521-hera-vip:15",
+    "fallbackId": 1001,
+    "name": "521 Hera VIP (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 Hera VIP é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/6782a270-c6f3-4b73-bdcc-c4514fc50282.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-hera-vip-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/6782a270-c6f3-4b73-bdcc-c4514fc50282.jpeg"
+  },
+  {
+    "key": "521-hera-vip:100",
+    "fallbackId": 1002,
+    "name": "521 Hera VIP (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 Hera VIP é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8395f721-9014-459d-a834-bffb23ad1708.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-hera-vip-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8395f721-9014-459d-a834-bffb23ad1708.jpg"
+  },
+  {
+    "key": "521-number-men:15",
+    "fallbackId": 1003,
+    "name": "521 Number Men (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "521 Number Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/0ebe4db1-bdc1-40fa-83b4-ef49318bc0c9.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-number-men-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0ebe4db1-bdc1-40fa-83b4-ef49318bc0c9.jpeg"
+  },
+  {
+    "key": "521-number-men:100",
+    "fallbackId": 1004,
+    "name": "521 Number Men (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "521 Number Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7b686e92-870e-441c-b590-05bded5cfbc2.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-number-men-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7b686e92-870e-441c-b590-05bded5cfbc2.jpg"
+  },
+  {
+    "key": "521-sexys:15",
+    "fallbackId": 1005,
+    "name": "521 Sexy's (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 Sexy's é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/1cb19ab6-45ae-478a-ad65-beb1a11876d9.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-sexys-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1cb19ab6-45ae-478a-ad65-beb1a11876d9.jpeg",
+    "aliases": [
+      "Deo Colônia 521 Sexy's - 15ml"
+    ]
+  },
+  {
+    "key": "521-sexys:100",
+    "fallbackId": 1006,
+    "name": "521 Sexy's (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 Sexy's é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ae55a321-6c1f-4feb-a509-bcf58457010d.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-sexys-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ae55a321-6c1f-4feb-a509-bcf58457010d.jpg"
+  },
+  {
+    "key": "521-vip-black:15",
+    "fallbackId": 1007,
+    "name": "521 VIP Black (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "521 VIP Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d56f80df-294e-4b06-ad6d-bac3d81f0af6.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-black-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d56f80df-294e-4b06-ad6d-bac3d81f0af6.jpeg"
+  },
+  {
+    "key": "521-vip-black:100",
+    "fallbackId": 1008,
+    "name": "521 VIP Black (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "521 VIP Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/00ed85c2-4ff0-4138-a46b-5a4db3bab459.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-black-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/00ed85c2-4ff0-4138-a46b-5a4db3bab459.jpg"
+  },
+  {
+    "key": "521-vip-men:15",
+    "fallbackId": 1009,
+    "name": "521 VIP Men (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "521 VIP Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://http2.mlstatic.com/D_Q_NP_972167-MLA86774535654_072025-O.webp",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-men-15ml",
+    "imageSource": "https://http2.mlstatic.com/D_Q_NP_972167-MLA86774535654_072025-O.webp",
+    "imageCredit": "https://www.mercadolivre.com.br/perfume-521-vip-men-masculino-ref-15ml-bortoletto/p/MLB39120170"
+  },
+  {
+    "key": "521-vip-men:100",
+    "fallbackId": 1010,
+    "name": "521 VIP Men (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "521 VIP Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/9c076407-311b-49c3-b74f-028394d3541a.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-men-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9c076407-311b-49c3-b74f-028394d3541a.jpg"
+  },
+  {
+    "key": "521-vip-rose:15",
+    "fallbackId": 1011,
+    "name": "521 VIP Rose (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 VIP Rose é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "/images/521-vip-rose-15ml.webp",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-rose-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/cbd1f7e5-9c6e-4228-bca9-3e127d520bf7.jpeg"
+  },
+  {
+    "key": "521-vip-rose:100",
+    "fallbackId": 1012,
+    "name": "521 VIP Rose (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 VIP Rose é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/e0518de3-368f-4800-9b87-fc4cbe0a4ce6.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-rose-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e0518de3-368f-4800-9b87-fc4cbe0a4ce6.jpg"
+  },
+  {
+    "key": "521-vip-rose-elixir:15",
+    "fallbackId": 1013,
+    "name": "521 VIP Rose Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 VIP Rose Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/0f232200-5fc4-4052-b70a-64a7f3137e1b.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-rose-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0f232200-5fc4-4052-b70a-64a7f3137e1b.jpeg"
+  },
+  {
+    "key": "521-vip-rose-elixir:100",
+    "fallbackId": 1014,
+    "name": "521 VIP Rose Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "521 VIP Rose Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/13e16f96-dd77-4c6f-8017-9e8a080e2c47.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-rose-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/13e16f96-dd77-4c6f-8017-9e8a080e2c47.jpeg"
+  },
+  {
+    "key": "advance:15",
+    "fallbackId": 1015,
+    "name": "Advance (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Advance é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/aabd22fa-049e-4356-a93d-0b2ac6ae3ef5.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-advance-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/aabd22fa-049e-4356-a93d-0b2ac6ae3ef5.jpeg"
+  },
+  {
+    "key": "advance:100",
+    "fallbackId": 1016,
+    "name": "Advance (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Advance é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d1d63986-e58f-4b56-9034-2bf0dc480bfd.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-advance-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d1d63986-e58f-4b56-9034-2bf0dc480bfd.jpeg"
+  },
+  {
+    "key": "al-asad:15",
+    "fallbackId": 1017,
+    "name": "Al-Asad (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Al-Asad é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/62b1d4a2-5980-4f1e-a40a-a12e4eff1c29.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-al-asad-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/62b1d4a2-5980-4f1e-a40a-a12e4eff1c29.jpg"
+  },
+  {
+    "key": "al-asad:100",
+    "fallbackId": 1018,
+    "name": "Al-Asad (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Al-Asad é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/487524d7-6edd-4d33-a9f6-9c30db6e7e3e.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-al-asad-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/487524d7-6edd-4d33-a9f6-9c30db6e7e3e.jpg"
+  },
+  {
+    "key": "alpha-intense:15",
+    "fallbackId": 1019,
+    "name": "Alpha Intense (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Alpha Intense é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/049e5720-9650-47a4-b299-56343b603cde.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-alpha-intense-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/049e5720-9650-47a4-b299-56343b603cde.png"
+  },
+  {
+    "key": "alpha-intense:100",
+    "fallbackId": 1020,
+    "name": "Alpha Intense (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Alpha Intense é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/70165800-38bb-4baf-87c0-3637d848b8cd.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-alpha-intense-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/70165800-38bb-4baf-87c0-3637d848b8cd.png"
+  },
+  {
+    "key": "ametista:15",
+    "fallbackId": 1021,
+    "name": "Ametista (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Ametista é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/c5507c91-fd6c-481f-8967-48f9c260ebda.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-ametista-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/c5507c91-fd6c-481f-8967-48f9c260ebda.png"
+  },
+  {
+    "key": "ametista:100",
+    "fallbackId": 1022,
+    "name": "Ametista (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Ametista é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/4197e70a-61a9-4b6e-8cfb-25ac0e289460.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-ametista-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4197e70a-61a9-4b6e-8cfb-25ac0e289460.png"
+  },
+  {
+    "key": "amore-mio:15",
+    "fallbackId": 1023,
+    "name": "Amore Mio (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Amore Mio é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/e1e0ce2a-a0ef-4614-8ebb-bd9d430d4a97.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-amore-mio-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e1e0ce2a-a0ef-4614-8ebb-bd9d430d4a97.jpeg",
+    "aliases": [
+      "Amore (Inspirado em J'adore) - 15ml"
+    ]
+  },
+  {
+    "key": "amore-mio:100",
+    "fallbackId": 1024,
+    "name": "Amore Mio (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Amore Mio é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ef7022b3-8abf-467b-a0b0-20ec2c63e9c8.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-amore-mio-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ef7022b3-8abf-467b-a0b0-20ec2c63e9c8.jpg"
+  },
+  {
+    "key": "angel-elixir:15",
+    "fallbackId": 1025,
+    "name": "Angeli Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Angeli Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/cd53d8ef-380a-47ba-a8fb-2e9e3f2c41ad.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-angel-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/cd53d8ef-380a-47ba-a8fb-2e9e3f2c41ad.png",
+    "aliases": [
+      "Angel Elixir (15 ml)"
+    ]
+  },
+  {
+    "key": "angel-elixir:100",
+    "fallbackId": 1026,
+    "name": "Angeli Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Angeli Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/5533b742-1be0-4efe-85b1-8352cf47c7a7.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-angel-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/5533b742-1be0-4efe-85b1-8352cf47c7a7.png",
+    "aliases": [
+      "Angel Elixir (100 ml)"
+    ]
+  },
+  {
+    "key": "angeli:15",
+    "fallbackId": 1027,
+    "name": "Angeli (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Angeli é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/322844e4-cc1a-490f-86ae-70fb4ded39e9.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-angeli-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/322844e4-cc1a-490f-86ae-70fb4ded39e9.jpeg"
+  },
+  {
+    "key": "angeli:100",
+    "fallbackId": 1028,
+    "name": "Angeli (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Angeli é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/f0914291-8454-4774-a58f-b0d255f0b065.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-angeli-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/f0914291-8454-4774-a58f-b0d255f0b065.jpg"
+  },
+  {
+    "key": "aqua-for-men:15",
+    "fallbackId": 1029,
+    "name": "Aqua For Men (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Aqua For Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/23d99814-1b05-43c2-bffc-b980580d3004.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-aqua-for-men-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/23d99814-1b05-43c2-bffc-b980580d3004.jpeg",
+    "olfactory": {
+      "notes": [
+        "Notas marinhas",
+        "Notas cítricas"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "aqua-for-men:100",
+    "fallbackId": 1030,
+    "name": "Aqua For Men (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Aqua For Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/961d96f3-8131-47ca-b534-8993fa484990.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-aqua-for-men-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/961d96f3-8131-47ca-b534-8993fa484990.jpg",
+    "olfactory": {
+      "notes": [
+        "Notas marinhas",
+        "Notas cítricas"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "asad-elixir:15",
+    "fallbackId": 1031,
+    "name": "Al-Asad Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Al-Asad Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/56a93e46-ceb0-4102-a39c-ac5c663755ec.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-asad-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/56a93e46-ceb0-4102-a39c-ac5c663755ec.png",
+    "aliases": [
+      "Asad Elixir (15 ml)"
+    ]
+  },
+  {
+    "key": "asad-elixir:100",
+    "fallbackId": 1032,
+    "name": "Al-Asad Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Al-Asad Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/229523ac-04ce-4150-b481-9a45a172e1fb.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-asad-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/229523ac-04ce-4150-b481-9a45a172e1fb.png",
+    "aliases": [
+      "Asad Elixir (100 ml)"
+    ]
+  },
+  {
+    "key": "athenna:15",
+    "fallbackId": 1033,
+    "name": "Athenna (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Athenna é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a9e372ec-d10c-4ccc-877a-c9248ff32a00.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-athenna-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a9e372ec-d10c-4ccc-877a-c9248ff32a00.jpeg"
+  },
+  {
+    "key": "athenna:100",
+    "fallbackId": 1034,
+    "name": "Athenna (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Athenna é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/44cc1ddb-8367-469c-a87e-eb7686edca48.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-athenna-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/44cc1ddb-8367-469c-a87e-eb7686edca48.jpg"
+  },
+  {
+    "key": "bali:15",
+    "fallbackId": 1035,
+    "name": "Bali (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Bali é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/cbfc21fb-a8fc-4944-98f0-53054b950a39.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-bali-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/cbfc21fb-a8fc-4944-98f0-53054b950a39.jpg"
+  },
+  {
+    "key": "bali:100",
+    "fallbackId": 1036,
+    "name": "Bali (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Bali é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/5b38fa45-5bb5-4eb4-bd0d-90ce1d45e639.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-bali-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/5b38fa45-5bb5-4eb4-bd0d-90ce1d45e639.jpg"
+  },
+  {
+    "key": "bee:15",
+    "fallbackId": 1037,
+    "name": "Bee (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Bee é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/35317ad3-52bf-469b-af3f-2600b36f61a6.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-bee-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/35317ad3-52bf-469b-af3f-2600b36f61a6.jpeg"
+  },
+  {
+    "key": "bee:100",
+    "fallbackId": 1038,
+    "name": "Bee (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Bee é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/de4c5d85-694e-41fb-ba17-1cbf8792dc0a.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-bee-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/de4c5d85-694e-41fb-ba17-1cbf8792dc0a.jpeg"
+  },
+  {
+    "key": "black-privat:15",
+    "fallbackId": 1039,
+    "name": "Black Privat (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Black Privat é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/4a43ff72-9bbb-460f-912c-ccdeaed6b32a.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-black-privat-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4a43ff72-9bbb-460f-912c-ccdeaed6b32a.jpeg",
+    "olfactory": {
+      "family": "Cítrica aromática",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "black-privat:100",
+    "fallbackId": 1040,
+    "name": "Black Privat (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Black Privat é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/96e45eec-7fc5-4ca4-860b-8625f23eb58c.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-black-privat-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/96e45eec-7fc5-4ca4-860b-8625f23eb58c.jpg",
+    "olfactory": {
+      "family": "Cítrica aromática",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "blackout-silver:15",
+    "fallbackId": 1041,
+    "name": "Blackout Silver (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Blackout Silver é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/183b44f2-f0ca-4415-8999-b476e5c8242f.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-blackout-silver-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/183b44f2-f0ca-4415-8999-b476e5c8242f.jpeg",
+    "olfactory": {
+      "notes": [
+        "Flor de laranjeira",
+        "Noz-moscada",
+        "Lichia",
+        "Fava tonka"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "blackout-silver:100",
+    "fallbackId": 1042,
+    "name": "Blackout Silver (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Blackout Silver é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/314d3a1d-a39f-4be6-92e8-ad8f99dd9d5d.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-blackout-silver-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/314d3a1d-a39f-4be6-92e8-ad8f99dd9d5d.jpg",
+    "olfactory": {
+      "notes": [
+        "Flor de laranjeira",
+        "Noz-moscada",
+        "Lichia",
+        "Fava tonka"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "champion:15",
+    "fallbackId": 1043,
+    "name": "Champion (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Champion é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a1db29f7-7026-4f27-aab1-59f1594ad390.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-champion-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a1db29f7-7026-4f27-aab1-59f1594ad390.jpeg",
+    "olfactory": {
+      "notes": [
+        "Louro",
+        "Notas marinhas",
+        "Madeira de guaiaco"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "aliases": [
+      "Champion Men's - 15ml"
+    ]
+  },
+  {
+    "key": "champion:100",
+    "fallbackId": 1044,
+    "name": "Champion (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Champion é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/b00f5923-e8d8-469e-ba87-d4f40a109953.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-champion-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b00f5923-e8d8-469e-ba87-d4f40a109953.jpg",
+    "olfactory": {
+      "notes": [
+        "Louro",
+        "Notas marinhas",
+        "Madeira de guaiaco"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "cloes:15",
+    "fallbackId": 1045,
+    "name": "Cloes (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Cloes é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/15e49b3c-8688-4d90-b9c1-48c117fd7e93.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-cloes-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/15e49b3c-8688-4d90-b9c1-48c117fd7e93.jpg"
+  },
+  {
+    "key": "cloes:100",
+    "fallbackId": 1046,
+    "name": "Cloes (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Cloes é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d4067733-e026-4507-ad6e-94b3646848ed.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-cloes-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d4067733-e026-4507-ad6e-94b3646848ed.jpg"
+  },
+  {
+    "key": "club-for-men:15",
+    "fallbackId": 1047,
+    "name": "Club For Men (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Club For Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/b52f3c27-bf57-4477-a8ff-899aa85e5018.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-club-for-men-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b52f3c27-bf57-4477-a8ff-899aa85e5018.jpg"
+  },
+  {
+    "key": "club-for-men:100",
+    "fallbackId": 1048,
+    "name": "Club For Men (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Club For Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/4f79d13b-41a3-48d4-adaa-bc091a256c5d.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-club-for-men-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4f79d13b-41a3-48d4-adaa-bc091a256c5d.jpg"
+  },
+  {
+    "key": "crazy-love:15",
+    "fallbackId": 1049,
+    "name": "Crazy Love (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Crazy Love é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8fa4bc85-2ee1-457e-a958-3c0b35f89137.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-crazy-love-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8fa4bc85-2ee1-457e-a958-3c0b35f89137.jpg"
+  },
+  {
+    "key": "crazy-love:100",
+    "fallbackId": 1050,
+    "name": "Crazy Love (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Crazy Love é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/358cb54f-14a5-48b0-9d74-2d3d0811e6e2.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-crazy-love-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/358cb54f-14a5-48b0-9d74-2d3d0811e6e2.jpg"
+  },
+  {
+    "key": "dark-bloom:15",
+    "fallbackId": 1051,
+    "name": "Dark Bloom (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Dark Bloom é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/89d8d819-998f-4a8c-b0b2-6c933abd60a3.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-dark-bloom-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/89d8d819-998f-4a8c-b0b2-6c933abd60a3.jpg",
+    "olfactory": {
+      "family": "Amadeirada aromática",
+      "notes": [
+        "Incenso",
+        "Cedro"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "dark-bloom:100",
+    "fallbackId": 1052,
+    "name": "Dark Bloom (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Dark Bloom é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/cca09596-bac8-43d7-bd6e-3c4bd195e8cb.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-dark-bloom-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/cca09596-bac8-43d7-bd6e-3c4bd195e8cb.jpg",
+    "olfactory": {
+      "family": "Amadeirada aromática",
+      "notes": [
+        "Incenso",
+        "Cedro"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "esplendida:15",
+    "fallbackId": 1053,
+    "name": "Esplêndida (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Esplêndida é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/fec9eacb-2762-420f-beb1-df8506354094.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-esplendida-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/fec9eacb-2762-420f-beb1-df8506354094.jpg"
+  },
+  {
+    "key": "esplendida:100",
+    "fallbackId": 1054,
+    "name": "Esplêndida (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Esplêndida é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/34de1ea7-ebf2-4089-8954-18f7bffd1fc5.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-esplendida-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/34de1ea7-ebf2-4089-8954-18f7bffd1fc5.jpg"
+  },
+  {
+    "key": "euphorica:15",
+    "fallbackId": 1055,
+    "name": "Euphorica (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Euphorica é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/4ebc54cb-9826-4c23-83e8-2e457b6d9068.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-euphorica-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4ebc54cb-9826-4c23-83e8-2e457b6d9068.jpg"
+  },
+  {
+    "key": "euphorica:100",
+    "fallbackId": 1056,
+    "name": "Euphorica (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Euphorica é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/16466576-70e8-448c-ad01-d032872c19b9.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-euphorica-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/16466576-70e8-448c-ad01-d032872c19b9.jpg"
+  },
+  {
+    "key": "f-lavina:15",
+    "fallbackId": 1057,
+    "name": "F. Lavina (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "F. Lavina é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/2a845839-edaa-40eb-b5d8-c68c9e39d602.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-f-lavina-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/2a845839-edaa-40eb-b5d8-c68c9e39d602.jpg"
+  },
+  {
+    "key": "f-lavina:100",
+    "fallbackId": 1058,
+    "name": "F. Lavina (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "F. Lavina é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/52cb678b-8e74-406a-862b-f9a590f55422.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-f-lavina-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/52cb678b-8e74-406a-862b-f9a590f55422.jpg"
+  },
+  {
+    "key": "f-lavina-divine-elixir:15",
+    "fallbackId": 1059,
+    "name": "F. Lavina Divine Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "F. Lavina Divine Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/62e743f5-fd1a-4ad6-80f6-2f0157e35293.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-f-lavina-divine-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/62e743f5-fd1a-4ad6-80f6-2f0157e35293.png"
+  },
+  {
+    "key": "f-lavina-divine-elixir:100",
+    "fallbackId": 1060,
+    "name": "F. Lavina Divine Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "F. Lavina Divine Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/27884dae-e57d-4c95-a39a-977ec4ecebbc.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-f-lavina-divine-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/27884dae-e57d-4c95-a39a-977ec4ecebbc.png"
+  },
+  {
+    "key": "fama:15",
+    "fallbackId": 1061,
+    "name": "Fama (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Fama é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/eb198f5a-b0c8-4e2e-8218-f55fea86913b.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fama-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/eb198f5a-b0c8-4e2e-8218-f55fea86913b.jpg"
+  },
+  {
+    "key": "fama:100",
+    "fallbackId": 1062,
+    "name": "Fama (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Fama é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ad586592-d8e0-44c0-9e76-7d27ca538078.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fama-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ad586592-d8e0-44c0-9e76-7d27ca538078.jpg"
+  },
+  {
+    "key": "fantastic:15",
+    "fallbackId": 1063,
+    "name": "Fantastic (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Fantastic é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/40f9d18e-aeaf-4d22-8aac-585ebed6be67.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fantastic-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/40f9d18e-aeaf-4d22-8aac-585ebed6be67.jpg"
+  },
+  {
+    "key": "fantastic:100",
+    "fallbackId": 1064,
+    "name": "Fantastic (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Fantastic é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/88f80b98-7fb3-4417-bed1-cde869689ba4.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fantastic-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/88f80b98-7fb3-4417-bed1-cde869689ba4.jpg"
+  },
+  {
+    "key": "for-you:15",
+    "fallbackId": 1065,
+    "name": "For You (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "For You é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/066c25ee-ca20-42ee-b4f3-505169ff1de4.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-for-you-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/066c25ee-ca20-42ee-b4f3-505169ff1de4.jpg"
+  },
+  {
+    "key": "for-you:100",
+    "fallbackId": 1066,
+    "name": "For You (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "For You é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/c3d67e5d-6959-43e9-a5be-82a230caf9d8.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-for-you-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/c3d67e5d-6959-43e9-a5be-82a230caf9d8.jpg"
+  },
+  {
+    "key": "fortune:15",
+    "fallbackId": 1067,
+    "name": "Fortune (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Fortune é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/cf649d86-7a35-4c70-9892-35c57bd0f53a.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fortune-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/cf649d86-7a35-4c70-9892-35c57bd0f53a.jpg",
+    "olfactory": {
+      "notes": [
+        "Canela",
+        "Couro",
+        "Acordes ambarados"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "fortune:100",
+    "fallbackId": 1068,
+    "name": "Fortune (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Fortune é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/0ec0c360-a834-432a-9e31-ba11b6ac1eef.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fortune-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0ec0c360-a834-432a-9e31-ba11b6ac1eef.jpg",
+    "olfactory": {
+      "notes": [
+        "Canela",
+        "Couro",
+        "Acordes ambarados"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "fortune-gold-elixir:15",
+    "fallbackId": 1069,
+    "name": "Fortune Gold Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Fortune Gold Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/817804c2-f3c7-446f-9916-7125eb1d5deb.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fortune-gold-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/817804c2-f3c7-446f-9916-7125eb1d5deb.jpeg"
+  },
+  {
+    "key": "fortune-gold-elixir:100",
+    "fallbackId": 1070,
+    "name": "Fortune Gold Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Fortune Gold Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/b58cd423-5ecd-4ddc-8bc4-f25cb9b0009c.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fortune-gold-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b58cd423-5ecd-4ddc-8bc4-f25cb9b0009c.jpeg"
+  },
+  {
+    "key": "gabby:15",
+    "fallbackId": 1071,
+    "name": "Gabby (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Gabby é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/9430fa91-8054-4285-bfbd-e1ae9857cacf.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-gabby-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9430fa91-8054-4285-bfbd-e1ae9857cacf.jpg"
+  },
+  {
+    "key": "gabby:100",
+    "fallbackId": 1072,
+    "name": "Gabby (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Gabby é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/17d1dbaa-2ce3-4b28-9aec-da2d725ad141.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-gabby-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/17d1dbaa-2ce3-4b28-9aec-da2d725ad141.jpg"
+  },
+  {
+    "key": "good-woman:15",
+    "fallbackId": 1073,
+    "name": "Good Woman (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Good Woman é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ed9e05f5-617e-4445-8c9b-71e8572c21e9.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-good-woman-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ed9e05f5-617e-4445-8c9b-71e8572c21e9.jpg"
+  },
+  {
+    "key": "good-woman:100",
+    "fallbackId": 1074,
+    "name": "Good Woman (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Good Woman é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3d9e8cdd-47cc-40f4-b61c-22338a70ba2e.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-good-woman-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3d9e8cdd-47cc-40f4-b61c-22338a70ba2e.jpg"
+  },
+  {
+    "key": "idoll:15",
+    "fallbackId": 1075,
+    "name": "Idoll (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Idoll é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8a171b3e-8b1c-43b6-bbd1-db1d7b053d40.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-idoll-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8a171b3e-8b1c-43b6-bbd1-db1d7b053d40.jpg"
+  },
+  {
+    "key": "idoll:100",
+    "fallbackId": 1076,
+    "name": "Idoll (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Idoll é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/19523038-f853-40b7-804a-fa21439b9daa.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-idoll-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/19523038-f853-40b7-804a-fa21439b9daa.jpg"
+  },
+  {
+    "key": "imortal:15",
+    "fallbackId": 1077,
+    "name": "Imortal (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Imortal é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/39bf9755-8129-4e3b-ac2a-ea8b99011c14.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/39bf9755-8129-4e3b-ac2a-ea8b99011c14.jpg"
+  },
+  {
+    "key": "imortal:100",
+    "fallbackId": 1078,
+    "name": "Imortal (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Imortal é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/07845ddc-87a7-4d06-bc86-47b7d30350a0.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/07845ddc-87a7-4d06-bc86-47b7d30350a0.jpg"
+  },
+  {
+    "key": "imortal-black:15",
+    "fallbackId": 1079,
+    "name": "Imortal Black (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Imortal Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/276fcb20-7462-423d-86f3-5d1951c65061.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-black-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/276fcb20-7462-423d-86f3-5d1951c65061.jpg"
+  },
+  {
+    "key": "imortal-black:100",
+    "fallbackId": 1080,
+    "name": "Imortal Black (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Imortal Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d79e810d-631f-47a0-8685-9ddb4045f9ee.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-black-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d79e810d-631f-47a0-8685-9ddb4045f9ee.jpg"
+  },
+  {
+    "key": "indomavel:15",
+    "fallbackId": 1081,
+    "name": "Indomável (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Indomável é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ef0e207d-0581-454c-b18e-92ec93fd2b4b.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ef0e207d-0581-454c-b18e-92ec93fd2b4b.jpg"
+  },
+  {
+    "key": "indomavel:100",
+    "fallbackId": 1082,
+    "name": "Indomável (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Indomável é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7d321bf7-a804-4112-b76b-5fa354d5a3a2.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7d321bf7-a804-4112-b76b-5fa354d5a3a2.jpg"
+  },
+  {
+    "key": "indomavel-elixir:15",
+    "fallbackId": 1083,
+    "name": "Indomável Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Indomável Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/02fbaeb2-35c8-467f-bcad-dcf827b885aa.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/02fbaeb2-35c8-467f-bcad-dcf827b885aa.jpeg"
+  },
+  {
+    "key": "indomavel-elixir:100",
+    "fallbackId": 1084,
+    "name": "Indomável Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Indomável Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3577b0ce-6a56-44e9-8b2f-9fd074543acc.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3577b0ce-6a56-44e9-8b2f-9fd074543acc.jpeg"
+  },
+  {
+    "key": "j-alphaa:15",
+    "fallbackId": 1085,
+    "name": "J Alphaa (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "J Alphaa é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/316263f3-9c78-4833-ac1d-872b98ef866a.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-j-alphaa-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/316263f3-9c78-4833-ac1d-872b98ef866a.jpg"
+  },
+  {
+    "key": "j-alphaa:100",
+    "fallbackId": 1086,
+    "name": "J Alphaa (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "J Alphaa é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/9e9a4ce2-9d6e-4798-803a-8ab2d3b1a275.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-j-alphaa-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9e9a4ce2-9d6e-4798-803a-8ab2d3b1a275.jpg"
+  },
+  {
+    "key": "khalifa:15",
+    "fallbackId": 1087,
+    "name": "Khalifa (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Khalifa é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/0a148796-79bc-4694-9d70-1afce9509cbf.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-khalifa-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0a148796-79bc-4694-9d70-1afce9509cbf.jpg",
+    "olfactory": {
+      "notes": [
+        "Musgo de carvalho",
+        "Noz-moscada",
+        "Lavanda"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "khalifa:100",
+    "fallbackId": 1088,
+    "name": "Khalifa (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Khalifa é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/37e0964f-6b65-40c4-bbdf-51bead7f7f24.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-khalifa-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/37e0964f-6b65-40c4-bbdf-51bead7f7f24.jpg",
+    "olfactory": {
+      "notes": [
+        "Musgo de carvalho",
+        "Noz-moscada",
+        "Lavanda"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "la-bella:15",
+    "fallbackId": 1089,
+    "name": "La Bella (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "La Bella é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/80b4db8a-2136-424a-9038-d96883706ab8.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-la-bella-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/80b4db8a-2136-424a-9038-d96883706ab8.jpg"
+  },
+  {
+    "key": "la-bella:100",
+    "fallbackId": 1090,
+    "name": "La Bella (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "La Bella é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/bfd433cf-14fb-4fe6-92c8-4407b4ed86a6.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-la-bella-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/bfd433cf-14fb-4fe6-92c8-4407b4ed86a6.jpg"
+  },
+  {
+    "key": "libert:15",
+    "fallbackId": 1091,
+    "name": "Libert (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Libert é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ee9195d6-7727-4d42-9a9b-5d40ff42ae53.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-libert-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ee9195d6-7727-4d42-9a9b-5d40ff42ae53.jpeg"
+  },
+  {
+    "key": "libert:100",
+    "fallbackId": 1092,
+    "name": "Libert (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Libert é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/18938bde-ddf7-4584-8eef-ece734e18fc4.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-libert-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/18938bde-ddf7-4584-8eef-ece734e18fc4.jpeg"
+  },
+  {
+    "key": "lind:15",
+    "fallbackId": 1093,
+    "name": "Lind (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Lind é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/aeb1d3ec-34d3-46fa-bd02-ae1b413b8bc8.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-lind-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/aeb1d3ec-34d3-46fa-bd02-ae1b413b8bc8.jpeg"
+  },
+  {
+    "key": "lind:100",
+    "fallbackId": 1094,
+    "name": "Lind (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Lind é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/c688baa6-8921-4093-8dd4-103b64fa8a32.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-lind-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/c688baa6-8921-4093-8dd4-103b64fa8a32.jpeg"
+  },
+  {
+    "key": "loved:15",
+    "fallbackId": 1095,
+    "name": "Loved (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Loved é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/92cf9293-3a7f-4911-8ae4-31f75a7d5bf5.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-loved-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/92cf9293-3a7f-4911-8ae4-31f75a7d5bf5.jpg"
+  },
+  {
+    "key": "loved:100",
+    "fallbackId": 1096,
+    "name": "Loved (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Loved é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a62f8d57-0749-4244-aec5-c31b9e1cca45.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-loved-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a62f8d57-0749-4244-aec5-c31b9e1cca45.jpg"
+  },
+  {
+    "key": "luxuria:15",
+    "fallbackId": 1097,
+    "name": "Luxuria (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Luxuria é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/b557a6a4-126e-4d3a-9a6e-68b6f3cb5381.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/saluspopuli/fragrancia-luxuria-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b557a6a4-126e-4d3a-9a6e-68b6f3cb5381.jpg"
+  },
+  {
+    "key": "luxuria:100",
+    "fallbackId": 1098,
+    "name": "Luxuria (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Luxuria é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/430eacdd-e09b-46a5-a989-0e1e1563ce72.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-luxuria-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/430eacdd-e09b-46a5-a989-0e1e1563ce72.jpg"
+  },
+  {
+    "key": "madeleine:15",
+    "fallbackId": 1099,
+    "name": "Madeleine (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Madeleine é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d94597e2-6af6-4f42-97bc-1777b0d7910a.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-madeleine-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d94597e2-6af6-4f42-97bc-1777b0d7910a.jpg"
+  },
+  {
+    "key": "madeleine:100",
+    "fallbackId": 1100,
+    "name": "Madeleine (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Madeleine é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a1360614-0cb7-4099-834c-b2c281816c92.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-madeleine-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a1360614-0cb7-4099-834c-b2c281816c92.jpg"
+  },
+  {
+    "key": "many:15",
+    "fallbackId": 1101,
+    "name": "Many (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Many é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/61f18fb5-d4fc-4235-803e-2f6cbd155434.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-many-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/61f18fb5-d4fc-4235-803e-2f6cbd155434.jpeg"
+  },
+  {
+    "key": "many:100",
+    "fallbackId": 1102,
+    "name": "Many (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Many é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/47f91fba-cb16-4ddc-a500-b24477335b23.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-many-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/47f91fba-cb16-4ddc-a500-b24477335b23.jpeg"
+  },
+  {
+    "key": "match:15",
+    "fallbackId": 1103,
+    "name": "Match (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Match é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a7074cde-312d-403a-809a-d96700d69dd8.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-match-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a7074cde-312d-403a-809a-d96700d69dd8.jpg"
+  },
+  {
+    "key": "match:100",
+    "fallbackId": 1104,
+    "name": "Match (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Match é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/f4a58fc8-b422-4182-96be-a4b373cb300b.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-match-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/f4a58fc8-b422-4182-96be-a4b373cb300b.jpg"
+  },
+  {
+    "key": "miss-charm:15",
+    "fallbackId": 1105,
+    "name": "Miss Charm (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Miss Charm é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a9ccc62c-a650-4c8a-a6d4-ef41755587e8.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-miss-charm-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a9ccc62c-a650-4c8a-a6d4-ef41755587e8.jpg"
+  },
+  {
+    "key": "miss-charm:100",
+    "fallbackId": 1106,
+    "name": "Miss Charm (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Miss Charm é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ca8190e0-65d6-4967-9557-50be683bbfe4.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-miss-charm-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ca8190e0-65d6-4967-9557-50be683bbfe4.jpg"
+  },
+  {
+    "key": "ocean-elixir:15",
+    "fallbackId": 1107,
+    "name": "Ocean Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Ocean Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/00ee98db-69e4-4458-87b3-eccec41bd4c8.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-ocean-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/00ee98db-69e4-4458-87b3-eccec41bd4c8.jpeg"
+  },
+  {
+    "key": "ocean-elixir:100",
+    "fallbackId": 1108,
+    "name": "Ocean Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Ocean Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3765ec19-a166-4c83-9d70-fde5dc533940.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-ocean-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3765ec19-a166-4c83-9d70-fde5dc533940.jpeg"
+  },
+  {
+    "key": "onyx:15",
+    "fallbackId": 1109,
+    "name": "Onyx (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Onyx é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/12b38027-114d-4e93-8cdd-2abd7eab6bb0.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-onyx-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/12b38027-114d-4e93-8cdd-2abd7eab6bb0.png"
+  },
+  {
+    "key": "onyx:100",
+    "fallbackId": 1110,
+    "name": "Onyx (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Onyx é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/9d9f5a9b-5689-4faf-94be-83728192e0db.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-onyx-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9d9f5a9b-5689-4faf-94be-83728192e0db.png"
+  },
+  {
+    "key": "phakar-black:15",
+    "fallbackId": 1111,
+    "name": "Phakar Black (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Phakar Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7b36791f-8976-4c19-81d6-031753416390.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phakar-black-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7b36791f-8976-4c19-81d6-031753416390.jpg"
+  },
+  {
+    "key": "phakar-black:100",
+    "fallbackId": 1112,
+    "name": "Phakar Black (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Phakar Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a92d5e87-6440-4494-ab09-67e7a6399c7a.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phakar-black-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a92d5e87-6440-4494-ab09-67e7a6399c7a.jpg"
+  },
+  {
+    "key": "phakar-rose:15",
+    "fallbackId": 1113,
+    "name": "Phakar Rose (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Phakar Rose é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/1367bec2-e009-43d0-92dc-394950a07f84.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phakar-rose-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1367bec2-e009-43d0-92dc-394950a07f84.jpg"
+  },
+  {
+    "key": "phakar-rose:100",
+    "fallbackId": 1114,
+    "name": "Phakar Rose (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Phakar Rose é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/64e57add-1e58-4570-94c6-145ef54cb883.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phakar-rose-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/64e57add-1e58-4570-94c6-145ef54cb883.jpg"
+  },
+  {
+    "key": "phamous:15",
+    "fallbackId": 1115,
+    "name": "Phamous (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Phamous é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ac387c76-b653-4afe-9878-75cdc1fe375c.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phamous-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ac387c76-b653-4afe-9878-75cdc1fe375c.jpg",
+    "olfactory": {
+      "family": "Aromática",
+      "notes": [
+        "Limão",
+        "Lavanda",
+        "Baunilha"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "phamous:100",
+    "fallbackId": 1116,
+    "name": "Phamous (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Phamous é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/6e82bae3-4837-46ca-8a6a-3ef7307fe013.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phamous-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/6e82bae3-4837-46ca-8a6a-3ef7307fe013.jpg",
+    "olfactory": {
+      "family": "Aromática",
+      "notes": [
+        "Limão",
+        "Lavanda",
+        "Baunilha"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "play-men:15",
+    "fallbackId": 1117,
+    "name": "Play Men (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Play Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/c65629f7-5283-4bf4-a8c0-e8832086f71b.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-play-men-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/c65629f7-5283-4bf4-a8c0-e8832086f71b.jpg",
+    "olfactory": {
+      "notes": [
+        "Pimenta-preta",
+        "Pimenta-branca",
+        "Fava tonka",
+        "Cacau"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "play-men:100",
+    "fallbackId": 1118,
+    "name": "Play Men (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Play Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7542ae18-fdb6-4ba9-b5ce-a65379f2a86e.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-play-men-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7542ae18-fdb6-4ba9-b5ce-a65379f2a86e.jpg",
+    "olfactory": {
+      "notes": [
+        "Pimenta-preta",
+        "Pimenta-branca",
+        "Fava tonka",
+        "Cacau"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "polo-club:15",
+    "fallbackId": 1119,
+    "name": "Polo Club (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Polo Club é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/1b7398c4-a30f-4c23-94c9-0db226efdba1.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-polo-club-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1b7398c4-a30f-4c23-94c9-0db226efdba1.jpg",
+    "olfactory": {
+      "notes": [
+        "Melão",
+        "Camurça",
+        "Manjericão"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "aliases": [
+      "Polo Club Men's - 15ml"
+    ]
+  },
+  {
+    "key": "polo-club:100",
+    "fallbackId": 1120,
+    "name": "Polo Club (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Polo Club é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/2cca359c-ed68-440f-a009-8dfaea43c64f.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-polo-club-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/2cca359c-ed68-440f-a009-8dfaea43c64f.jpg",
+    "olfactory": {
+      "notes": [
+        "Melão",
+        "Camurça",
+        "Manjericão"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
+  },
+  {
+    "key": "racing-car:15",
+    "fallbackId": 1121,
+    "name": "Racing Car (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Racing Car é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a7986451-53a1-409a-bd66-b2bdf52c6457.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-racing-car-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a7986451-53a1-409a-bd66-b2bdf52c6457.jpg"
+  },
+  {
+    "key": "racing-car:100",
+    "fallbackId": 1122,
+    "name": "Racing Car (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Racing Car é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8465cfcf-4a6b-4693-b9ab-80fd1b52cacb.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-racing-car-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8465cfcf-4a6b-4693-b9ab-80fd1b52cacb.jpg"
+  },
+  {
+    "key": "rouge:15",
+    "fallbackId": 1123,
+    "name": "Rouge (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Rouge é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/85f8f95a-c99b-4cde-b46a-9d2f63318f8d.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-rouge-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/85f8f95a-c99b-4cde-b46a-9d2f63318f8d.jpg",
+    "packaging": "Parfum For All"
+  },
+  {
+    "key": "rouge:100",
+    "fallbackId": 1124,
+    "name": "Rouge (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Rouge é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/1d86e208-d512-4376-8c31-ac9c1ae04f79.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-rouge-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1d86e208-d512-4376-8c31-ac9c1ae04f79.jpg",
+    "packaging": "Parfum For All"
+  },
+  {
+    "key": "royale:15",
+    "fallbackId": 1125,
+    "name": "Royale (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Royale é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/73bf168b-db1e-4061-94de-7316065f78b7.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-royale-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/73bf168b-db1e-4061-94de-7316065f78b7.jpg",
+    "packaging": "Parfum For All"
+  },
+  {
+    "key": "royale:100",
+    "fallbackId": 1126,
+    "name": "Royale (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Royale é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7d173f82-a4b2-43a8-8182-9b3237780ed2.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-royale-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7d173f82-a4b2-43a8-8182-9b3237780ed2.jpg",
+    "packaging": "Parfum For All"
+  },
+  {
+    "key": "scent:15",
+    "fallbackId": 1127,
+    "name": "Scent (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Scent é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d110d733-f4dc-483c-91ff-8ed96312d363.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-scent-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d110d733-f4dc-483c-91ff-8ed96312d363.jpg"
+  },
+  {
+    "key": "scent:100",
+    "fallbackId": 1128,
+    "name": "Scent (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Scent é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/43be4180-2cc0-4a5a-ad9e-5b232ab82c18.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-scent-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/43be4180-2cc0-4a5a-ad9e-5b232ab82c18.jpg"
+  },
+  {
+    "key": "ser:15",
+    "fallbackId": 1129,
+    "name": "Ser (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Ser é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/5892fad6-93e8-4450-8fec-af14e307c0a8.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-ser-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/5892fad6-93e8-4450-8fec-af14e307c0a8.png"
+  },
+  {
+    "key": "ser:100",
+    "fallbackId": 1130,
+    "name": "Ser (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Ser é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/0cfb56db-176f-4198-9a0f-fdaa73fadb6f.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-ser-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0cfb56db-176f-4198-9a0f-fdaa73fadb6f.png"
+  },
+  {
+    "key": "the-boss:15",
+    "fallbackId": 1131,
+    "name": "The Boss (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "The Boss é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/e51efcee-2b67-4de4-a31f-b641c11761f2.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-the-boss-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e51efcee-2b67-4de4-a31f-b641c11761f2.jpeg"
+  },
+  {
+    "key": "the-boss:100",
+    "fallbackId": 1132,
+    "name": "The Boss (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "The Boss é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/08f25bdd-7c25-4bd3-b473-eda8e0bd75e2.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-the-boss-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/08f25bdd-7c25-4bd3-b473-eda8e0bd75e2.jpg"
+  },
+  {
+    "key": "the-boss-elixir:15",
+    "fallbackId": 1133,
+    "name": "The Boss Elixir (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "The Boss Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/c123a0a6-a0ee-4d44-a71d-b2f5ca7f114f.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-the-boss-elixir-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/c123a0a6-a0ee-4d44-a71d-b2f5ca7f114f.png"
+  },
+  {
+    "key": "the-boss-elixir:100",
+    "fallbackId": 1134,
+    "name": "The Boss Elixir (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "The Boss Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ac663317-d374-41d1-a092-4f3e65d27c57.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-the-boss-elixir-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ac663317-d374-41d1-a092-4f3e65d27c57.png"
+  },
+  {
+    "key": "velor:15",
+    "fallbackId": 1135,
+    "name": "Velor (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Velor é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/55d7310e-cf7b-40d0-b801-e80240508b31.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-velor-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/55d7310e-cf7b-40d0-b801-e80240508b31.png"
+  },
+  {
+    "key": "velor:100",
+    "fallbackId": 1136,
+    "name": "Velor (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Velor é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/446fc518-991e-4fdc-bf59-c4a26c49b5e0.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-velor-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/446fc518-991e-4fdc-bf59-c4a26c49b5e0.png"
+  },
+  {
+    "key": "venus:15",
+    "fallbackId": 1137,
+    "name": "Vênus (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Vênus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3dcc60ab-cca0-41e3-abb0-193294778c69.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-venus-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3dcc60ab-cca0-41e3-abb0-193294778c69.jpg"
+  },
+  {
+    "key": "venus:100",
+    "fallbackId": 1138,
+    "name": "Vênus (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Vênus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/1ece3ba6-cd73-466d-9e96-7fbd598f78d6.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-venus-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1ece3ba6-cd73-466d-9e96-7fbd598f78d6.jpg"
+  },
+  {
+    "key": "very-summer:15",
+    "fallbackId": 1139,
+    "name": "Very Summer (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Very Summer é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/2f41841d-5d69-4424-ac2d-86f2f408eb2d.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-very-summer-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/2f41841d-5d69-4424-ac2d-86f2f408eb2d.jpg"
+  },
+  {
+    "key": "very-summer:100",
+    "fallbackId": 1140,
+    "name": "Very Summer (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Very Summer é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/74dcc301-4841-47cc-a198-24483880cb2e.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-very-summer-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/74dcc301-4841-47cc-a198-24483880cb2e.jpg"
+  },
+  {
+    "key": "wolf:15",
+    "fallbackId": 1141,
+    "name": "Wolf (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Wolf é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/500f68ed-e47b-4240-8d4f-6452057b8872.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-wolf-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/500f68ed-e47b-4240-8d4f-6452057b8872.png"
+  },
+  {
+    "key": "wolf:100",
+    "fallbackId": 1142,
+    "name": "Wolf (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Wolf é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/0e32857b-788c-4be2-ac16-2dfd51eb5828.png",
+    "source": "https://loja.atlanticanatural.com.br/produtos/perfume-wolf-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0e32857b-788c-4be2-ac16-2dfd51eb5828.png"
+  },
+  {
+    "key": "yaha:15",
+    "fallbackId": 1143,
+    "name": "Yaha (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-femininos",
+    "description": "Yaha é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/363a8c6e-6e87-4894-88cb-524db9a7dc25.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-yaha-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/363a8c6e-6e87-4894-88cb-524db9a7dc25.jpg"
+  },
+  {
+    "key": "yaha:100",
+    "fallbackId": 1144,
+    "name": "Yaha (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-femininos",
+    "description": "Yaha é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/eef4fcae-292f-4898-b56e-f9d84f49f946.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-yaha-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/eef4fcae-292f-4898-b56e-f9d84f49f946.jpeg"
+  },
+  {
+    "key": "yes:15",
+    "fallbackId": 1145,
+    "name": "Yes (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Yes é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/30d48958-3b32-43b2-8269-e17dc6bfb39c.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-yes-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/30d48958-3b32-43b2-8269-e17dc6bfb39c.jpeg",
+    "aliases": [
+      "Yes Y (15 ml)"
+    ]
+  },
+  {
+    "key": "yes:100",
+    "fallbackId": 1146,
+    "name": "Yes (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Yes é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/e447984c-cba9-4860-9fdc-a323b2454859.jpeg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-yes-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e447984c-cba9-4860-9fdc-a323b2454859.jpeg",
+    "aliases": [
+      "Yes Y (100 ml)"
+    ]
+  },
+  {
+    "key": "zeus:15",
+    "fallbackId": 1147,
+    "name": "Zeus (15 ml)",
+    "brand": "Bortoletto",
+    "volume": 15,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Zeus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/dadd1172-cafb-4217-a68c-0c057eecadd0.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-zeus-15ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/dadd1172-cafb-4217-a68c-0c057eecadd0.jpg"
+  },
+  {
+    "key": "zeus:100",
+    "fallbackId": 1148,
+    "name": "Zeus (100 ml)",
+    "brand": "Bortoletto",
+    "volume": 100,
+    "categorySlug": "perfumes-masculinos",
+    "description": "Zeus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
+    "image": "https://s3.amazonaws.com/atlanticafiles/produtos/586b301c-c729-496a-a283-a06dab6b9f6b.jpg",
+    "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-zeus-100ml",
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/586b301c-c729-496a-a283-a06dab6b9f6b.jpg"
+  }
+]

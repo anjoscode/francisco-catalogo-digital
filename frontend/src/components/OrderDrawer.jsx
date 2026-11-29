@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { buildWhatsappLink, resolvePrice, resolveWhatsappNumber, formatPrice } from '../config/storeConfig';
+import { resolvePrice, resolveWhatsappNumber, formatPrice } from '../config/storeConfig';
+import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 import './OrderDrawer.css';
 
@@ -32,7 +33,7 @@ function OrderField({ id, label, icon, error, optional, children }) {
 
 function OrderDrawer({
   isOpen, onClose, onExplore, cartItems, onUpdateQuantity, onRemoveItem, onClearCart,
-  storeSettings, currentUser = null, onShowToast,
+  storeSettings, currentUser = null, onShowToast, catalogProducts = [],
 }) {
   const [draftName, setCustomerName] = useState(null);
   const [draftAddress, setDeliveryAddress] = useState(null);
@@ -91,11 +92,15 @@ function OrderDrawer({
 
   if (!isOpen) return null;
 
-  // Preço oficial de cada item (tabela local) — garante consistência no carrinho e no pedido
-  const pricedItems = cartItems.map((item) => ({
-    ...item,
-    unitPrice: resolvePrice(item),
-  }));
+  const catalogById = new Map(catalogProducts.map((product) => [String(product.id), product]));
+  const pricedItems = cartItems.map((item) => {
+    const current = catalogById.get(String(item.id));
+    return {
+      ...item,
+      image_url: productMainPhoto(current?.name === item.name ? current : item),
+      unitPrice: resolvePrice(item, current),
+    };
+  });
 
   const total = pricedItems.reduce(
     (sum, item) => sum + item.unitPrice * item.quantity,
@@ -154,71 +159,31 @@ function OrderDrawer({
     setIsSubmitting(true);
 
     try {
-      // Descrição formatada da forma de pagamento
-      let paymentDesc = '🟢 PIX (Pagamento na entrega ou chave direta)';
-      if (paymentMethod === 'card') {
-        paymentDesc = '💳 Cartão de Crédito / Débito na Entrega (Levar maquininha)';
-      } else if (paymentMethod === 'cash') {
-        paymentDesc = `💵 Dinheiro na Entrega (Troco para: ${changeFor.trim()})`;
+      const response = await fetch('http://localhost:5000/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_name: customerName.trim(),
+          customer_phone: currentUser?.phone || 'A confirmar no WhatsApp',
+          delivery_address: deliveryAddress.trim(),
+          payment_method: paymentMethod,
+          change_for: paymentMethod === 'cash' ? changeFor.trim() : '',
+          notes: orderNotes.trim(),
+          items: pricedItems.map((item) => ({
+            product_id: item.id,
+            name: item.name,
+            price: item.unitPrice,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.whatsapp_url) {
+        setSubmitError(data.erro || 'Não foi possível validar o pedido. Confira os itens e tente novamente.');
+        return;
       }
 
-      // 1. Tenta registrar o pedido na API Node.js/Express
-      let whatsappTargetUrl = null;
-
-      try {
-        const response = await fetch('http://localhost:5000/api/orders', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            customer_name: customerName.trim(),
-            customer_phone: currentUser?.phone || 'A confirmar no WhatsApp',
-            delivery_address: deliveryAddress.trim(),
-            payment_method: paymentMethod,
-            change_for: paymentMethod === 'cash' ? changeFor.trim() : '',
-            notes: orderNotes.trim(),
-            items: pricedItems.map((item) => ({
-              product_id: item.id,
-              name: item.name,
-              price: item.unitPrice,
-              quantity: item.quantity
-            }))
-          })
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          whatsappTargetUrl = data.whatsapp_url;
-        }
-      } catch (apiErr) {
-        console.warn('API de pedidos indisponível no momento, usando contingência frontend:', apiErr);
-      }
-
-      // 2. Fallback de formatação direta do WhatsApp se a API não devolver URL
-      if (!whatsappTargetUrl) {
-        let msg = `🌿 *PEDIDO — FRANCISCO PRODUTOS & BEM-ESTAR* 🌿\n\n`;
-        msg += `Olá, Francisco! Gostaria de confirmar o seguinte pedido para entrega presencial:\n\n`;
-
-        msg += `🛍️ *ITENS DO PEDIDO:*\n`;
-        pricedItems.forEach((item, idx) => {
-          const subtotal = item.unitPrice * item.quantity;
-          msg += `${idx + 1}. ${item.name} (${item.quantity}x ${formatPrice(item.unitPrice)}) = *${formatPrice(subtotal)}*\n`;
-        });
-
-        msg += `\n💰 *VALOR TOTAL: ${formatPrice(total)}*\n\n`;
-        msg += `👤 *Nome do Cliente:* ${customerName.trim()}\n`;
-        msg += `📍 *Endereço de Entrega:* ${deliveryAddress.trim()}\n`;
-        msg += `💳 *Forma de Pagamento:* ${paymentDesc}\n`;
-
-        if (orderNotes.trim()) {
-          msg += `📝 *Observações do Pedido:* ${orderNotes.trim()}\n`;
-        }
-
-        msg += `\nAguardando confirmação para envio presencial! ✨`;
-
-        whatsappTargetUrl = buildWhatsappLink(whatsappNumber, msg);
-      }
-
-      // 3. Abre a conversa no WhatsApp
+      const whatsappTargetUrl = data.whatsapp_url;
       window.open(whatsappTargetUrl, '_blank');
 
       setPreparedMessage({ whatsappUrl: whatsappTargetUrl });

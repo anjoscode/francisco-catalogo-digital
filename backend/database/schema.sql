@@ -126,11 +126,35 @@ INSERT INTO categories (id, name, slug) VALUES
 
 -- Produtos Reais com Imagens
 INSERT INTO products (category_id, name, description, price, image_url, is_featured, is_active) VALUES
-  (1, "Deo Colônia 521 Sexy's - 15ml", 'Fragrância feminina sedutora e marcante, perfeita para momentos especiais. Alta fixação em embalagem de bolso prática de 15ml.', 49.90, '/images/atlantica-1.jpg', TRUE, TRUE),
-  (2, "Polo Club Men's - 15ml", 'Fragrância masculina elegante e clássica com toque refrescante e amadeirado. Ideal para o dia a dia e trabalho.', 32.00, '/images/atlantica-2.jpg', TRUE, TRUE),
-  (1, "Amore (Inspirado em J'adore) - 15ml", 'Sofisticação floral refinada inspirada em um dos maiores clássicos da perfumaria mundial. Aroma luminoso e feminino.', 59.90, '/images/atlantica-3.jpg', TRUE, TRUE),
-  (2, "Champion Men's - 15ml", 'Fragrância enérgica para homens de presença e determinação. Combinação potente de notas aromáticas e especiarias.', 98.50, '/images/atlantica-2.jpg', FALSE, TRUE),
+  (1, "Deo Colônia 521 Sexy's - 15ml", 'Fragrância feminina sedutora e marcante, perfeita para momentos especiais. Alta fixação em embalagem de bolso prática de 15ml.', 50.00, '/images/atlantica-1.jpg', TRUE, TRUE),
+  (2, "Polo Club Men's - 15ml", 'Fragrância masculina elegante e clássica com toque refrescante e amadeirado. Ideal para o dia a dia e trabalho.', 50.00, '/images/atlantica-2.jpg', TRUE, TRUE),
+  (1, "Amore (Inspirado em J'adore) - 15ml", 'Sofisticação floral refinada inspirada em um dos maiores clássicos da perfumaria mundial. Aroma luminoso e feminino.', 50.00, '/images/atlantica-3.jpg', TRUE, TRUE),
+  (2, "Champion Men's - 15ml", 'Fragrância enérgica para homens de presença e determinação. Combinação potente de notas aromáticas e especiarias.', 50.00, '/images/atlantica-2.jpg', FALSE, TRUE),
   (4, 'Geoflex Massageador Pós-Treino 120g', 'Gel massageador com ação refrescante e revigorante. Alivia tensões musculares, cansaço físico e auxilia na recuperação pós-treino.', 120.00, '/images/geoflex.jpg', TRUE, TRUE);
+
+INSERT INTO categories (name, slug)
+SELECT 'Cuidados Pessoais', 'cuidados-pessoais'
+WHERE NOT EXISTS (SELECT 1 FROM categories WHERE slug = 'cuidados-pessoais');
+
+INSERT INTO products (category_id, name, description, price, image_url, is_featured, is_active)
+SELECT c.id, 'Sabonete Antiacne (100 ml) — Atlântica Natural', 'Sabonete facial com enxofre e ácido salicílico para a limpeza da pele oleosa e com tendência à acne. Auxilia no controle da oleosidade.', 59.90, '/images/sabonete-antiacne-100ml.webp', FALSE, TRUE
+FROM categories AS c
+WHERE c.slug = 'cuidados-pessoais'
+  AND NOT EXISTS (
+    SELECT 1 FROM products AS existing
+    WHERE existing.category_id = c.id
+      AND (existing.name = 'Sabonete Antiacne (100 ml) — Atlântica Natural' OR existing.image_url = '/images/sabonete-antiacne-100ml.webp')
+  );
+
+INSERT INTO products (category_id, name, description, price, image_url, is_featured, is_active)
+SELECT c.id, 'Perfume 521 VIP Rose (15 ml) — Bortoletto', 'Fragrância feminina da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.', 50.00, '/images/521-vip-rose-15ml.webp', FALSE, TRUE
+FROM categories AS c
+WHERE c.slug = 'perfumes-femininos'
+  AND NOT EXISTS (
+    SELECT 1 FROM products AS existing
+    WHERE existing.category_id = c.id
+      AND (existing.name = 'Perfume 521 VIP Rose (15 ml) — Bortoletto' OR existing.image_url = '/images/521-vip-rose-15ml.webp')
+  );
 
 -- Administrador Padrão
 INSERT INTO administrators (name, email, password_hash) VALUES
@@ -139,3 +163,5 @@ INSERT INTO administrators (name, email, password_hash) VALUES
 -- Configurações da Loja
 INSERT INTO store_settings (id, store_name, whatsapp_number, greeting_message) VALUES
   (1, 'Francisco - Perfumes & Bem-Estar', '5511999999999', 'Olá! Seja bem-vindo ao catálogo Francisco - Perfumes & Bem-Estar. Escolha seus produtos e envie seu pedido diretamente para nosso atendimento no WhatsApp.');
+
+-- Carga adicional da linha Bortoletto: execute database/expandir_catalogo_bortoletto.sql.

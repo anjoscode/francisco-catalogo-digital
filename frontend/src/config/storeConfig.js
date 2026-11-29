@@ -36,33 +36,42 @@ export const resolveWhatsappNumber = (storeSettings) =>
   normalizeWhatsapp(storeSettings?.whatsapp_number) || normalizeWhatsapp(DEFAULT_WHATSAPP_NUMBER);
 
 /* ── Tabela de preços oficiais (contingência local) ──────────────────────────
- * Usada para validar/corrigir o preço exibido no carrinho e no pedido de
- * WhatsApp quando o produto chega sem preço ou com valor divergente da tabela.
+ * Mantida para itens antigos quando o catálogo não está acessível.
  */
 export const OFFICIAL_PRICES = {
+  "Perfume 521 VIP Rose (15 ml) — Bortoletto": 50.00,
+  "Sabonete Antiacne (100 ml) — Atlântica Natural": 59.90,
   // Perfumaria Masculina — Pocket 15ml
-  'Imortal Black (15ml)': 100.0,
-  'Zeus (15ml)': 100.0,
-  'Fortune (15ml)': 100.0,
-  'Phakar Black (15ml)': 100.0,
-  'Polo Club (15ml)': 100.0,
+  'Imortal Black (15ml)': 50.00,
+  'Zeus (15ml)': 50.00,
+  'Fortune (15ml)': 50.00,
+  'Phakar Black (15ml)': 50.00,
+  'Polo Club (15ml)': 50.00,
 
   // Perfumaria Masculina — Frasco Grande 100ml
-  'Fortune (100ml)': 180.0,
-  '521 VIP Men (100ml)': 180.0,
-  'Imortal (100ml)': 180.0,
-  'Racing Car (100ml)': 180.0,
-  'Club For Men (100ml)': 180.0,
+  'Fortune (100ml)': 240.00,
+  '521 VIP Men (100ml)': 240.00,
+  'Imortal (100ml)': 240.00,
+  'Racing Car (100ml)': 240.00,
+  'Club For Men (100ml)': 240.00,
 
   // Perfumaria Feminina — Pocket 15ml
-  "Fragrância 521 Sexy's (15ml)": 100.0,
-  'Fragrância Royale (15ml)': 100.0,
-  'Fragrância Madeleine (15ml)': 100.0,
+  "Fragrância 521 Sexy's (15ml)": 50.00,
+  'Fragrância Royale (15ml)': 50.00,
+  'Fragrância Madeleine (15ml)': 50.00,
 
   // Perfumaria Feminina — Frasco Grande 100ml
-  "Fragrância 521 Sexy's (100ml)": 180.0,
-  'Fragrância Royale (100ml)': 180.0,
-  'Fragrância Madeleine (100ml)': 180.0,
+  "Fragrância 521 Sexy's (100ml)": 240.00,
+  'Fragrância Royale (100ml)': 240.00,
+  'Fragrância Madeleine (100ml)': 240.00,
+
+  // Nomes usados nas cargas SQL
+  "Deo Colônia 521 Sexy's - 15ml": 50.00,
+  "Polo Club Men's - 15ml": 50.00,
+  "Amore (Inspirado em J'adore) - 15ml": 50.00,
+  "Champion Men's - 15ml": 50.00,
+  "Eau de Parfum Sublime Velvet - Frasco Grande 100ml": 240.00,
+  "Eau de Parfum Sauvage Noir - Frasco Grande 100ml": 240.00,
 
   // Massagem & Alívio
   'Geoflex Massageador Pós-Treino (120g)': 35.0,
@@ -96,11 +105,12 @@ export const getOfficialPrice = (productName) => {
   return OFFICIAL_PRICES_NORMALIZED[normalizeName(productName)] ?? null;
 };
 
-/**
- * Garante que o preço usado no carrinho e na mensagem do WhatsApp seja o
- * oficial. Prefere a tabela oficial e usa o preço do catálogo como reserva.
- */
-export const resolvePrice = (product) => {
+/** Usa o preço vigente da API quando o produto ainda corresponde ao item salvo. */
+export const resolvePrice = (product, currentProduct) => {
+  if (currentProduct && normalizeName(product?.name) === normalizeName(currentProduct.name)) {
+    const livePrice = parseFloat(currentProduct.price);
+    if (Number.isFinite(livePrice)) return livePrice;
+  }
   const official = getOfficialPrice(product?.name);
   if (official !== null) return official;
   const parsed = parseFloat(product?.price);
