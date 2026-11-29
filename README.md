@@ -1,144 +1,811 @@
-# 🌿 Francisco - Perfumes & Bem-Estar — Catálogo Digital de Revenda
 
-> Sistema completo e didático de catálogo virtual para a revenda de perfumes e bem-estar (Atlântica Natural), com filtro por categorias, carrinho de compras inteligente com envio formatado para o WhatsApp e painel administrativo para gestão de estoque e configurações.
+<div align="center">
+
+# FRANCISCO
+
+### Produtos & Bem-Estar
+
+**Catálogo digital de produtos da Atlântica Natural**
+
+Uma experiência digital que conecta perfumaria, cuidados pessoais e bem-estar, facilitando a descoberta de produtos, a realização de pedidos e o gerenciamento do catálogo.
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-Frontend-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+
+![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-C8AA73?style=flat-square)
+![Projeto](https://img.shields.io/badge/Projeto-Acadêmico-17382C?style=flat-square)
+
+[Sobre](#sobre-o-projeto) •
+[Funcionalidades](#funcionalidades) •
+[Tecnologias](#tecnologias) •
+[Arquitetura](#arquitetura) •
+[Instalação](#instalação-e-execução) •
+[API](#documentação-da-api) •
+[Roadmap](#roadmap)
+
+</div>
 
 ---
 
-## 🎯 Sobre o Projeto
+## Sobre o projeto
 
-O **Projeto FRANCISCO** foi desenvolvido seguindo os princípios de **Clean Code para Estudantes**, priorizando:
-* Funções simples e de fácil leitura;
-* Nomes de variáveis e métodos claros e autoexplicativos;
-* Separação rigorosa de responsabilidades entre **Front-End (React)**, **Back-End (Node/Express)** e **Banco de Dados (MySQL)**;
-* Ausência de *overengineering* (sem abstrações excessivas que dificultem a explicação aos professores);
-* Lógica de fluxo totalmente transparente e rastreável.
+O **FRANCISCO — Produtos & Bem-Estar** é uma aplicação web full-stack desenvolvida para facilitar a divulgação e comercialização de perfumes, produtos de cuidados pessoais e bem-estar da Atlântica Natural.
 
----
+O projeto surgiu de uma necessidade real: oferecer uma solução digital para auxiliar um revendedor na apresentação de seus produtos, no atendimento aos clientes e na organização dos pedidos.
 
-## 🏗️ Arquitetura e Estrutura de Pastas
+A plataforma reúne um catálogo digital, ferramentas de pesquisa, carrinho de compras, integração com o WhatsApp e uma área administrativa para gerenciamento da loja.
+
+Além de sua finalidade comercial, o projeto foi desenvolvido no contexto do curso técnico em Desenvolvimento de Sistemas do SENAI, aplicando conhecimentos de programação, desenvolvimento web, banco de dados, engenharia de software e experiência do usuário.
+
+## Objetivos
+
+- Digitalizar a apresentação dos produtos comercializados.
+- Facilitar a consulta de fragrâncias e produtos de bem-estar.
+- Simplificar a preparação de pedidos pelo WhatsApp.
+- Centralizar informações de produtos, categorias e pedidos.
+- Facilitar a administração do catálogo pelo revendedor.
+- Desenvolver uma aplicação responsiva, intuitiva e de fácil manutenção.
+- Aplicar boas práticas de desenvolvimento de software em um contexto real.
+
+## Funcionalidades
+
+### Catálogo digital
+
+- Página inicial com apresentação da loja.
+- Produtos organizados por categorias.
+- Pesquisa de produtos.
+- Exibição de fotografias, descrições e preços.
+- Visualização de detalhes dos produtos.
+- Seleção de produtos em destaque.
+- Assistente de recomendação de produtos.
+- Interface responsiva.
+- Alternância entre temas claro e escuro.
+
+### Experiência de compra
+
+- Adição e remoção de produtos no carrinho.
+- Alteração de quantidades.
+- Cálculo dos valores do pedido.
+- Persistência do carrinho no navegador.
+- Preenchimento de informações para atendimento e entrega.
+- Preparação de pedidos para envio pelo WhatsApp.
+
+A finalização prepara uma mensagem com os dados do pedido. O envio efetivo é confirmado pelo cliente no WhatsApp.
+
+### Conta do cliente
+
+- Cadastro de usuários.
+- Autenticação por e-mail e senha.
+- Consulta do perfil autenticado.
+- Reutilização de informações do cliente durante o pedido.
+
+### Painel administrativo
+
+- Interface dedicada de administração.
+- Autenticação administrativa.
+- Gerenciamento de produtos.
+- Gerenciamento de categorias.
+- Atualização de preços e disponibilidade.
+- Consulta e gerenciamento de pedidos.
+- Alteração da situação dos pedidos.
+- Configurações gerais da loja.
+- Configuração do número de atendimento pelo WhatsApp.
+
+O painel administrativo encontra-se em evolução, incluindo melhorias de usabilidade e reforço das regras de autorização.
+
+## Categorias de produtos
+
+O catálogo contempla diferentes linhas comercializadas pela revenda:
+
+| Categoria | Produtos |
+|---|---|
+| Perfumaria masculina | Fragrâncias masculinas Bortoletto |
+| Perfumaria feminina | Fragrâncias femininas Bortoletto |
+| Cuidados pessoais | Produtos de higiene e cuidados pessoais |
+| Bem-estar | Produtos de cuidado corporal |
+| Massagem e alívio | Linha Geoflex |
+| Saúde e cafés | Linha de cafés Marita |
+
+A disponibilidade e os preços dos produtos são definidos pela revenda.
+
+## Identidade visual
+
+A interface foi concebida para transmitir sofisticação, naturalidade e acolhimento, preservando a identidade própria do FRANCISCO.
+
+A direção visual utiliza:
+
+- Verde profundo como cor principal.
+- Tons de creme e marfim.
+- Detalhes dourados discretos.
+- Tipografia elegante e legível.
+- Fotografias dos produtos em destaque.
+- Componentes consistentes.
+- Navegação intuitiva.
+- Layouts adaptáveis a diferentes dispositivos.
+
+A experiência visual busca equilibrar estética, funcionalidade, acessibilidade e desempenho.
+
+## Tecnologias
+
+### Frontend
+
+| Tecnologia | Finalidade |
+|---|---|
+| React 19 | Construção da interface e componentes reutilizáveis |
+| JavaScript | Lógica e interatividade |
+| Vite | Ambiente de desenvolvimento e build |
+| HTML5 | Estrutura semântica |
+| CSS3 | Estilização, responsividade e temas |
+| LocalStorage | Persistência local do carrinho e preferências |
+
+### Backend
+
+| Tecnologia | Finalidade |
+|---|---|
+| Node.js | Ambiente de execução JavaScript |
+| Express 5 | Desenvolvimento da API REST |
+| mysql2 | Comunicação com o MySQL |
+| JSON Web Token | Autenticação |
+| bcryptjs | Hash e verificação de senhas |
+| dotenv | Configuração de variáveis de ambiente |
+| CORS | Controle de comunicação entre origens |
+
+### Banco de dados e ferramentas
+
+| Tecnologia | Finalidade |
+|---|---|
+| MySQL | Persistência relacional |
+| Git | Controle de versão |
+| GitHub | Hospedagem do repositório |
+| Visual Studio Code | Ambiente de desenvolvimento |
+| Oxlint | Análise estática do frontend |
+| Nodemon | Reinicialização do backend durante o desenvolvimento |
+
+## Arquitetura
+
+A aplicação utiliza uma arquitetura cliente-servidor, com separação de responsabilidades entre interface, API e persistência de dados.
+
+```mermaid
+flowchart TD
+    C[Cliente] --> F[Frontend React]
+    A[Administrador] --> P[Painel administrativo]
+    P --> F
+    F <-->|HTTP e JSON| B[API REST - Express]
+    B --> R[Rotas]
+    R --> CT[Controllers]
+    CT --> DB[MySQL]
+    CT -.-> M[Contingência em memória]
+    F --> W[WhatsApp]
+```
+
+### Camadas da aplicação
+
+**Apresentação**
+
+Responsável pela interface, navegação, pesquisa, visualização dos produtos, carrinho e painel administrativo.
+
+**Aplicação**
+
+Responsável pelo processamento das requisições HTTP, autenticação, regras de negócio e gerenciamento dos dados.
+
+**Persistência**
+
+Responsável pelo armazenamento relacional de produtos, categorias, usuários, pedidos e configurações.
+
+A aplicação também possui um mecanismo de contingência em memória para demonstração local quando a conexão inicial com o MySQL não está disponível.
+
+Esse mecanismo não substitui um banco de dados persistente em produção.
+
+## Estrutura do projeto
+
+Estrutura simplificada dos principais arquivos e diretórios:
 
 ```text
-francisco-project/
+francisco-catalogo-digital/
+│
 ├── backend/
-│   ├── .env                           # Configurações do servidor e banco de dados
-│   ├── package.json                   # Dependências do Express, mysql2, cors, etc.
-│   ├── server.js                      # Ponto de entrada do servidor Node.js
 │   ├── database/
-│   │   └── schema.sql                 # Script SQL de criação das tabelas e carga inicial
-│   └── src/
-│       ├── config/
-│       │   └── database.js            # Conexão MySQL com mysql2/promise e fallback seguro
-│       ├── controllers/
-│       │   ├── categoriesController.js# Regras de negócio de categorias
-│       │   ├── productsController.js  # CRUD e filtros de produtos
-│       │   ├── ordersController.js    # Registro de pedidos e montagem do link WhatsApp
-│       │   └── adminController.js     # Login administrativo e configurações da loja
-│       └── routes/
-│           ├── categoriesRoutes.js    # Rotas: /api/categories
-│           ├── productsRoutes.js      # Rotas: /api/products
-│           ├── ordersRoutes.js        # Rotas: /api/orders
-│           └── adminRoutes.js         # Rotas: /api/admin
+│   │   └── schema.sql
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── database.js
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   └── routes/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+├── database/
+│   └── schema.sql
 │
 ├── frontend/
-│   ├── index.html                     # HTML base do React (Vite)
-│   ├── package.json                   # Dependências do React
-│   └── src/
-│       ├── App.jsx                    # Componente mestre com integração à API
-│       ├── App.css                    # Estilização moderna e responsiva
-│       ├── main.jsx                   # Inicialização da aplicação React
-│       └── components/
-│           ├── Header.jsx             # Barra de topo, busca e contador do carrinho
-│           ├── CategoryFilter.jsx     # Filtros rápidos por categoria
-│           ├── ProductCard.jsx        # Card de exibição do perfume/cosmético
-│           ├── CartModal.jsx          # Carrinho, dados de entrega e envio ao WhatsApp
-│           └── AdminModal.jsx         # Painel administrativo com abas e CRUD
-└── README.md                          # Este guia completo do projeto
+│   ├── public/
+│   │   └── images/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── AdminPage.jsx
+│   │   │   ├── AuthModal.jsx
+│   │   │   ├── CategoryFilter.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── HeroSection.jsx
+│   │   │   ├── OrderDrawer.jsx
+│   │   │   ├── ProductCard.jsx
+│   │   │   ├── ProductQuickView.jsx
+│   │   │   ├── ProductAssistantModal.jsx
+│   │   │   └── StorefrontHome.jsx
+│   │   ├── config/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── Storefront.css
+│   │   └── main.jsx
+│   ├── index.html
+│   └── package.json
+│
+├── .gitignore
+└── README.md
 ```
 
----
+## Modelagem do banco de dados
 
-## 🗄️ Modelagem do Banco de Dados (MySQL)
+O projeto utiliza o MySQL como banco de dados relacional.
 
-O banco de dados relacional foi modelado no arquivo [`database/schema.sql`](file:///C:/Users/anjos/francisco-project/database/schema.sql) com 6 tabelas:
+As principais entidades são:
 
-1. **`categories`**: Categorias do catálogo (`id`, `name`, `slug`).
-2. **`products`**: Frascos e cosméticos (`id`, `category_id`, `name`, `description`, `price`, `image_url`, `is_featured`, `is_active`).
-   * *Relacionamento:* `category_id` é Chave Estrangeira (FK) referenciando `categories(id)`.
-3. **`administrators`**: Usuários com permissão para gerenciar o catálogo (`id`, `name`, `email`, `password_hash`).
-4. **`orders`**: Pedidos dos clientes (`id`, `customer_name`, `customer_phone`, `delivery_address`, `total_amount`, `status`).
-5. **`order_items`**: Itens de cada pedido (`id`, `order_id`, `product_id`, `product_name`, `unit_price`, `quantity`).
-   * *Relacionamentos:* `order_id` (FK de `orders`) e `product_id` (FK de `products`).
-6. **`store_settings`**: Configurações gerais (`store_name`, `whatsapp_number`, `greeting_message`).
+| Tabela | Responsabilidade |
+|---|---|
+| `categories` | Armazenamento das categorias |
+| `products` | Informações dos produtos |
+| `users` | Contas de usuários |
+| `administrators` | Dados de administradores |
+| `orders` | Registro dos pedidos |
+| `order_items` | Produtos e quantidades de cada pedido |
+| `store_settings` | Configurações gerais da loja |
 
----
+### Relacionamentos
 
-## 🔄 Fluxo de Dados Transparente (Sem Lógica Oculta)
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ PRODUCTS : classifica
+    PRODUCTS ||--o{ ORDER_ITEMS : compoe
+    ORDERS ||--o{ ORDER_ITEMS : possui
 
-Exemplo prático do fluxo de criação de um pedido com envio ao WhatsApp:
+    CATEGORIES {
+        int id PK
+        varchar name
+        varchar slug
+    }
+
+    PRODUCTS {
+        int id PK
+        int category_id FK
+        varchar name
+        text description
+        decimal price
+        varchar image_url
+        boolean is_featured
+        boolean is_active
+    }
+
+    ORDERS {
+        int id PK
+        varchar customer_name
+        varchar customer_phone
+        text delivery_address
+        decimal total_amount
+        varchar status
+    }
+
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int product_id FK
+        varchar product_name
+        decimal unit_price
+        int quantity
+    }
+```
+
+Arquivos SQL disponíveis:
+
+- [`database/schema.sql`](database/schema.sql)
+- [`backend/database/schema.sql`](backend/database/schema.sql)
+
+> [!WARNING]
+> Os scripts SQL existentes possuem diferenças de estrutura e comandos `DROP TABLE`. Antes de executá-los, confira qual versão corresponde à aplicação e utilize apenas um banco descartável ou recém-criado. Não execute esses scripts sobre um banco com dados importantes sem backup e revisão.
+
+## Fluxo de um pedido
+
+```mermaid
+sequenceDiagram
+    actor Cliente
+    participant React as Frontend React
+    participant API as API Express
+    participant DB as MySQL
+    participant WA as WhatsApp
+
+    Cliente->>React: Seleciona os produtos
+    Cliente->>React: Preenche os dados do pedido
+    React->>API: POST /api/orders
+    API->>DB: Registra pedido e itens
+    DB-->>API: Retorna resultado
+    API-->>React: Retorna dados do pedido
+    React->>WA: Abre mensagem preparada
+    Cliente->>WA: Confirma o envio
+```
+
+O diagrama representa o fluxo esperado quando a API e o banco estão operacionais.
+
+A aplicação também possui uma alternativa de preparação da mensagem diretamente pelo frontend. Nesse cenário, a abertura do WhatsApp não garante que o pedido tenha sido persistido no MySQL.
+
+## Instalação e execução
+
+### Pré-requisitos
+
+Antes de executar o projeto, instale:
+
+- Node.js 22.12 ou superior, preferencialmente uma versão LTS compatível com o Vite.
+- npm.
+- MySQL 8 ou superior.
+- Git.
+- Visual Studio Code ou outro editor de código.
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/anjoscode/francisco-catalogo-digital.git
+
+cd francisco-catalogo-digital
+```
+
+### 2. Configurar o backend
+
+Entre no diretório do backend:
+
+```bash
+cd backend
+npm install
+```
+
+Crie um arquivo `.env` utilizando o arquivo `.env.example` como referência.
+
+No PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+No Linux ou macOS:
+
+```bash
+cp .env.example .env
+```
+
+Configure as variáveis de acordo com seu ambiente:
+
+```env
+PORT=5000
+
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=seu_usuario
+DB_PASSWORD=sua_senha
+DB_NAME=francisco_catalog
+
+JWT_SECRET=seu_segredo_gerado_localmente
+
+STORE_NAME="FRANCISCO — Produtos & Bem-Estar"
+WHATSAPP_NUMBER=
+```
+
+Para gerar um segredo JWT aleatório:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Utilize o resultado como valor de `JWT_SECRET`.
+
+Nunca compartilhe ou versione o arquivo `.env`.
+
+### 3. Configurar o MySQL
+
+Inicie o serviço MySQL.
+
+Revise os scripts SQL disponíveis e inicialize um banco de desenvolvimento vazio com a estrutura compatível com a versão da aplicação.
+
+Nome padrão do banco:
 
 ```text
-1. Cliente escolhe os perfumes no React
-    ↓
-2. Clica em "Carrinho" e preenche Nome, WhatsApp e Endereço
-    ↓
-3. Clica em "Enviar Pedido para o WhatsApp"
-    ↓
-4. React dispara: POST http://localhost:5000/api/orders
-    ↓
-5. Express recebe na rota: backend/src/routes/ordersRoutes.js
-    ↓
-6. Controlador: backend/src/controllers/ordersController.js
-    - Calcula o total
-    - Grava na tabela 'orders'
-    - Grava cada item na tabela 'order_items'
-    - Monta a URL: https://api.whatsapp.com/send?phone=...&text=...
-    ↓
-7. Retorna JSON com o status 201 e a 'whatsapp_url'
-    ↓
-8. React recebe a resposta e abre o WhatsApp do cliente já com o pedido pronto!
+francisco_catalog
 ```
 
----
+Não execute novamente scripts de inicialização sobre dados existentes sem realizar um backup.
 
-## 🚀 Como Executar o Projeto Localmente
+### 4. Executar o backend
 
-### 1. Iniciar o Back-End (API Node.js)
-Abra um terminal na pasta `backend`:
-```powershell
-cd C:\Users\anjos\francisco-project\backend
+```bash
+npm run dev
+```
+
+Ou:
+
+```bash
+npm start
+```
+
+A API estará disponível, por padrão, em:
+
+```text
+http://localhost:5000
+```
+
+Para verificar a comunicação com o servidor:
+
+```text
+http://localhost:5000/api/status
+```
+
+A resposta informa o estado da API e o modo de armazenamento utilizado.
+
+### 5. Executar o frontend
+
+Abra um segundo terminal na raiz do projeto:
+
+```bash
+cd frontend
 npm install
-node server.js
+npm run dev
 ```
-* O servidor iniciará em: `http://localhost:5000`
-* Teste de verificação: `http://localhost:5000/api/status`
 
-### 2. Iniciar o Front-End (React)
-Abra outro terminal na pasta `frontend`:
-```powershell
-cd C:\Users\anjos\francisco-project\frontend
-npm install
-npm run dev -- --port 3000
+Acesse:
+
+```text
+http://localhost:5173
 ```
-* Acesse no navegador: `http://localhost:3000
 
----
+Caso a porta esteja ocupada, consulte o endereço informado pelo Vite no terminal.
 
-## 🧪 Rotas Principais da API REST
+### Endereços locais
+
+| Serviço | Endereço |
+|---|---|
+| Catálogo digital | http://localhost:5173 |
+| Painel administrativo | http://localhost:5173/admin |
+| API REST | http://localhost:5000/api |
+| Status da API | http://localhost:5000/api/status |
+
+## Variáveis de ambiente
+
+### Backend
+
+| Variável | Descrição |
+|---|---|
+| `PORT` | Porta do servidor Express |
+| `DB_HOST` | Endereço do servidor MySQL |
+| `DB_PORT` | Porta do MySQL |
+| `DB_USER` | Usuário do banco de dados |
+| `DB_PASSWORD` | Senha do banco de dados |
+| `DB_NAME` | Nome do banco de dados |
+| `JWT_SECRET` | Segredo utilizado na autenticação |
+| `STORE_NAME` | Nome da loja |
+| `WHATSAPP_NUMBER` | Número de atendimento |
+
+### Frontend
+
+O frontend possui suporte à variável `VITE_WHATSAPP_NUMBER` como alternativa ao número configurado pela loja.
+
+Exemplo de configuração em `frontend/.env`:
+
+```env
+VITE_WHATSAPP_NUMBER=
+```
+
+O número deve ser informado somente com dígitos, incluindo o código do país e o DDD.
+
+Variáveis com prefixo `VITE_` podem ficar disponíveis no código entregue ao navegador. Nunca armazene senhas, tokens secretos ou credenciais nessas variáveis.
+
+## Documentação da API
+
+URL base no ambiente de desenvolvimento:
+
+```text
+http://localhost:5000/api
+```
+
+### Status
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| `GET` | `/api/status` | Verifica a saúde da API e status do banco de dados |
-| `GET` | `/api/categories` | Lista todas as categorias |
-| `GET` | `/api/products` | Lista os produtos (aceita filtros `?category_id=` e `?search=`) |
-| `POST` | `/api/products` | Cadastra novo produto |
-| `PUT` | `/api/products/:id` | Edita um produto existente |
-| `DELETE` | `/api/products/:id` | Remove um produto |
-| `POST` | `/api/orders` | Registra pedido e gera link do WhatsApp |
-| `GET` | `/api/orders` | Lista todos os pedidos registrados |
-| `POST` | `/api/admin/login` | Autenticação do gestor do catálogo |
-| `GET` | `/api/admin/settings` | Obtém telefone e nome da loja |
-| `PUT` | `/api/admin/settings` | Atualiza dados e WhatsApp da loja |
+| GET | `/status` | Consulta o estado da API |
+
+### Autenticação
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/auth/register` | Cadastra um cliente |
+| POST | `/auth/login` | Autentica um usuário |
+| GET | `/auth/me` | Consulta o perfil autenticado |
+| POST | `/admin/login` | Autenticação administrativa |
+
+### Produtos
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/products` | Lista os produtos |
+| GET | `/products/:id` | Consulta um produto |
+| POST | `/products` | Cadastra um produto |
+| PUT | `/products/:id` | Atualiza um produto |
+| DELETE | `/products/:id` | Remove um produto |
+
+Parâmetros de consulta disponíveis:
+
+```text
+GET /api/products?category_id=1
+GET /api/products?search=fortune
+```
+
+### Categorias
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/categories` | Lista as categorias |
+| POST | `/categories` | Cadastra uma categoria |
+| DELETE | `/categories/:id` | Remove uma categoria |
+
+### Pedidos
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/orders` | Registra um pedido |
+| GET | `/orders` | Lista os pedidos |
+| PATCH | `/orders/:id/status` | Atualiza a situação de um pedido |
+
+### Configurações
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/admin/settings` | Consulta as configurações |
+| PUT | `/admin/settings` | Atualiza as configurações |
+
+> As operações administrativas devem ser restritas a usuários autorizados. O reforço da autorização dessas rotas faz parte das melhorias previstas antes da publicação.
+
+## Integração com o WhatsApp
+
+O sistema utiliza a integração por link para preparar uma mensagem de atendimento contendo os produtos selecionados e as informações do pedido.
+
+O número de atendimento pode ser configurado pela administração da loja.
+
+Formato utilizado:
+
+```text
+https://api.whatsapp.com/send?phone=NUMERO&text=MENSAGEM
+```
+
+A aplicação não utiliza a API oficial do WhatsApp Business para envio automatizado de mensagens.
+
+O cliente deve revisar e confirmar o envio no próprio WhatsApp.
+
+## Acesso administrativo
+
+O painel pode ser acessado em:
+
+```text
+http://localhost:5173/admin
+```
+
+As credenciais devem ser configuradas no ambiente local.
+
+Senhas administrativas não são disponibilizadas neste README.
+
+Caso seja necessário recuperar o acesso, utilize um procedimento seguro de redefinição de senha com armazenamento por hash.
+
+## Qualidade de código
+
+O desenvolvimento prioriza:
+
+- Separação de responsabilidades.
+- Componentes reutilizáveis.
+- Nomenclatura clara.
+- Organização dos arquivos.
+- Legibilidade.
+- Manutenibilidade.
+- Tratamento de erros.
+- Versionamento incremental.
+- Redução de duplicidades.
+- Evolução contínua da arquitetura.
+
+### Comandos disponíveis
+
+Frontend:
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run preview
+```
+
+Backend:
+
+```bash
+npm run dev
+npm start
+```
+
+### Build de produção
+
+No diretório `frontend`:
+
+```bash
+npm run build
+```
+
+Os arquivos gerados estarão no diretório:
+
+```text
+frontend/dist/
+```
+
+Para visualizar o build localmente:
+
+```bash
+npm run preview
+```
+
+A publicação exige também a configuração da API, do banco de dados e das URLs utilizadas pelo frontend.
+
+## Segurança e privacidade
+
+O projeto utiliza mecanismos de autenticação por JWT e hash de senhas com bcryptjs.
+
+Antes da disponibilização pública, devem ser concluídas e validadas as seguintes medidas:
+
+- Autorização das operações administrativas.
+- Proteção dos dados pessoais dos clientes.
+- Validação dos dados recebidos pela API.
+- Validação dos preços no servidor.
+- Integridade das operações de criação de pedidos.
+- Configuração adequada de CORS.
+- Utilização de HTTPS.
+- Proteção das credenciais.
+- Revisão das dependências.
+- Backups do banco de dados.
+- Adequação às obrigações aplicáveis da LGPD.
+
+> [!IMPORTANT]
+> A aplicação está em desenvolvimento. A existência de autenticação não garante, por si só, a segurança de todas as rotas. Não utilize o ambiente de demonstração para armazenar dados reais de clientes antes da validação das medidas de segurança.
+
+## Testes e desempenho
+
+A estratégia de qualidade contempla:
+
+- Testes de integração entre frontend e backend.
+- Validação das operações do banco de dados.
+- Testes da experiência de compra.
+- Testes de pesquisa e filtros.
+- Validação do painel administrativo.
+- Testes de responsividade.
+- Verificação de imagens indisponíveis.
+- Análise de acessibilidade.
+- Testes automatizados com Playwright.
+- Auditorias de desempenho com Lighthouse.
+
+Playwright e Lighthouse integram a estratégia de validação e melhoria contínua. A execução e os resultados devem ser registrados conforme sua implementação.
+
+### Metas de qualidade
+
+| Indicador | Meta |
+|---|---|
+| Lighthouse Performance | 90+ |
+| Lighthouse Accessibility | 90+ |
+| Lighthouse Best Practices | 90+ |
+| Lighthouse SEO | 90+ |
+| LCP | Até 2,5 segundos |
+| INP | Até 200 milissegundos |
+| CLS | Até 0,1 |
+
+Os indicadores representam metas de desenvolvimento, não resultados já obtidos.
+
+## Roadmap
+
+### Interface e experiência do usuário
+
+- [ ] Consolidar a identidade visual.
+- [ ] Refinar os temas claro e escuro.
+- [ ] Aprimorar a experiência mobile.
+- [ ] Padronizar os componentes visuais.
+- [ ] Melhorar os formulários de acesso e cadastro.
+
+### Catálogo e produtos
+
+- [ ] Expandir o catálogo de perfumes.
+- [ ] Padronizar e otimizar as fotografias.
+- [ ] Aprimorar os filtros e a ordenação.
+- [ ] Desenvolver páginas individuais de produtos.
+- [ ] Implementar galerias de fotografias.
+- [ ] Aprimorar o compartilhamento de produtos.
+
+### Administração
+
+- [ ] Refinar o dashboard administrativo.
+- [ ] Aprimorar o gerenciamento de produtos.
+- [ ] Implementar ou melhorar o upload de imagens.
+- [ ] Facilitar a atualização de preços.
+- [ ] Aprimorar o acompanhamento de pedidos.
+
+### Segurança e qualidade
+
+- [ ] Reforçar a autorização das rotas administrativas.
+- [ ] Centralizar a validação de preços.
+- [ ] Revisar a persistência dos pedidos.
+- [ ] Consolidar os scripts SQL.
+- [ ] Implementar testes automatizados.
+- [ ] Executar auditorias de desempenho e acessibilidade.
+
+### Publicação
+
+- [ ] Configurar o ambiente de produção.
+- [ ] Configurar hospedagem e HTTPS.
+- [ ] Configurar o WhatsApp definitivo.
+- [ ] Realizar testes com o revendedor.
+- [ ] Validar a entrega acadêmica.
+
+## Contexto acadêmico
+
+| Informação | Detalhe |
+|---|---|
+| Instituição | SENAI |
+| Curso | Técnico em Desenvolvimento de Sistemas |
+| Modalidade | Projeto individual |
+| Área | Desenvolvimento Full-Stack |
+| Tema | Catálogo digital de revenda |
+| Ano | 2026 |
+
+O desenvolvimento integra conhecimentos de:
+
+- Lógica de programação.
+- Desenvolvimento frontend e backend.
+- Programação web.
+- APIs REST.
+- Banco de dados relacionais.
+- Modelagem de sistemas.
+- Engenharia de software.
+- Experiência do usuário.
+- Segurança da informação.
+- Controle de versão.
+- Testes de software.
+
+## Direitos e atribuições
+
+O FRANCISCO é um projeto independente de catálogo digital para revenda.
+
+As marcas Atlântica Natural, Bortoletto, Geoflex e Marita, assim como seus respectivos nomes, embalagens e identidades visuais, pertencem aos seus titulares.
+
+A utilização das fotografias e materiais comerciais deve respeitar as permissões e os direitos dos respectivos proprietários.
+
+## Autor
+
+**Matheus Anjos**
+
+Estudante de Desenvolvimento de Sistemas — SENAI.
+
+[![GitHub](https://img.shields.io/badge/GitHub-anjoscode-181717?style=flat-square&logo=github)](https://github.com/anjoscode)
 
 ---
-*Projeto FRANCISCO — Desenvolvido para apresentação acadêmica e aprendizado técnico profissional.*
 
+<div align="center">
+
+**FRANCISCO — Produtos & Bem-Estar**
+
+Tecnologia aplicada a uma necessidade real.
+
+Desenvolvido com React, Node.js, Express e MySQL.
+
+2026
+
+</div>
