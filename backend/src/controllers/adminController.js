@@ -45,7 +45,7 @@ async function login(req, res) {
 
     // Gera o token JWT com validade de 24 horas
     const token = jwt.sign(
-      { id: admin.id, name: admin.name, email: admin.email },
+      { id: admin.id, name: admin.name, email: admin.email, role: 'admin' },
       JWT_SECRET,
       { expiresIn: '24h' }
     );

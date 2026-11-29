@@ -3,6 +3,17 @@
 // Inclui Dashboard Analítico com Gráficos Interativos, CRUD Completo de Produtos e Gestão de Pedidos
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { formatPrice } from '../config/storeConfig';
+import { productMainPhoto } from '../config/productMedia';
+import { StorefrontIcon } from './StorefrontIcon';
+import './AdminPage.css';
+
+const orderLabels = { pendente: 'Pendente', preparando: 'Em preparo', confirmado: 'Confirmado', saiu_entrega: 'Saiu para entrega', entregue: 'Entregue', cancelado: 'Cancelado' };
+const paymentLabels = { pix: 'PIX', card: 'Cartão na entrega', cash: 'Dinheiro na entrega' };
+const volumePattern = /\b(\d+(?:[.,]\d+)?)\s*(ml|g)\b/i;
+const productVolume = (name) => { const m = name.match(volumePattern); return m ? m[1] + ' ' + m[2].toLowerCase() : ''; };
+const normalizeSearch = (value) => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+const timestamp = (value) => Date.parse(value) || 0;
+const dateLabel = (value) => timestamp(value) ? new Date(value).toLocaleString('pt-BR', {dateStyle:'short',timeStyle:'short'}) : '—';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
@@ -19,10 +30,15 @@ function AdminPage({
   onLogout,
   onNavigateToCatalog,
   onShowToast,
-  categories = []
+  categories: providedCategories = []
 }) {
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard', 'products', 'orders', 'settings'
   const [products, setProducts] = useState([]);
+  const [addedCategories, setAddedCategories] = useState([]);
+  const categories = [...new Map([...providedCategories, ...addedCategories].map(category => [String(category.id), category])).values()];
+  const [categoryName, setCategoryName] = useState('');
+  const [categoryError, setCategoryError] = useState('');
+  const [creatingCategory, setCreatingCategory] = useState(false);
   const [orders, setOrders] = useState([]);
   const [settings, setSettings] = useState({
     store_name: 'FRANCISCO — Produtos & Bem-Estar',
@@ -34,6 +50,18 @@ function AdminPage({
   const [dataError, setDataError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
+  const [volumeFilter, setVolumeFilter] = useState('');
+  const [availability, setAvailability] = useState('');
+  const [orderSearch, setOrderSearch] = useState('');
+  const [orderFilter, setOrderFilter] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [period, setPeriod] = useState('30');
+  const [system, setSystem] = useState(null);
+  const [lastLoaded, setLastLoaded] = useState(null);
+  const [orderDetails, setOrderDetails] = useState(null);
+  const [priceReview, setPriceReview] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState('');
 
   // Login form se não estiver autenticado como admin
   const [loginEmail, setLoginEmail] = useState('');
@@ -43,6 +71,7 @@ function AdminPage({
 
   // Modal / Formulário de Criação/Edição de Produto
   const [isProductModalOpen, setIsProductModalOpen] = useState(false);
+  const [initialForm, setInitialForm] = useState(null);
   const [productForm, setProductForm] = useState({
     id: null,
     name: '',
@@ -99,10 +128,11 @@ function AdminPage({
     setIsLoading(true);
     setDataError('');
     try {
-      const [, loadedOrders, settingsResponse] = await Promise.all([
+      const [, loadedOrders, settingsResponse, systemStatus] = await Promise.all([
         fetchProducts(signal),
         readOrders(signal),
-        adminFetch(`${API_BASE_URL}/admin/settings`, { signal }),
+        adminFetch(API_BASE_URL + '/admin/settings', { signal }),
+        fetch(API_BASE_URL + '/status', { signal }).then(r => r.ok ? r.json() : null).catch(() => null),
       ]);
       if (!settingsResponse.ok) throw new Error('Não foi possível carregar as configurações.');
       const loadedSettings = await settingsResponse.json();
@@ -113,6 +143,8 @@ function AdminPage({
       if (!signal?.aborted) {
         setOrders(loadedOrders);
         setSettings(loadedSettings);
+        setSystem(systemStatus);
+        setLastLoaded(new Date());
       }
     } catch (error) {
       if (!signal?.aborted) setDataError(error.message);
@@ -176,31 +208,61 @@ function AdminPage({
     }
   };
 
+  const fallbackMode = /^Fallback/i.test(system?.modo_banco || '');
+  const persistentMode = /^MySQL Ativo/i.test(system?.modo_banco || '');
+  const chronologicalOrders = useMemo(() => [...orders].sort((a, b) => timestamp(b.created_at) - timestamp(a.created_at) || Number(b.id) - Number(a.id)), [orders]);
+  const periodOrders = chronologicalOrders.filter(o => !period || timestamp(o.created_at) >= (lastLoaded?.getTime() ?? 0) - Number(period) * 86400000);
+  const activeCount = products.filter(p => Number(p.is_active) === 1).length;
+  const pendingCount = periodOrders.filter(o => o.status === 'pendente').length;
   const metrics = [
-    { label: 'Pedidos registrados', value: orders.length, note: 'Inclui todos os status' },
-    { label: 'Pedidos pendentes', value: orders.filter((order) => order.status === 'pendente').length, note: 'Status pendente na API' },
-    { label: 'Produtos cadastrados', value: products.length, note: `${products.filter((product) => Number(product.is_active) === 1).length} ativos` },
-    { label: 'Produtos em destaque', value: products.filter((product) => Number(product.is_featured) === 1).length, note: 'Marcados no catálogo' },
+    { icon: 'bag', label: 'Produtos cadastrados', value: products.length, note: 'No catálogo' },
+    { icon: 'tag', label: 'Produtos indisponíveis', value: products.length - activeCount, note: activeCount + ' disponíveis' },
+    { icon: 'cart', label: 'Pedidos registrados', value: periodOrders.length, note: 'No período selecionado' },
+    { icon: 'shield', label: 'Pedidos pendentes', value: pendingCount, note: 'Aguardando atendimento' },
   ];
-
-  // ── Operações CRUD de Produtos ─────────────────────────────────────────────
-  const filteredProducts = useMemo(() => {
-    return products.filter((prod) => {
-      const matchSearch =
-        !searchTerm.trim() ||
-        prod.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (prod.description && prod.description.toLowerCase().includes(searchTerm.toLowerCase()));
-
-      const matchCat =
-        categoryFilter === 'all' || prod.category_id === parseInt(categoryFilter);
-
-      return matchSearch && matchCat;
-    });
-  }, [products, searchTerm, categoryFilter]);
-
+  const availableVolumes = [...new Set(products.map(p => productVolume(p.name)).filter(Boolean))].sort((a,b) => a.localeCompare(b,'pt-BR',{numeric:true}));
+  const filteredProducts = products.filter(p => normalizeSearch(p.name).includes(normalizeSearch(searchTerm))
+    && (categoryFilter === 'all' || String(p.category_id) === categoryFilter)
+    && (!volumeFilter || productVolume(p.name) === volumeFilter)
+    && (!availability || Number(p.is_active) === Number(availability)));
+  const filteredOrders = chronologicalOrders.filter(o => (!orderFilter || o.status === orderFilter)
+    && [o.id, o.customer_name, o.customer_phone].some(value => normalizeSearch(value).includes(normalizeSearch(orderSearch.replace(/^#/, '')))));
+  const dates = Object.entries(periodOrders.reduce((result, order) => {
+    if (!timestamp(order.created_at)) return result;
+    const date = new Date(order.created_at).toLocaleDateString('pt-BR');
+    result[date] = (result[date] || 0) + 1;
+    return result;
+  }, {})).reverse();
+  const maxDailyOrders = Math.max(1, ...dates.map(([,count]) => count));
+  const navigate = (tab) => { setActiveTab(tab); setMenuOpen(false); };
+  const createCategory = async (event) => {
+    event.preventDefault();
+    const name = categoryName.trim();
+    if (!name || creatingCategory) return;
+    setCreatingCategory(true); setCategoryError('');
+    try {
+      const response = await adminFetch(API_BASE_URL + '/categories', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
+      const category = await response.json();
+      if (!response.ok) throw new Error(category.erro || 'Não foi possível cadastrar a categoria.');
+      setAddedCategories(current => [...current, category]);
+      setCategoryName('');
+      onShowToast?.(persistentMode ? 'Categoria cadastrada.' : 'Categoria cadastrada nesta sessão. Persistência não confirmada.', 'success');
+    } catch (error) { setCategoryError(error.message); }
+    finally { setCreatingCategory(false); }
+  };
+  const showItems = async (id) => {
+    setOrderDetails({ id, loading: true });
+    try {
+      const response = await adminFetch(API_BASE_URL + '/orders/' + id + '/items');
+      if (!response.ok) throw new Error('Não foi possível carregar os itens.');
+      const items = await response.json();
+      setOrderDetails(current => current?.id === id ? { id, items } : current);
+    } catch (error) { setOrderDetails(current => current?.id === id ? { id, error: error.message } : current); }
+  };
   // Alternar Disponibilidade (Ativo/Inativo) com toggle direto
   const handleToggleProductActive = async (product) => {
-    const newActiveState = !(product.is_active === 1 || product.is_active === true);
+    const newActiveState = Number(product.is_active) !== 1;
+    if (!newActiveState && !window.confirm('Pausar este produto no catálogo público?')) return;
     try {
       const res = await adminFetch(`${API_BASE_URL}/products/${product.id}`, {
         method: 'PUT',
@@ -264,6 +326,7 @@ function AdminPage({
 
   // Abrir modal para novo produto
   const handleOpenCreateProduct = () => {
+    setFormError(''); setPriceReview(null); setInitialForm(null);
     setProductForm({
       id: null,
       name: '',
@@ -279,7 +342,8 @@ function AdminPage({
 
   // Abrir modal para editar produto
   const handleOpenEditProduct = (prod) => {
-    setProductForm({
+    setFormError(''); setPriceReview(null);
+    const draft = {
       id: prod.id,
       name: prod.name,
       category_id: prod.category_id,
@@ -288,13 +352,29 @@ function AdminPage({
       image_url: prod.image_url || '',
       is_featured: prod.is_featured === 1 || prod.is_featured === true,
       is_active: prod.is_active === 1 || prod.is_active === true
-    });
+    };
+    setInitialForm(draft);
+    setProductForm(draft);
     setIsProductModalOpen(true);
   };
 
-  // Salvar produto (Create / Update)
+  const closeProduct = () => {
+    if (saving) return;
+    const changed = initialForm ? JSON.stringify(initialForm) !== JSON.stringify(productForm)
+      : [productForm.name, productForm.price, productForm.description, productForm.image_url].some(v => String(v).trim()) || productForm.is_featured || !productForm.is_active || productForm.category_id !== (categories[0]?.id || 1);
+    if (!changed || window.confirm('Sair e descartar as alterações do produto?')) setIsProductModalOpen(false);
+  };
+
   const handleSaveProduct = async (e) => {
     e.preventDefault();
+    if (saving) return;
+    const price = Number(productForm.price);
+    if (!productForm.name.trim() || String(productForm.price).trim() === '' || !Number.isFinite(price) || price < 0 || price > 99999999.99) {
+      setFormError('Informe um nome e um preço válido.'); return;
+    }
+    const previous = products.find(p => p.id === productForm.id);
+    if (previous && Number(previous.price) !== price && priceReview !== price) { setPriceReview(price); return; }
+    setSaving(true); setFormError('');
     try {
       const isUpdating = !!productForm.id;
       const url = isUpdating
@@ -308,7 +388,7 @@ function AdminPage({
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(productForm)
+        body: JSON.stringify({ ...productForm, name: productForm.name.trim(), price })
       });
 
       const data = await res.json();
@@ -320,14 +400,14 @@ function AdminPage({
       if (onShowToast) {
         onShowToast(
           isUpdating
-            ? `Produto "${productForm.name}" atualizado com sucesso!`
-            : `Produto "${productForm.name}" cadastrado no catálogo!`,
+            ? (persistentMode ? 'Produto atualizado.' : 'Produto atualizado nesta sessão. Persistência não confirmada.')
+            : (persistentMode ? 'Produto cadastrado.' : 'Produto cadastrado nesta sessão. Persistência não confirmada.'),
           'success'
         );
       }
     } catch (err) {
-      if (onShowToast) onShowToast(err.message, 'error');
-    }
+      setFormError(err.message);
+    } finally { setSaving(false); }
   };
 
   // Excluir produto
@@ -498,194 +578,119 @@ function AdminPage({
 
   /* ── Tela Completa do Administrador Autenticado ──────────────────────────── */
   return (
-    <div className="admin-page-root">
-      {dataError && (
-        <div className="admin-error-box" role="alert">
-          <span>{dataError}</span>
-          <button type="button" className="btn-return-store" disabled={isLoading} onClick={() => loadAllData()}>
-            Tentar novamente
-          </button>
-        </div>
-      )}
-      
-      {/* 1. Header Oficial do Gestor */}
+    <div className="admin-page-root admin-refined">
+
       <header className="admin-topbar">
         <div className="admin-topbar-inner">
-          <div className="admin-topbar-brand" onClick={onNavigateToCatalog} style={{ cursor: 'pointer' }}>
-            <span className="brand-logo-mark">F</span>
-            <div>
-              <span className="admin-brand-title">FRANCISCO</span>
-              <span className="admin-brand-subtitle">Gestão &amp; Performance</span>
-            </div>
-          </div>
-
+          <div className="admin-heading"><h1>Painel Administrativo</h1><p>{settings.store_name}</p></div>
           <div className="admin-topbar-user">
-            <span className="admin-role-pill">🛡️ Gestor Autorizado</span>
-            <span className="admin-user-name">{currentUser?.name || 'Administrador'}</span>
-            {onToggleTheme && (
-              <button
-                type="button"
-                className="btn-theme-toggle"
-                onClick={onToggleTheme}
-                title={theme === 'dark' ? 'Ativar Modo Claro ☀️' : 'Ativar Modo Escuro 🌙'}
-                aria-label={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
-              >
-                <span className="theme-toggle-icon" aria-hidden="true">
-                  {theme === 'dark' ? '☀️' : '🌙'}
-                </span>
-                <span className="theme-toggle-label">
-                  {theme === 'dark' ? 'Claro' : 'Escuro'}
-                </span>
-              </button>
-            )}
-            <button
-              type="button"
-              className="btn-admin-header-store"
-              onClick={onNavigateToCatalog}
-              title="Visualizar catálogo como cliente"
-            >
-              Ver Loja ↗
-            </button>
-            <button
-              type="button"
-              className="btn-admin-header-logout"
-              onClick={onLogout}
-              title="Encerrar sessão"
-            >
-              Sair 🚪
-            </button>
+            <span className="admin-identity"><StorefrontIcon name="user" />{currentUser?.name || 'Administrador'}</span>
+            <button type="button" onClick={onToggleTheme}>{theme === 'dark' ? 'Tema claro' : 'Tema escuro'}</button>
+            <button type="button" onClick={onNavigateToCatalog}>Ver loja ↗</button>
+            <button type="button" onClick={onLogout}>Sair</button>
           </div>
         </div>
       </header>
 
-      {/* 2. Navegação em Abas do Painel */}
-      <nav className="admin-tab-nav" aria-label="Navegação administrativa">
-        <div className="admin-tab-nav-inner">
-          <button
-            type="button"
-            className={`admin-nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
-            onClick={() => setActiveTab('dashboard')}
-          >
-            Visão geral
-          </button>
-          <button
-            type="button"
-            className={`admin-nav-item ${activeTab === 'products' ? 'active' : ''}`}
-            onClick={() => setActiveTab('products')}
-          >
-            Produtos ({products.length})
-          </button>
-          <button
-            type="button"
-            className={`admin-nav-item ${activeTab === 'orders' ? 'active' : ''}`}
-            onClick={() => setActiveTab('orders')}
-          >
-            Pedidos ({orders.length})
-          </button>
-          <button
-            type="button"
-            className={`admin-nav-item ${activeTab === 'settings' ? 'active' : ''}`}
-            onClick={() => setActiveTab('settings')}
-          >
-            Configurações
-          </button>
-        </div>
-      </nav>
-
-      {/* 3. Conteúdo da Aba Ativa */}
+      <aside className="admin-sidebar">
+        <button className="admin-sidebar-toggle" type="button" aria-controls="admin-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>Menu do painel <span aria-hidden="true">⌄</span></button>
+        <div className="admin-sidebar-brand"><span className="brand-logo-mark" aria-hidden="true">F</span><strong>FRANCISCO</strong><small>Produtos &amp; Bem-Estar</small></div>
+        <nav id="admin-navigation" className={menuOpen ? 'is-open' : ''} aria-label="Navegação administrativa">
+          {[
+            ['dashboard', 'shield', 'Painel'], ['products', 'bag', 'Produtos'], ['categories', 'tag', 'Categorias'],
+            ['orders', 'cart', 'Pedidos'], ['settings', 'wellness', 'Configurações'],
+          ].map(([tab, icon, label]) => (
+            <button key={tab} type="button" className="admin-nav-item" aria-current={activeTab === tab ? 'page' : undefined} onClick={() => navigate(tab)}>
+              <StorefrontIcon name={icon} /> {label}
+              {tab === 'orders' && orders.length > 0 && <span>{orders.length}</span>}
+            </button>
+          ))}
+        </nav>
+      </aside>
       <main className="admin-main-viewport">
         <div className="admin-content-container">
+          {dataError && <div className="admin-error-box" role="alert">{dataError} <button type="button" onClick={() => loadAllData()}>Tentar novamente</button></div>}
+          {fallbackMode && <p className="admin-mode-notice" role="status">Modo de contingência. Inclui pedidos de demonstração. Alterações ficam em memória até o próximo reinício.</p>}
+          {isLoading && <p role="status" className="admin-mode-notice">Carregando dados do painel…</p>}
 
-          {/* ── ABA 1: DASHBOARD ANALÍTICO COM GRÁFICOS ────────────────────── */}
           {activeTab === 'dashboard' && (
             <div className="admin-tab-pane">
-              <div className="pane-intro-row">
-                <div>
-                  <h2 className="pane-heading">Indicadores de Desempenho</h2>
-                  <p className="pane-subheading">
-                    Resumo dos pedidos registrados e dos produtos cadastrados.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  className="btn-refresh-data"
-                  onClick={() => loadAllData()}
-                  disabled={isLoading}
-                >
-                  🔄 {isLoading ? 'Atualizando...' : 'Atualizar Dados'}
-                </button>
+              <div className="pane-intro-row admin-overview">
+                <div><h2 className="pane-heading">Visão geral da loja</h2><p className="pane-subheading">Acompanhe produtos, pedidos e a operação do catálogo.</p></div>
+                <label>Período dos pedidos <select value={period} onChange={e => setPeriod(e.target.value)}><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="">Todo o período</option></select></label>
               </div>
-
-              <div className="metrics-grid">
-                {metrics.map(({ label, value, note }) => (
-                  <div className="metric-card" key={label}>
-                    <span className="metric-label">{label}</span>
-                    <h3 className="metric-value">{isLoading || dataError ? '—' : value}</h3>
-                    {!isLoading && !dataError && <small className="metric-footer-note">{note}</small>}
+              <div className="admin-dashboard-grid">
+                <div className="admin-dashboard-content">
+                  <div className="metrics-grid">
+                    {metrics.map(({ label, value, note, icon }) => (
+                      <section className="metric-card" key={label}>
+                        <span className="metric-label"><StorefrontIcon name={icon} /> {label}</span>
+                        <strong className="metric-value">{isLoading || dataError ? '—' : value}</strong>
+                        {!isLoading && !dataError && <small className="metric-footer-note">{note}</small>}
+                      </section>
+                    ))}
                   </div>
-                ))}
-              </div>
-
-              {/* Tabela de Pedidos Recentes no Dashboard */}
-              <div className="recent-orders-card">
-                <div className="recent-orders-header">
-                  <h3>Últimos Pedidos Recebidos</h3>
-                  <button
-                    type="button"
-                    className="btn-view-all-orders"
-                    onClick={() => setActiveTab('orders')}
-                  >
-                    Ver Todos os Pedidos →
-                  </button>
+                  <div className="admin-analytics">
+                    <section className="admin-surface">
+                      <h3>Pedidos no período</h3>
+                      {!isLoading && !dataError && (dates.length ? <ol className="admin-order-chart" aria-label="Pedidos por data">
+                        {dates.map(([date, count]) => <li key={date}><span>{count}</span><meter min="0" max={maxDailyOrders} value={count} aria-label={date} /><small>{date.slice(0, 5)}</small></li>)}
+                      </ol> : <p>Nenhum pedido no período.</p>)}
+                    </section>
+                    <section className="admin-surface">
+                      <h3>Produtos por status</h3>
+                      {!isLoading && !dataError && <div className="admin-stock">
+                        <div className="admin-donut" aria-hidden="true" style={{ '--share': (products.length ? 100 * activeCount / products.length : 0) + '%' }}><strong>{products.length}</strong></div>
+                        <dl><div><dt>Disponíveis</dt><dd>{activeCount}</dd></div><div><dt>Indisponíveis</dt><dd>{products.length - activeCount}</dd></div></dl>
+                      </div>}
+                    </section>
+                  </div>
+                  <section className="admin-surface">
+                    <div className="recent-orders-header"><h3>Últimos pedidos recebidos</h3><button className="btn-view-all-orders" type="button" onClick={() => navigate('orders')}>Ver todos os pedidos →</button></div>
+                    <div className="admin-table-responsive">
+                      <table className="admin-data-table">
+                        <thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Pagamento</th><th>Situação</th><th>Data</th><th>Itens</th></tr></thead>
+                        <tbody>
+                          {!isLoading && !dataError && !chronologicalOrders.length && <tr><td colSpan={7}>Nenhum pedido registrado.</td></tr>}
+                          {!isLoading && !dataError && chronologicalOrders.slice(0,5).map(o => <tr key={o.id}>
+                            <td><strong>#{o.id}</strong></td><td>{o.customer_name}</td><td>{formatPrice(o.total_amount)}</td>
+                            <td>{paymentLabels[o.payment_method] || 'Não informado'}</td>
+                            <td><span className={'status-pill status-' + o.status}>{orderLabels[o.status] || o.status || '—'}</span></td>
+                            <td>{dateLabel(o.created_at)}</td><td><button type="button" onClick={() => showItems(o.id)} aria-label={'Ver itens do pedido ' + o.id}>Ver itens</button></td>
+                          </tr>)}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
                 </div>
-
-                <div className="admin-table-responsive">
-                  <table className="admin-data-table">
-                    <thead>
-                      <tr>
-                        <th>Pedido</th>
-                        <th>Cliente</th>
-                        <th>Endereço / Logística</th>
-                        <th>Forma de Pagamento</th>
-                        <th>Total</th>
-                        <th>Situação</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {!isLoading && !dataError && orders.length === 0 && (
-                        <tr><td colSpan={6}>Nenhum pedido registrado.</td></tr>
-                      )}
-                      {orders.slice(0, 5).map((o) => (
-                        <tr key={o.id}>
-                          <td><strong>#{o.id}</strong></td>
-                          <td>
-                            <div className="table-client-meta">
-                              <strong>{o.customer_name}</strong>
-                              <span>{o.customer_phone}</span>
-                            </div>
-                          </td>
-                          <td className="cell-address">{o.delivery_address}</td>
-                          <td>
-                            <span className="badge-payment">
-                              {o.payment_method === 'pix' && '🟢 PIX'}
-                              {o.payment_method === 'card' && '💳 Cartão na Entrega'}
-                              {o.payment_method === 'cash' && `💵 Dinheiro (${o.change_for ? `Troco p/ ${o.change_for}` : 'Sem troco'})`}
-                              {!o.payment_method && 'Não informado'}
-                            </span>
-                          </td>
-                          <td><strong>{formatPrice(o.total_amount)}</strong></td>
-                          <td>
-                            <span className={`status-pill status-${o.status}`}>
-                              {o.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <aside className="admin-dashboard-rail">
+                  <section className="admin-surface admin-quick-actions"><h3>Ações rápidas</h3>
+                    <button type="button" onClick={() => { navigate('products'); handleOpenCreateProduct(); }}><StorefrontIcon name="bag" /> Cadastrar produto <span aria-hidden="true">›</span></button>
+                    <button type="button" onClick={() => navigate('products')}><StorefrontIcon name="tag" /> Gerenciar produtos <span aria-hidden="true">›</span></button>
+                    <button type="button" onClick={() => navigate('orders')}><StorefrontIcon name="cart" /> Ver pedidos <span aria-hidden="true">›</span></button>
+                    <button type="button" onClick={() => navigate('settings')}><StorefrontIcon name="wellness" /> Configurar a loja <span aria-hidden="true">›</span></button>
+                  </section>
+                  <section className="admin-surface admin-system"><h3>Status do sistema</h3>
+                    <dl><div><dt>API</dt><dd>{system?.status === 'ok' ? 'Online' : 'Sem confirmação'}</dd></div>
+                      <div><dt>Banco de dados</dt><dd>{persistentMode ? 'MySQL conectado' : fallbackMode ? 'Em contingência' : 'Sem confirmação'}</dd></div>
+                      <div><dt>Última leitura</dt><dd>{dateLabel(lastLoaded)}</dd></div></dl>
+                    <button type="button" onClick={() => loadAllData()} disabled={isLoading}>Atualizar dados</button>
+                  </section>
+                </aside>
               </div>
             </div>
+          )}
+
+          {activeTab === 'categories' && (
+            <section className="admin-surface"><h2 className="pane-heading">Categorias</h2>
+              <form className="admin-table-filters-bar" onSubmit={createCategory}><label>Nome da nova categoria <input required maxLength={100} value={categoryName} onChange={e => setCategoryName(e.target.value)} /></label><button className="btn-refresh-data" type="submit" disabled={creatingCategory}>Cadastrar categoria</button></form>
+              {categoryError && <p role="alert">{categoryError}</p>}
+              <div className="admin-table-responsive"><table className="admin-data-table">
+                <thead><tr><th>Categoria</th><th>Produtos vinculados</th></tr></thead>
+                <tbody>{categories.map(category => <tr key={category.id}><td>{category.name}</td><td>{products.filter(p => String(p.category_id) === String(category.id)).length}</td></tr>)}
+                {!categories.length && <tr><td colSpan={2}>Nenhuma categoria disponível.</td></tr>}</tbody>
+              </table></div>
+            </section>
           )}
 
           {/* ── ABA 2: GESTÃO DE PRODUTOS (CRUD COMPLETO) ──────────────────── */}
@@ -710,11 +715,11 @@ function AdminPage({
               {/* Filtros da Tabela */}
               <div className="admin-table-filters-bar">
                 <div className="search-filter-input">
-                  <span aria-hidden="true">🔍</span>
+                  <StorefrontIcon name="search" />
                   <input
                     type="search"
                     aria-label="Pesquisar produtos do painel"
-                    placeholder="Filtrar por nome ou descrição..."
+                    placeholder="Buscar por nome…"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -739,6 +744,8 @@ function AdminPage({
                 <span className="table-count-label">
                   Exibindo {filteredProducts.length} de {products.length} itens
                 </span>
+                <label>Volume <select value={volumeFilter} onChange={e => setVolumeFilter(e.target.value)}><option value="">Todos</option>{availableVolumes.map(v => <option key={v}>{v}</option>)}</select></label>
+                <label>Disponibilidade <select value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas</option><option value="1">Disponíveis</option><option value="0">Indisponíveis</option></select></label>
               </div>
 
               {/* Tabela de Produtos */}
@@ -749,13 +756,14 @@ function AdminPage({
                       <th>Foto</th>
                       <th>Produto</th>
                       <th>Categoria</th>
-                      <th>Preço</th>
+                      <th>Volume</th><th>Preço</th>
                       <th>Destaque</th>
                       <th>Disponibilidade</th>
                       <th>Ações</th>
                     </tr>
                   </thead>
                   <tbody>
+                    {!isLoading && !filteredProducts.length && <tr><td colSpan={8}>Nenhum produto encontrado.</td></tr>}
                     {filteredProducts.map((prod) => {
                       const isActive = prod.is_active === 1 || prod.is_active === true;
                       const isFeatured = prod.is_featured === 1 || prod.is_featured === true;
@@ -763,13 +771,7 @@ function AdminPage({
                       return (
                         <tr key={prod.id} className={!isActive ? 'row-inactive' : ''}>
                           <td className="cell-thumbnail">
-                            <img
-                              src={prod.image_url || '/images/atlantica-1.jpg'}
-                              alt={prod.name}
-                              onError={(e) => {
-                                e.target.src = '/images/atlantica-1.jpg';
-                              }}
-                            />
+                            {productMainPhoto(prod) && <img src={productMainPhoto(prod)} alt="" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />}
                           </td>
                           <td className="cell-product-meta">
                             <strong>{prod.name}</strong>
@@ -778,7 +780,7 @@ function AdminPage({
                           <td>
                             <span className="cat-badge">{prod.category_name || 'Geral'}</span>
                           </td>
-                          <td className="cell-price">
+                          <td>{productVolume(prod.name) || "—"}</td><td className="cell-price">
                             <strong>{formatPrice(prod.price)}</strong>
                           </td>
                           <td>
@@ -812,7 +814,7 @@ function AdminPage({
                               onClick={() => handleOpenEditProduct(prod)}
                               title="Editar Produto"
                             >
-                              ✏️ Editar
+                              Editar
                             </button>
                             <button
                               type="button"
@@ -820,7 +822,7 @@ function AdminPage({
                               onClick={() => handleDeleteProduct(prod.id, prod.name)}
                               title="Excluir Produto"
                             >
-                              🗑️
+                              <StorefrontIcon name="trash" />
                             </button>
                           </td>
                         </tr>
@@ -848,10 +850,11 @@ function AdminPage({
                   onClick={refreshOrders}
                   disabled={isLoading}
                 >
-                  🔄 Atualizar Pedidos
+                  Atualizar Pedidos
                 </button>
               </div>
 
+              <div className="admin-table-filters-bar"><label>Buscar pedidos <input type="search" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Número, nome ou telefone" /></label><label>Situação <select value={orderFilter} onChange={e => setOrderFilter(e.target.value)}><option value="">Todas</option>{Object.entries(orderLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>
               <div className="admin-table-responsive">
                 <table className="admin-data-table orders-table">
                   <thead>
@@ -867,11 +870,12 @@ function AdminPage({
                     </tr>
                   </thead>
                   <tbody>
-                    {orders.map((o) => (
+                    {!isLoading && !filteredOrders.length && <tr><td colSpan={8}>Nenhum pedido encontrado.</td></tr>}
+                    {filteredOrders.map((o) => (
                       <tr key={o.id}>
-                        <td><strong>#{o.id}</strong></td>
+                        <td><strong>#{o.id}</strong><br/><button type="button" onClick={() => showItems(o.id)}>Ver itens</button></td>
                         <td>
-                          {o.created_at ? new Date(o.created_at).toLocaleDateString('pt-BR') : 'Hoje'}
+                          {dateLabel(o.created_at)}
                         </td>
                         <td>
                           <div className="table-client-meta">
@@ -884,12 +888,7 @@ function AdminPage({
                         </td>
                         <td>
                           <div className="table-payment-info">
-                            <strong>
-                              {o.payment_method === 'pix' && '🟢 PIX'}
-                              {o.payment_method === 'card' && '💳 Cartão na Entrega'}
-                              {o.payment_method === 'cash' && '💵 Dinheiro na Entrega'}
-                              {!o.payment_method && 'Não informado'}
-                            </strong>
+                            <strong>{paymentLabels[o.payment_method] || "Não informado"}</strong>
                             {o.change_for && <small>Troco para: R$ {o.change_for}</small>}
                           </div>
                         </td>
@@ -987,14 +986,14 @@ function AdminPage({
 
       {/* ── MODAL DE CRIAR / EDITAR PRODUTO ─────────────────────────────────── */}
       {isProductModalOpen && (
-        <div className="product-modal-backdrop" onClick={() => setIsProductModalOpen(false)}>
-          <div className="product-modal-card" onClick={(e) => e.stopPropagation()}>
+        <div className="product-modal-backdrop" onClick={closeProduct}>
+          <div className="product-modal-card" role="dialog" aria-modal="true" aria-label="Editar dados do produto" onKeyDown={e => { if (e.key === "Escape") closeProduct(); }} onClick={(e) => e.stopPropagation()}>
             <div className="product-modal-header">
-              <h3>{productForm.id ? '✏️ Editar Produto' : '✨ Cadastrar Novo Produto'}</h3>
+              <h3>{productForm.id ? 'Editar Produto' : '✨ Cadastrar Novo Produto'}</h3>
               <button
                 type="button"
                 className="btn-modal-close"
-                onClick={() => setIsProductModalOpen(false)}
+                onClick={closeProduct}
               >
                 ✕
               </button>
@@ -1002,9 +1001,10 @@ function AdminPage({
 
             <form className="product-modal-form" onSubmit={handleSaveProduct}>
               <div className="form-group-field">
-                <label htmlFor="prod-name">Nome do Produto *</label>
+                <label htmlFor="prod-name">Nome do produto e volume *</label>
                 <input
                   id="prod-name"
+                  autoFocus
                   type="text"
                   required
                   placeholder="Ex: Eau de Parfum Amore 100ml"
@@ -1030,15 +1030,17 @@ function AdminPage({
                 </div>
 
                 <div className="form-group-field">
-                  <label htmlFor="prod-price">Preço Oficial (R$) *</label>
+                  <label htmlFor="prod-price">Preço (R$) *</label>
                   <input
                     id="prod-price"
                     type="number"
                     step="0.01"
+                    min="0"
+                    max="99999999.99"
                     required
                     placeholder="100.00"
                     value={productForm.price}
-                    onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
+                    onChange={(e) => { setPriceReview(null); setProductForm({ ...productForm, price: e.target.value }); }}
                   />
                 </div>
               </div>
@@ -1087,16 +1089,19 @@ function AdminPage({
                 </label>
               </div>
 
+              {/^https?:\/\/|^\/images\//i.test(productForm.image_url) && <img key={productForm.image_url} className="admin-photo-preview" src={productForm.image_url} alt="Prévia da fotografia" onError={e => { e.currentTarget.hidden = true; }} />}
+              {formError && <p className="admin-error-box" role="alert">{formError}</p>}
+              {priceReview !== null && <p className="admin-mode-notice" role="status">Confirme a mudança de {formatPrice(initialForm?.price)} para {formatPrice(priceReview)}.</p>}
               <div className="product-modal-actions">
                 <button
                   type="button"
                   className="btn-modal-cancel"
-                  onClick={() => setIsProductModalOpen(false)}
+                  onClick={closeProduct}
                 >
                   Cancelar
                 </button>
-                <button type="submit" className="btn-modal-save">
-                  {productForm.id ? 'Salvar Alterações' : 'Cadastrar Produto'}
+                <button type="submit" className="btn-modal-save" disabled={saving}>
+                  {saving ? "Salvando…" : priceReview !== null ? "Confirmar novo preço" : productForm.id ? "Salvar alterações" : "Cadastrar produto"}
                 </button>
               </div>
             </form>
@@ -1104,6 +1109,15 @@ function AdminPage({
         </div>
       )}
 
+
+      {orderDetails && <dialog ref={node => { if (node && !node.open) node.showModal(); }} onCancel={() => setOrderDetails(null)} className="admin-order-details" aria-labelledby="order-detail-heading">
+        <h2 id="order-detail-heading">Itens do pedido #{orderDetails.id}</h2>
+        {orderDetails.loading && <p role="status">Carregando itens…</p>}
+        {orderDetails.error && <p role="alert">{orderDetails.error}</p>}
+        {orderDetails.items?.length === 0 && <p>Nenhum item disponível para este pedido.</p>}
+        {orderDetails.items?.length > 0 && <ul>{orderDetails.items.map(item => <li key={item.id}>{item.quantity} × {item.product_name} · {formatPrice(item.unit_price)} por unidade</li>)}</ul>}
+        <button type="button" autoFocus onClick={() => setOrderDetails(null)}>Fechar</button>
+      </dialog>}
     </div>
   );
 }

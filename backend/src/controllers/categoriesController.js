@@ -23,7 +23,7 @@ async function getAllCategories(req, res) {
 async function createCategory(req, res) {
   try {
     const { name } = req.body;
-    if (!name || name.trim() === '') {
+    if (typeof name !== 'string' || name.trim() === '') {
       return res.status(400).json({ erro: 'O nome da categoria é obrigatório.' });
     }
 
@@ -37,6 +37,7 @@ async function createCategory(req, res) {
       .replace(/[\s_-]+/g, '-')
       .replace(/^-+|-+$/g, '');
 
+    if (!slug || name.trim().length > 100) return res.status(400).json({ erro: 'Informe um nome válido para a categoria.' });
     if (!db.isUsingFallback()) {
       const sql = 'INSERT INTO categories (name, slug) VALUES (?, ?)';
       const result = await db.query(sql, [name.trim(), slug]);
@@ -49,8 +50,9 @@ async function createCategory(req, res) {
     }
 
     // Modo Contingência
+    if (db.mockData.categories.some(c => c.slug === slug)) return res.status(409).json({ erro: 'Esta categoria já existe.' });
     const novaCategoria = {
-      id: db.mockData.categories.length + 1,
+      id: Math.max(0, ...db.mockData.categories.map(c => c.id)) + 1,
       name: name.trim(),
       slug,
       created_at: new Date()
@@ -75,6 +77,9 @@ async function deleteCategory(req, res) {
     }
 
     // Modo Contingência
+    if (db.mockData.products.some(product => Number(product.category_id) === Number(id))) {
+      return res.status(409).json({ erro: 'A categoria ainda tem produtos vinculados.' });
+    }
     db.mockData.categories = db.mockData.categories.filter(c => c.id !== parseInt(id));
     return res.json({ mensagem: 'Categoria removida com sucesso!' });
   } catch (error) {

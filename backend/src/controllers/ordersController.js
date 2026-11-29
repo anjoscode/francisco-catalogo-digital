@@ -141,15 +141,7 @@ async function createOrder(req, res) {
 // GET /api/orders
 async function getAllOrders(req, res) {
   try {
-    if (!db.isUsingFallback()) {
-      try {
-        const sql = 'SELECT * FROM orders ORDER BY created_at DESC';
-        const orders = await db.query(sql);
-        return res.json(orders);
-      } catch (err) {
-        console.warn('Fallback para mockData em getAllOrders:', err.message);
-      }
-    }
+    if (!db.isUsingFallback()) return res.json(await db.query('SELECT * FROM orders ORDER BY created_at DESC'));
     return res.json(db.mockData.orders);
   } catch (error) {
     console.error('Erro ao listar pedidos:', error);
@@ -164,17 +156,14 @@ async function updateOrderStatus(req, res) {
     const { id } = req.params;
     const { status } = req.body;
 
-    if (!status) {
-      return res.status(400).json({ erro: 'Status é obrigatório.' });
+    if (!['pendente', 'preparando', 'confirmado', 'saiu_entrega', 'entregue', 'cancelado'].includes(status)) {
+      return res.status(400).json({ erro: 'Situação do pedido inválida.' });
     }
 
     if (!db.isUsingFallback()) {
-      try {
-        await db.query('UPDATE orders SET status = ? WHERE id = ?', [status, id]);
-        return res.json({ mensagem: 'Status do pedido atualizado com sucesso!' });
-      } catch (err) {
-        console.warn('Fallback para mockData em updateOrderStatus:', err.message);
-      }
+      const result = await db.query('UPDATE orders SET status = ? WHERE id = ?', [status, id]);
+      if (!result.affectedRows) return res.status(404).json({ erro: 'Pedido não encontrado.' });
+      return res.json({ mensagem: 'Status atualizado.' });
     }
 
     const pedido = db.mockData.orders.find(o => o.id === parseInt(id));
@@ -244,7 +233,21 @@ function formatWhatsAppLink(
   return `https://api.whatsapp.com/send?phone=${phoneClean}&text=${encodeURIComponent(texto)}`;
 }
 
+async function getOrderItems(req, res) {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ erro: 'Pedido inválido.' });
+  try {
+    const items = db.isUsingFallback()
+      ? db.mockData.order_items.filter((item) => Number(item.order_id) === id)
+      : await db.query('SELECT id, product_name, unit_price, quantity FROM order_items WHERE order_id = ? ORDER BY id', [id]);
+    return res.json(items);
+  } catch {
+    return res.status(500).json({ erro: 'Não foi possível carregar os itens do pedido.' });
+  }
+}
+
 module.exports = {
+  getOrderItems,
   createOrder,
   getAllOrders,
   updateOrderStatus,

@@ -409,6 +409,21 @@ const initialMockData = {
   }
 };
 
+const localAdminHash = process.env.FRANCISCO_LOCAL_ADMIN_PASSWORD_HASH;
+if (localAdminHash) {
+  if (!/^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(localAdminHash)) {
+    throw new Error('FRANCISCO_LOCAL_ADMIN_PASSWORD_HASH deve ser um hash bcrypt válido.');
+  }
+  const email = 'admin@francisco.com';
+  const accounts = [
+    ...initialMockData.users.filter(({ role }) => role === 'admin'),
+    ...initialMockData.administrators,
+  ];
+  for (const account of accounts) {
+    if (account.email.toLowerCase() === email) account.password_hash = localAdminHash;
+  }
+}
+
 loadBortolettoCatalog(initialMockData);
 
 async function testConnection() {
