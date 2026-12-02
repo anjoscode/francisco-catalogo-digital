@@ -710,3 +710,14 @@
 @media(max-width:900px){ .francisco-home .francisco-shelf-track {grid-auto-columns:calc((100% - 2rem)/3);} }
 @media(max-width:600px){ .francisco-home .francisco-shelf-track {grid-auto-columns:calc((100% - .85rem)/2);gap:.85rem;} }
 @media(prefers-reduced-motion:no-preference){ .francisco-home .francisco-shelf .store-card-photo img {transition:transform .25s ease;} .francisco-home .francisco-shelf .store-card-photo:hover img {transform:scale(1.035);} }
+
+/* Coleções editoriais: alternância visual entre vitrines. */
+.francisco-home .francisco-editorial { margin-top:2rem;padding-block:1.5rem; }
+.francisco-home .francisco-editorial h2 {font:400 clamp(1.9rem,3.2vw,2.9rem)/1.12 var(--francisco-title);color:var(--store-ink);margin:.3rem 0 .6rem;}
+.francisco-home .francisco-editorial-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin-top:1.3rem;}
+.francisco-home .francisco-editorial-tile {position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;min-height:clamp(160px,24vw,270px);padding:clamp(1rem,3vw,2rem);text-align:left;background:var(--francisco-footer);color:var(--store-ink);border:1px solid var(--store-line);border-radius:.5rem;}
+.francisco-home .francisco-editorial-tile span {display:grid;gap:1rem;width:55%;}
+.francisco-home .francisco-editorial-tile strong {font:400 clamp(1.3rem,2.5vw,2rem)/1.15 var(--francisco-title);}
+.francisco-home .francisco-editorial-tile small {font-weight:650;text-decoration:underline;text-underline-offset:.3em;}
+.francisco-home .francisco-editorial-tile img {position:absolute;inset:8% 3% 8% auto;width:43%;height:84%;object-fit:contain;z-index:-1;}
+.francisco-home .francisco-editorial-tile:hover {border-color:var(--store-gold);}
