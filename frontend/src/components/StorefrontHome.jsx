@@ -266,7 +266,12 @@ function StorefrontHome({
           <nav className="francisco-category-tiles" aria-label="Explore por categoria">
             {sortedCategories.map((category) => {
               const { label, icon } = categoryDetails(category);
-              const images = [...new Set(allProducts.filter(product => String(product.category_id) === String(category.id)).map(productMainPhoto).filter(url => typeof url === 'string' && url.trim()))].slice(0, 4);
+              const candidates = allProducts.filter(product => String(product.category_id) === String(category.id));
+              // Prioriza a fotografia real de Rose já tratada e cadastrada no projeto.
+              if (category.slug === 'perfumes-femininos') {
+                candidates.sort((a, b) => Number(productMainPhoto(b) === '/images/521-vip-rose-15ml.webp') - Number(productMainPhoto(a) === '/images/521-vip-rose-15ml.webp'));
+              }
+              const images = [...new Set(candidates.map(productMainPhoto).filter(url => typeof url === 'string' && url.trim()))].slice(0, 4);
               return (
                 <button
                   key={category.id}
