@@ -693,3 +693,20 @@
   .francisco-home .francisco-mega-panel { animation: francisco-menu-in .16s ease-out; }
   @keyframes francisco-menu-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+/* Vitrines editoriais da página inicial */
+.francisco-home .francisco-shelf { padding-block: clamp(1.8rem,4vw,3.5rem); border-top: 1px solid var(--store-line); margin-top: 1.25rem; }
+.francisco-home .francisco-shelf-heading { display:flex; align-items:end; justify-content:space-between; gap: .8rem 1.5rem; flex-wrap:wrap; }
+.francisco-home .francisco-shelf-kicker { color:var(--store-muted); text-transform:uppercase; font-size:.69rem; font-weight:700; letter-spacing:.16em; }
+.francisco-home .francisco-shelf h2,.francisco-home .francisco-discovery h2 { color:var(--store-ink); font:400 clamp(1.9rem,3.2vw,2.9rem)/1.12 var(--francisco-title); margin:.3rem 0 .6rem; }
+.francisco-home .francisco-shelf-heading p:not(.francisco-shelf-kicker),.francisco-home .francisco-discovery p:not(.francisco-shelf-kicker) { color:var(--store-muted); font-size:.9rem; line-height:1.6; }
+.francisco-home .francisco-shelf-controls { display:flex; gap:.4rem; justify-content:end; margin:.5rem 0; }
+.francisco-home .francisco-shelf-controls button { width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--store-line);border-radius:50%;background:var(--store-surface);color:var(--store-ink);font-size:1.6rem; }
+.francisco-home .francisco-shelf-track { display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3rem)/4);gap:1rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding: .35rem 0 .75rem;scrollbar-width:thin; }
+.francisco-home .francisco-shelf-track .store-card { min-width:0;scroll-snap-align:start; }
+.francisco-home .francisco-discovery { margin:2rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;background:var(--francisco-footer);border:1px solid var(--store-line);padding:clamp(1.5rem,4vw,3.5rem);border-radius:.6rem; }
+.francisco-home .francisco-discovery > div { max-width:38rem; }
+.francisco-home .francisco-discovery .store-primary { background:#0d3724;color:#fff8ee!important;min-height:44px;padding:.8rem 1.1rem;border-radius:.4rem; }
+@media(max-width:900px){ .francisco-home .francisco-shelf-track {grid-auto-columns:calc((100% - 2rem)/3);} }
+@media(max-width:600px){ .francisco-home .francisco-shelf-track {grid-auto-columns:calc((100% - .85rem)/2);gap:.85rem;} }
+@media(prefers-reduced-motion:no-preference){ .francisco-home .francisco-shelf .store-card-photo img {transition:transform .25s ease;} .francisco-home .francisco-shelf .store-card-photo:hover img {transform:scale(1.035);} }
