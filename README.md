@@ -574,6 +574,23 @@ GET /api/products?search=fortune
 
 > As operações administrativas devem ser restritas a usuários autorizados. O reforço da autorização dessas rotas faz parte das melhorias previstas antes da publicação.
 
+### Avaliações de produtos
+
+| Método | Endpoint | Acesso |
+|---|---|---|
+| GET | `/reviews/products/:id` | Público: avaliações aprovadas e média |
+| PUT | `/reviews/products/:id` | Cliente autenticado: nota e comentário |
+| GET | `/reviews/moderation?status=pending` | Administrador: fila de moderação |
+| PATCH | `/reviews/moderation/:id` | Administrador: aprovar ou rejeitar |
+
+### Habilitação das avaliações no MySQL
+
+Antes de utilizar o sistema de avaliações, confirme que o banco configurado em `DB_NAME` possui as tabelas `products` e `users`, com chaves primárias compatíveis com a migração. Faça backup e execute somente o arquivo [001_product_reviews.sql](database/migrations/001_product_reviews.sql) no banco selecionado, por exemplo pelo MySQL Workbench.
+
+A migração cria uma tabela adicional sem apagar registros existentes. Não execute novamente os scripts completos de inicialização para habilitar avaliações. O modo de contingência em memória não aceita avaliações, para evitar perda de registros.
+
+As avaliações ficam pendentes até aprovação administrativa. O sistema não apresenta avaliações fictícias nem comprova compra realizada. A integração com MySQL e o fluxo completo ainda devem ser validados antes da publicação.
+
 ## Integração com o WhatsApp
 
 O sistema utiliza a integração por link para preparar uma mensagem de atendimento contendo os produtos selecionados e as informações do pedido.
