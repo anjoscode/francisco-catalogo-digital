@@ -54,14 +54,19 @@ app.get('/api/status', (req, res) => {
   });
 });
 
-// Inicialização do servidor
-app.listen(PORT, async () => {
-  console.log('====================================================');
-  console.log(`🌿 FRANCISCO — Produtos & Bem-Estar - Back-End Ativo`);
-  console.log(`🚀 Servidor rodando na porta ${PORT}`);
-  console.log(`🔗 Teste: http://localhost:${PORT}/api/status`);
-  console.log('====================================================');
-  
-  // Testa a conexão com o MySQL
-  await db.testConnection();
+// Confirma o banco antes de aceitar requisições.
+async function startServer() {
+  const connected = await db.testConnection();
+  if (!connected && process.env.NODE_ENV === 'production') {
+    throw new Error('MySQL indisponível. A contingência não é permitida em produção.');
+  }
+  app.listen(PORT, () => {
+    console.log(`FRANCISCO — API ativa na porta ${PORT}`);
+  });
+}
+
+startServer().catch(async () => {
+  console.error('Não foi possível iniciar a API com segurança.');
+  try { await db.pool.end(); } catch {}
+  process.exitCode = 1;
 });
