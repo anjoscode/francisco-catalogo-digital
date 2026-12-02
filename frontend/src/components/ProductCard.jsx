@@ -3,7 +3,7 @@ import { productMainPhoto } from '../config/productMedia';
 import { formatPrice } from '../config/storeConfig';
 import { StorefrontIcon } from './StorefrontIcon';
 
-function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false }) {
+function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false, isFavorite = false, onToggleFavorite }) {
   const [failedImage, setFailedImage] = useState(null);
   const { name, category_name: category, price } = product;
   const imageUrl = productMainPhoto(product);
@@ -11,6 +11,7 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false 
 
   return (
     <article className="store-card">
+      {onToggleFavorite && <button type="button" className="store-favorite-toggle" aria-pressed={isFavorite} aria-label={`${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}: ${name}`} onClick={() => onToggleFavorite(product.id)}><StorefrontIcon name="heart" /></button>}
       <button
         className="store-card-photo"
         type="button"
