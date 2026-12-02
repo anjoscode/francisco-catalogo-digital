@@ -583,6 +583,8 @@ function App() {
         <ProductQuickView
           key={quickViewProduct?.id || 'none'}
           product={quickViewProduct}
+          isFavorite={favoriteIds.includes(String(quickViewProduct?.id))}
+          onToggleFavorite={toggleFavorite}
           isOpen={!!quickViewProduct}
           onClose={() => setQuickViewProduct(null)}
           onAddToCart={handleAddToCart}
