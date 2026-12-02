@@ -6,6 +6,8 @@ function Header({
   searchSuggestions = [],
   setSearchTerm,
   cartCount,
+  favoriteCount = 0,
+  onOpenFavorites,
   onOpenOrderDrawer,
   onOpenAssistant,
   onOpenAdmin,
@@ -82,6 +84,7 @@ function Header({
               Conta
             </button>
           )}
+          {onOpenFavorites && <button type="button" onClick={onOpenFavorites} aria-label={`Meus favoritos (${favoriteCount})`}><StorefrontIcon name="heart" /><span>Favoritos ({favoriteCount})</span></button>}
           <button
             type="button"
             className="store-primary"
