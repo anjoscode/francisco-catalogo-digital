@@ -42,7 +42,7 @@ function matchVariant(product) {
 function withOlfactoryProfile(product) {
   const profile = matchVariant(product)?.olfactory;
   if (!profile) return product;
-  return { ...product, olfactory_family: profile.family, olfactory_notes: profile.notes };
+  return { ...product, olfactory_family: profile.family, olfactory_notes: profile.notes, olfactory_character: profile.character, olfactory_description: profile.description, olfactory_source: profile.source };
 }
 
 function loadBortolettoCatalog(data) {
