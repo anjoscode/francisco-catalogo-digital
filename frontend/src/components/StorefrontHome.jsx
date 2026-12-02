@@ -212,6 +212,16 @@ function StorefrontHome({
     if (!byCategory.has(String(product.category_id))) byCategory.set(String(product.category_id), product);
   }
   const highlights = [...new Map([...byCategory.values(), ...highlightPool].map((product) => [product.id, product])).values()].slice(0, 4);
+  const shelfSelection = perfume => {
+    const highlighted = new Set(highlights.map(product => String(product.id)));
+    const groups = sortedCategories.filter(category => Boolean(category.slug?.startsWith('perfumes-')) === perfume)
+      .map(category => allProducts.filter(product => String(product.category_id) === String(category.id) && !highlighted.has(String(product.id))));
+    const selection = [];
+    for (let index = 0; selection.length < 12 && groups.some(group => index < group.length); index++) {
+      for (const group of groups) if (group[index] && selection.length < 12) selection.push(group[index]);
+    }
+    return selection;
+  };
   const visibleProducts = showingHighlights ? highlights : products
     .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || product.olfactory_family === family)
       && (!aroma || product.olfactory_character === aroma || (Array.isArray(product.olfactory_notes) && product.olfactory_notes.includes(aroma)))
@@ -362,14 +372,24 @@ function StorefrontHome({
         </div>
         {showingHighlights && !isLoading && !error && (
           <>
-            {sortedCategories.map(category => {
-              const selection = allProducts.filter(product => String(product.category_id) === String(category.id));
-              return <ProductShelf key={category.id} title={categoryDetails(category).label}
-                subtitle={category.slug?.startsWith('perfumes-') ? 'Explore fragrâncias da nossa seleção.' : 'Descubra produtos para o seu dia a dia.'}
-                products={selection} onExplore={() => onCategory(category.id)}
-                favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite}
-                onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />;
-            })}
+            <section className="francisco-editorial" aria-label="Universo das fragrâncias">
+              <div className="francisco-shelf-heading"><div><p className="francisco-shelf-kicker">Perfumaria</p><h2>Universo das fragrâncias</h2><p>Descubra a fragrância que combina com você.</p></div></div>
+              <div className="francisco-editorial-grid">
+                {sortedCategories.filter(category => category.slug?.startsWith('perfumes-')).map(category => {
+                  const product = allProducts.find(item => String(item.category_id) === String(category.id) && productMainPhoto(item));
+                  return <button type="button" className="francisco-editorial-tile" key={category.id} onClick={() => onCategory(category.id)}>
+                    <span><strong>{categoryDetails(category).label}</strong><small>Explorar coleção →</small></span>
+                    {product && <img src={productMainPhoto(product)} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />}
+                  </button>;
+                })}
+              </div>
+            </section>
+            <ProductShelf title="Descubra novas fragrâncias" subtitle="Uma seleção de perfumes femininos e masculinos."
+              products={shelfSelection(true)} onExplore={onExplore}
+              favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
+            <ProductShelf title="Bem-estar e cuidados pessoais" subtitle="Produtos para diferentes momentos do seu dia."
+              products={shelfSelection(false)} onExplore={onExplore}
+              favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
             <section className="francisco-discovery">
               <div><p className="francisco-shelf-kicker">Atendimento personalizado</p><h2>Encontre sua próxima fragrância</h2><p>Explore o catálogo de acordo com suas preferências e descubra produtos que combinam com você.</p></div>
               <button type="button" className="store-primary" onClick={onOpenAssistant}>Abrir assistente de produtos</button>
