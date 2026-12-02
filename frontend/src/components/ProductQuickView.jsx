@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 
 import { productPhotos } from '../config/productMedia';
 import { StorefrontIcon } from './StorefrontIcon';
+import ProductReviews from './ProductReviews';
 
 function ProductQuickView({
   product,
@@ -11,7 +12,11 @@ function ProductQuickView({
   onClose,
   onAddToCart,
   isFavorite = false,
-  onToggleFavorite
+  onToggleFavorite,
+  apiBase,
+  token,
+  currentUser,
+  onLogin
 }) {
   const [quantity, setQuantity] = useState(1);
   const [failedPhoto, setFailedPhoto] = useState(null);
@@ -35,7 +40,7 @@ function ProductQuickView({
     }
     if (event.key !== 'Tab') return;
 
-    const buttons = dialogRef.current.querySelectorAll('button:not([disabled])');
+    const buttons = dialogRef.current.querySelectorAll('button:not([disabled]), textarea:not([disabled]), input:not([disabled]):checked, input:not([disabled]):first-child');
     const first = buttons[0];
     const last = buttons[buttons.length - 1];
     if (event.shiftKey && document.activeElement === first) {
@@ -213,6 +218,8 @@ function ProductQuickView({
           </div>
 
         </div>
+
+        {apiBase && <ProductReviews productId={product.id} apiBase={apiBase} token={token} currentUser={currentUser} onLogin={onLogin} />}
 
       </div>
     </div>
