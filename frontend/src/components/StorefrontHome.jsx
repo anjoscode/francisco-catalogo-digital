@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import CategoryFilter from './CategoryFilter';
 import HeroSection from './HeroSection';
 import ProductCard from './ProductCard';
@@ -31,33 +31,50 @@ export function StorefrontWordmark({ storeName }) {
 }
 
 export function StorefrontNavigation({ categories, isLoading, catalogActive, onCategory, onHome, onExplore }) {
-  const awaitingCategories = isLoading && categories.length === 0;
-  const perfumes = categories.filter((category) => category.slug?.startsWith('perfumes-'));
-  const wellness = categories.find((category) => category.slug === 'massagem-alivio');
-  const care = categories.find((category) => category.slug === 'cuidados-pessoais')
-    || categories.find((category) => category.slug === 'oleos-e-hidratantes');
-  const coffee = categories.find((category) => category.slug === 'saude-cafes');
-
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOutside = event => {
+      if (!menuRef.current?.contains(event.target)) setMenuOpen(false);
+    };
+    const closeOnEscape = event => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuRef.current?.querySelector('button')?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [menuOpen]);
+  const sorted = [...categories].sort((a, b) => categoryDetails(a).order - categoryDetails(b).order);
+  const groups = [
+    { title: 'Perfumaria', items: sorted.filter(c => c.slug?.startsWith('perfumes-')) },
+    { title: 'Cuidados e bem-estar', items: sorted.filter(c => !c.slug?.startsWith('perfumes-') && c.slug !== 'saude-cafes') },
+    { title: 'Saúde e cafés', items: sorted.filter(c => c.slug === 'saude-cafes') },
+  ].filter(group => group.items.length);
+  const select = id => { setMenuOpen(false); onCategory(id); };
+  const explore = () => { setMenuOpen(false); onExplore(); };
   return (
     <>
-      <button type="button" aria-current={catalogActive ? undefined : "page"} onClick={onHome}>Início</button>
-      {(perfumes.length > 0 || awaitingCategories) && (
-        <details className="francisco-nav-menu">
-          <summary aria-disabled={awaitingCategories || undefined} onClick={(event) => { if (awaitingCategories) event.preventDefault(); }}>Perfumes</summary>
-          <div>
-            {perfumes.map((category) => (
-              <button type="button" key={category.id} onClick={(event) => {
-                event.currentTarget.closest('details').open = false;
-                onCategory(category.id);
-              }}>{category.name}</button>
-            ))}
-          </div>
-        </details>
-      )}
-      {(wellness || awaitingCategories) && <button type="button" disabled={!wellness} onClick={() => onCategory(wellness.id)}>Bem-Estar</button>}
-      {(care || awaitingCategories) && <button type="button" disabled={!care} onClick={() => onCategory(care.id)}>Cuidados Pessoais</button>}
-      {(coffee || awaitingCategories) && <button type="button" disabled={!coffee} onClick={() => onCategory(coffee.id)}>Saúde & Cafés</button>}
-      <button type="button" aria-current={catalogActive ? "page" : undefined} onClick={onExplore}>Catálogo</button>
+      <button type="button" aria-current={catalogActive ? undefined : 'page'} onClick={() => { setMenuOpen(false); onHome(); }}>Início</button>
+      <div className="francisco-mega" ref={menuRef}>
+        <button type="button" className="francisco-mega-trigger" aria-expanded={menuOpen} aria-controls="francisco-category-menu" onClick={() => setMenuOpen(value => !value)}>Explore categorias <span aria-hidden="true">⌄</span></button>
+        {menuOpen && <div id="francisco-category-menu" className="francisco-mega-panel">
+          {groups.map(group => <section key={group.title}>
+            <h3>{group.title}</h3>
+            {group.items.map(category => <button type="button" key={category.id} onClick={() => select(category.id)}>{categoryDetails(category).label}</button>)}
+          </section>)}
+          {!groups.length && <p>{isLoading ? 'Carregando categorias…' : 'Categorias indisponíveis no momento.'}</p>}
+          <button className="francisco-mega-all" type="button" onClick={explore}>Ver todos os produtos →</button>
+        </div>}
+      </div>
+      {sorted.filter(c => c.slug?.startsWith('perfumes-')).map(category => <button className="francisco-nav-direct" type="button" key={category.id} onClick={() => select(category.id)}>{categoryDetails(category).label}</button>)}
+      <button type="button" aria-current={catalogActive ? 'page' : undefined} onClick={explore}>Catálogo completo</button>
     </>
   );
 }
