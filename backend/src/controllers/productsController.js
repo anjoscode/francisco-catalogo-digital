@@ -94,13 +94,14 @@ async function getAllProducts(req, res) {
 async function getProductById(req, res) {
   try {
     const { id } = req.params;
+    if (!/^\d+$/.test(id) || !Number.isSafeInteger(Number(id)) || Number(id) < 1) return res.status(400).json({ erro: 'Produto inválido.' });
 
     if (!db.isUsingFallback()) {
       const sql = `
         SELECT p.*, c.name AS category_name 
         FROM products p
         JOIN categories c ON p.category_id = c.id
-        WHERE p.id = ?
+        WHERE p.id = ? AND p.is_active = 1
       `;
       const rows = await db.query(sql, [id]);
       if (rows.length === 0) {
@@ -110,7 +111,7 @@ async function getProductById(req, res) {
     }
 
     // Modo Contingência
-    const produto = db.mockData.products.find(p => p.id === parseInt(id));
+    const produto = db.mockData.products.find(p => p.id === Number(id) && Number(p.is_active) === 1);
     if (!produto) {
       return res.status(404).json({ erro: 'Produto não encontrado.' });
     }
