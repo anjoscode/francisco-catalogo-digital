@@ -33,7 +33,16 @@
     "description": "521 Number Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/0ebe4db1-bdc1-40fa-83b4-ef49318bc0c9.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-number-men-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0ebe4db1-bdc1-40fa-83b4-ef49318bc0c9.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/0ebe4db1-bdc1-40fa-83b4-ef49318bc0c9.jpeg",
+    "olfactory": {
+      "character": "Fresco e verde",
+      "notes": [
+        "Lavanda",
+        "Gengibre"
+      ],
+      "description": "Fragrância de perfil verde e refrescante, com nuances de lavanda e gengibre.",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "521-number-men:100",
@@ -45,7 +54,16 @@
     "description": "521 Number Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7b686e92-870e-441c-b590-05bded5cfbc2.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-number-men-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7b686e92-870e-441c-b590-05bded5cfbc2.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7b686e92-870e-441c-b590-05bded5cfbc2.jpg",
+    "olfactory": {
+      "character": "Fresco e verde",
+      "notes": [
+        "Lavanda",
+        "Gengibre"
+      ],
+      "description": "Fragrância de perfil verde e refrescante, com nuances de lavanda e gengibre.",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "521-sexys:15",
@@ -84,7 +102,17 @@
     "description": "521 VIP Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d56f80df-294e-4b06-ad6d-bac3d81f0af6.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-black-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d56f80df-294e-4b06-ad6d-bac3d81f0af6.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d56f80df-294e-4b06-ad6d-bac3d81f0af6.jpeg",
+    "olfactory": {
+      "character": "Aromático e especiado",
+      "notes": [
+        "Absinto",
+        "Lavanda",
+        "Baunilha"
+      ],
+      "description": "Perfil aromático com contraste entre absinto, lavanda e doçura de baunilha.",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "521-vip-black:100",
@@ -96,7 +124,17 @@
     "description": "521 VIP Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/00ed85c2-4ff0-4138-a46b-5a4db3bab459.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-black-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/00ed85c2-4ff0-4138-a46b-5a4db3bab459.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/00ed85c2-4ff0-4138-a46b-5a4db3bab459.jpg",
+    "olfactory": {
+      "character": "Aromático e especiado",
+      "notes": [
+        "Absinto",
+        "Lavanda",
+        "Baunilha"
+      ],
+      "description": "Perfil aromático com contraste entre absinto, lavanda e doçura de baunilha.",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "521-vip-men:15",
@@ -109,7 +147,17 @@
     "image": "https://http2.mlstatic.com/D_Q_NP_972167-MLA86774535654_072025-O.webp",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-men-15ml",
     "imageSource": "https://http2.mlstatic.com/D_Q_NP_972167-MLA86774535654_072025-O.webp",
-    "imageCredit": "https://www.mercadolivre.com.br/perfume-521-vip-men-masculino-ref-15ml-bortoletto/p/MLB39120170"
+    "imageCredit": "https://www.mercadolivre.com.br/perfume-521-vip-men-masculino-ref-15ml-bortoletto/p/MLB39120170",
+    "olfactory": {
+      "character": "Frutado e refrescante",
+      "notes": [
+        "Maracujá",
+        "Gengibre",
+        "Hortelã"
+      ],
+      "description": "Combinação de nuances frutadas de maracujá com gengibre e frescor de hortelã.",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "521-vip-men:100",
@@ -121,7 +169,17 @@
     "description": "521 VIP Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/9c076407-311b-49c3-b74f-028394d3541a.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-men-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9c076407-311b-49c3-b74f-028394d3541a.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9c076407-311b-49c3-b74f-028394d3541a.jpg",
+    "olfactory": {
+      "character": "Frutado e refrescante",
+      "notes": [
+        "Maracujá",
+        "Gengibre",
+        "Hortelã"
+      ],
+      "description": "Combinação de nuances frutadas de maracujá com gengibre e frescor de hortelã.",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "521-vip-rose:15",
