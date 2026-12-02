@@ -153,8 +153,10 @@ function ProductQuickView({
             <div className="quickview-desc-section">
               <h3>Sobre esta escolha:</h3>
               <p>{desc || 'Item selecionado da curadoria FRANCISCO — Produtos & Bem-Estar.'}</p>
+              {product.olfactory_character && <p><strong>Perfil aromático</strong> · {product.olfactory_character}</p>}
+              {product.olfactory_description && <p>{product.olfactory_description}</p>}
               {product.olfactory_family && <p><strong>Família olfativa</strong> · {product.olfactory_family}</p>}
-              {product.olfactory_notes?.length > 0 && <p><strong>Notas olfativas</strong> · {product.olfactory_notes.join(', ')}</p>}
+              {Array.isArray(product.olfactory_notes) && product.olfactory_notes.length > 0 && <p><strong>Notas olfativas</strong> · {product.olfactory_notes.join(', ')}</p>}
             </div>
 
             {/* Garantia de Revenda e Autenticidade */}
