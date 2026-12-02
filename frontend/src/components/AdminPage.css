@@ -84,3 +84,20 @@
  .admin-refined .recent-orders-header{flex-wrap:wrap;gap:.45rem}
 }
 @media(max-width:460px){.admin-analytics,.admin-dashboard-rail{grid-template-columns:1fr}.admin-refined .metric-label svg{display:none}}
+
+/* Moderação de avaliações: mesmos tokens e controles do painel. */
+.admin-refined .admin-review-panel {display:grid;gap:1rem;min-width:0;}
+.admin-refined .admin-review-panel h1 {font:700 clamp(1.6rem,3vw,2.4rem)/1.15 Georgia,serif;color:var(--panel-ink);margin:0;}
+.admin-refined .admin-review-panel p,.admin-refined .admin-review-panel small {color:var(--panel-muted);line-height:1.55;overflow-wrap:anywhere;}
+.admin-refined .admin-review-toolbar {display:flex;align-items:end;gap:.7rem;flex-wrap:wrap;}
+.admin-refined .admin-review-toolbar label {display:grid;gap:.35rem;font-size:.85rem;font-weight:650;}
+.admin-refined .admin-review-toolbar button,.admin-refined .admin-review-actions button {min-height:44px;padding:.6rem 1rem;border:1px solid var(--panel-edge);border-radius:.45rem;background:var(--panel-surface);color:var(--panel-ink);font-weight:650;}
+.admin-refined .admin-review-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;}
+.admin-refined .admin-review-card {display:grid;align-content:start;gap:.65rem;background:var(--panel-surface);border:1px solid var(--panel-edge);border-radius:.7rem;padding:1rem;min-width:0;}
+.admin-refined .admin-review-card h3 {font-size:1rem;color:var(--panel-ink);overflow-wrap:anywhere;}
+.admin-refined .admin-review-card .admin-review-stars {color:var(--panel-accent);font-size:1.2rem;}
+.admin-refined .admin-review-stars span {font-size:.85rem;color:var(--panel-muted);}
+.admin-refined .admin-review-actions {display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.25rem;}
+.admin-refined .admin-review-actions button:first-child:not(:only-child) {background:#345442;color:#faf8f3;border-color:#345442;}
+.admin-refined .admin-review-actions button:hover,.admin-refined .admin-review-toolbar button:hover {border-color:var(--panel-accent);}
+.admin-refined .admin-review-panel button:disabled {opacity:.55;cursor:not-allowed;}
