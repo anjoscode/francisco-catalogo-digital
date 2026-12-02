@@ -4,9 +4,11 @@ const express = require('express');
 const router = express.Router();
 const { requireAdmin } = require('../middlewares/authMiddleware');
 const ordersController = require('../controllers/ordersController');
+const { createLimiter } = require('../middlewares/authProtection');
+const limitOrders = createLimiter(20);
 
 // POST /api/orders -> Registra um novo pedido e devolve link do WhatsApp
-router.post('/', ordersController.createOrder);
+router.post('/', limitOrders, ordersController.createOrder);
 
 // GET /api/orders -> Lista todos os pedidos (para painel admin)
 router.get('/', requireAdmin, ordersController.getAllOrders);
