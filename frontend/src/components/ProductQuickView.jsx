@@ -3,12 +3,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 import { productPhotos } from '../config/productMedia';
+import { StorefrontIcon } from './StorefrontIcon';
 
 function ProductQuickView({
   product,
   isOpen,
   onClose,
-  onAddToCart
+  onAddToCart,
+  isFavorite = false,
+  onToggleFavorite
 }) {
   const [quantity, setQuantity] = useState(1);
   const [failedPhoto, setFailedPhoto] = useState(null);
@@ -133,7 +136,9 @@ function ProductQuickView({
               <span className="quickview-category">{product.category_name}</span>
             )}
 
-            <h2 className="quickview-title">{product.name}</h2>
+            <div className="quickview-title-row"><h2 className="quickview-title">{product.name}</h2>
+              {onToggleFavorite && <button className="quickview-favorite" type="button" aria-pressed={isFavorite} aria-label={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'} onClick={() => onToggleFavorite(product.id)}><StorefrontIcon name="heart" /></button>}
+            </div>
 
             <div className="quickview-price-tag">
               <span className="quickview-price">{formatPrice(product.price)}</span>
@@ -144,20 +149,26 @@ function ProductQuickView({
             <div className="quickview-tags-row">
               {volumeInfo && (
                 <span className="quickview-tag">
-                  📦 <strong>Volume:</strong> {volumeInfo}
+                  <strong>Volume / peso:</strong> {volumeInfo}
                 </span>
               )}
             </div>
 
-            {/* Descrição Detalhada Real */}
-            <div className="quickview-desc-section">
-              <h3>Sobre esta escolha:</h3>
-              <p>{desc || 'Item selecionado da curadoria FRANCISCO — Produtos & Bem-Estar.'}</p>
-              {product.olfactory_character && <p><strong>Perfil aromático</strong> · {product.olfactory_character}</p>}
-              {product.olfactory_description && <p>{product.olfactory_description}</p>}
-              {product.olfactory_family && <p><strong>Família olfativa</strong> · {product.olfactory_family}</p>}
-              {Array.isArray(product.olfactory_notes) && product.olfactory_notes.length > 0 && <p><strong>Notas olfativas</strong> · {product.olfactory_notes.join(', ')}</p>}
-            </div>
+            <section className="quickview-desc-section" aria-label="Descrição do produto">
+              <h3>Sobre o produto</h3>
+              <p>{desc || 'Descrição detalhada ainda não cadastrada. Consulte nosso atendimento para saber mais.'}</p>
+            </section>
+            {(product.olfactory_character || product.olfactory_description || product.olfactory_family || (Array.isArray(product.olfactory_notes) && product.olfactory_notes.length > 0)) && (
+              <section className="quickview-olfactory" aria-label="Características olfativas">
+                <h3>Características olfativas</h3>
+                {product.olfactory_character && <p><strong>Perfil aromático:</strong> {product.olfactory_character}</p>}
+                {product.olfactory_family && <p><strong>Família olfativa:</strong> {product.olfactory_family}</p>}
+                {product.olfactory_description && <p>{product.olfactory_description}</p>}
+                {Array.isArray(product.olfactory_notes) && product.olfactory_notes.length > 0 && (
+                  <div><h4>Notas olfativas</h4><ul className="quickview-note-list">{product.olfactory_notes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>
+                )}
+              </section>
+            )}
 
             {/* Garantia de Revenda e Autenticidade */}
             <div className="quickview-guarantee">
@@ -182,7 +193,8 @@ function ProductQuickView({
                 <span className="qty-number" aria-live="polite">{quantity}</span>
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
+                  onClick={() => setQuantity((q) => Math.min(100, q + 1))}
+                  disabled={quantity >= 100}
                   aria-label="Aumentar quantidade"
                 >
                   +
