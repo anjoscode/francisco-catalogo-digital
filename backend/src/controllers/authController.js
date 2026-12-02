@@ -43,7 +43,8 @@ async function register(req, res) {
         }
       } catch (dbErr) {
         // Se a tabela users ainda não existir no MySQL, tenta fallback de tabela administrators
-        console.warn('Verificação de tabela users no MySQL:', dbErr.message);
+        console.warn('Falha na consulta de cadastro:', dbErr.code || dbErr.name);
+        return res.status(503).json({ erro: 'Cadastro temporariamente indisponível.' });
       }
     }
 
@@ -70,8 +71,16 @@ async function register(req, res) {
         );
         userId = insertRes.insertId;
       } catch (insertErr) {
-        console.warn('Erro ao inserir no MySQL, gravando no armazenamento integrado:', insertErr.message);
+        if (insertErr.code === 'ER_DUP_ENTRY') {
+          return res.status(409).json({ erro: 'Este e-mail já está cadastrado.' });
+        }
+        console.warn('Falha ao registrar cliente:', insertErr.code || insertErr.name);
+        return res.status(503).json({ erro: 'Cadastro temporariamente indisponível.' });
       }
+    }
+
+    if (!userId && !db.isUsingFallback()) {
+      return res.status(503).json({ erro: 'Não foi possível confirmar o cadastro no banco.' });
     }
 
     if (!userId) {
