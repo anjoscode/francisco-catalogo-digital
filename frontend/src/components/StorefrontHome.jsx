@@ -128,13 +128,13 @@ function perfumeVolume(product) {
   return /(?:^|[^\d.,])(15|100)\s*ml\b/i.exec(product.name)?.[1] || '';
 }
 
-function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively }) {
+function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, favoriteIds, onToggleFavorite }) {
   const [limit, setLimit] = useState(PAGE_SIZE);
   return (
     <>
       <div className="store-grid">
         {(progressively ? products.slice(0, limit) : products).map((product) => (
-          <ProductCard editorial key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
+          <ProductCard editorial isFavorite={favoriteIds?.includes(String(product.id))} onToggleFavorite={onToggleFavorite} key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
         ))}
       </div>
       {progressively && products.length > limit && (
@@ -150,7 +150,7 @@ function StorefrontHome({
   categories, allProducts, products, selectedFilterKey, onSelectFilterKey, onCategory,
   showFullCatalog, onExplore, onShowHighlights, onHome, catalogSectionRef, isLoading, error,
   onRetry, onResetFilters, onAddToCart, onOpenQuickView, onOpenAssistant, onOpenAdmin,
-  storeName, whatsappHref,
+  storeName, whatsappHref, favoriteIds = [], onToggleFavorite, favoritesOnly = false,
 }) {
   const [volume, setVolume] = useState('');
   const [family, setFamily] = useState('');
@@ -220,7 +220,7 @@ function StorefrontHome({
         {showingHighlights && <InstitutionalBand />}
         <div className={showingHighlights ? "store-highlights" : undefined}>
         <div className={showFullCatalog ? "catalog-masthead" : "francisco-catalog-heading"}>
-          <h2 id="store-catalog-title">{showingHighlights ? 'Destaques do catálogo' : 'Nossos Produtos'}</h2>
+          <h2 id="store-catalog-title">{showingHighlights ? 'Destaques do catálogo' : favoritesOnly ? 'Meus favoritos' : 'Nossos Produtos'}</h2>
           {showFullCatalog && <p>Explore nossas fragrâncias, cuidados pessoais e produtos de bem-estar.</p>}
           <button type="button" className="francisco-text-action" onClick={showFullCatalog ? onShowHighlights : onExplore}>
             {showFullCatalog ? 'Voltar aos destaques' : 'Ver catálogo completo'} <span aria-hidden="true">→</span>
@@ -290,6 +290,8 @@ function StorefrontHome({
           {!isLoading && !error && (visibleProducts.length > 0 ? (
             <CatalogGrid
               key={JSON.stringify([showFullCatalog, sort, volume, family, visibleProducts.map((product) => product.id)])}
+              favoriteIds={favoriteIds}
+              onToggleFavorite={onToggleFavorite}
               products={visibleProducts}
               progressively={showFullCatalog}
               onAddToCart={onAddToCart}
@@ -297,7 +299,7 @@ function StorefrontHome({
             />
           ) : (
             <div className="store-state">
-              <h3>Nenhum produto encontrado</h3>
+              <h3>{favoritesOnly ? 'Nenhum favorito encontrado' : 'Nenhum produto encontrado'}</h3>
               <p>Experimente outro termo ou categoria.</p>
               {showFullCatalog && <button type="button" className="store-primary" onClick={clear}>Limpar busca e filtros</button>}
             </div>
