@@ -33,7 +33,7 @@ Uma experiência digital que conecta perfumaria, cuidados pessoais e bem-estar, 
 
 ## Sobre o projeto
 
-O **FRANCISCO — Produtos & Bem-Estar** é uma aplicação web full-stack desenvolvida para facilitar a divulgação e comercialização de perfumes, produtos de cuidados pessoais e bem-estar da Atlântica Natural.
+O **FRANCISCO - Produtos & Bem-Estar** é uma aplicação web full-stack desenvolvida para facilitar a divulgação e comercialização de perfumes, produtos de cuidados pessoais e bem-estar da Atlântica Natural.
 
 O projeto surgiu de uma necessidade real: oferecer uma solução digital para auxiliar um revendedor na apresentação de seus produtos, no atendimento aos clientes e na organização dos pedidos.
 
@@ -398,7 +398,7 @@ DB_NAME=francisco_catalog
 
 JWT_SECRET=seu_segredo_gerado_localmente
 
-STORE_NAME="FRANCISCO — Produtos & Bem-Estar"
+STORE_NAME="FRANCISCO - Produtos & Bem-Estar"
 WHATSAPP_NUMBER=
 ```
 
@@ -800,7 +800,7 @@ Estudante de Desenvolvimento de Sistemas — SENAI.
 
 <div align="center">
 
-**FRANCISCO — Produtos & Bem-Estar**
+**FRANCISCO - Produtos & Bem-Estar**
 
 Tecnologia aplicada a uma necessidade real.
 
