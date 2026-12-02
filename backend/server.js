@@ -13,6 +13,7 @@ const productsRoutes = require('./src/routes/productsRoutes');
 const ordersRoutes = require('./src/routes/ordersRoutes');
 const adminRoutes = require('./src/routes/adminRoutes');
 const authRoutes = require('./src/routes/authRoutes');
+const reviewsRoutes = require('./src/routes/reviewsRoutes');
 
 // Inicialização da aplicação Express
 const app = express();
@@ -43,6 +44,7 @@ app.use('/api/categories', categoriesRoutes);
 app.use('/api/products', productsRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/reviews', reviewsRoutes);
 
 // Rota de saúde e status do sistema
 app.get('/api/status', (req, res) => {
