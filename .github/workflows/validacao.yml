@@ -2,7 +2,7 @@ name: Validação do FRANCISCO
 
 on:
   push:
-    branches: [melhorias-francisco]
+    branches: [melhorias-catalogo-digital]
   pull_request:
     branches: [main]
   workflow_dispatch:
