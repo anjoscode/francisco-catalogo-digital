@@ -19,8 +19,23 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middlewares essenciais
-app.use(cors()); // Permite requisições do frontend React
-app.use(express.json()); // Permite ler o corpo das requisições em formato JSON
+app.disable('x-powered-by');
+const allowedOrigins = new Set(
+  (process.env.CORS_ORIGINS || (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174'))
+    .split(',').map(value => value.trim()).filter(Boolean)
+);
+app.use((req, res, next) => {
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('X-Frame-Options', 'DENY');
+  res.set('Referrer-Policy', 'no-referrer');
+  if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
+  if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) {
+    return res.status(403).json({ erro: 'Origem não autorizada.' });
+  }
+  next();
+});
+app.use(cors({ origin: (origin, callback) => callback(null, !origin || allowedOrigins.has(origin)) }));
+app.use(express.json({ limit: '100kb' }));
 
 // Rotas da API REST
 app.use('/api/auth', authRoutes);
