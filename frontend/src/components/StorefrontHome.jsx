@@ -9,7 +9,7 @@ const categoryDesign = {
   'cuidados-pessoais': { label: 'Cuidados Pessoais', icon: 'care', order: 2 },
   'perfumes-masculinos': { label: 'Perfumes Masculinos', icon: 'perfume', order: 0 },
   'perfumes-femininos': { label: 'Perfumes Femininos', icon: 'leaf', order: 1 },
-  'oleos-e-hidratantes': { label: 'Óleos e Hidratantes', icon: 'care', order: 2 },
+  'oleos-e-hidratantes': { label: 'Óleos e Hidratantes', icon: 'drop', order: 2 },
   'massagem-alivio': { label: 'Massagem e Alívio', icon: 'wellness', order: 3 },
   'saude-cafes': { label: 'Saúde & Cafés', icon: 'coffee', order: 4 },
 };
@@ -76,6 +76,16 @@ export function StorefrontNavigation({ categories, isLoading, catalogActive, onC
       {sorted.filter(c => c.slug?.startsWith('perfumes-')).map(category => <button className="francisco-nav-direct" type="button" key={category.id} onClick={() => select(category.id)}>{categoryDetails(category).label}</button>)}
       <button type="button" aria-current={catalogActive ? 'page' : undefined} onClick={explore}>Catálogo completo</button>
     </>
+  );
+}
+
+function CategoryArtwork({ images, icon }) {
+  const [failed, setFailed] = useState([]);
+  const photo = images.find(url => !failed.includes(url));
+  return (
+    <span className="francisco-category-artwork" aria-hidden="true">
+      {photo ? <img key={photo} src={photo} alt="" loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, photo])} /> : <StorefrontIcon name={icon} />}
+    </span>
   );
 }
 
@@ -256,8 +266,7 @@ function StorefrontHome({
           <nav className="francisco-category-tiles" aria-label="Explore por categoria">
             {sortedCategories.map((category) => {
               const { label, icon } = categoryDetails(category);
-              const item = allProducts.find((product) => String(product.category_id) === String(category.id) && productMainPhoto(product));
-              const image = item && productMainPhoto(item);
+              const images = [...new Set(allProducts.filter(product => String(product.category_id) === String(category.id)).map(productMainPhoto).filter(url => typeof url === 'string' && url.trim()))].slice(0, 4);
               return (
                 <button
                   key={category.id}
@@ -265,8 +274,8 @@ function StorefrontHome({
                   aria-pressed={selectedFilterKey === `cat-${category.id}`}
                   onClick={() => onCategory(category.id)}
                 >
-                  {image && <img src={image} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />}
-                  <span className="francisco-category-label"><StorefrontIcon name={icon} /><span>{label}</span></span>
+                  <CategoryArtwork images={images} icon={icon} />
+                  <span className="francisco-category-label">{label}</span>
                 </button>
               );
             })}
