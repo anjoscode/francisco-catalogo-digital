@@ -19,7 +19,7 @@ function categoryDetails(category) {
 }
 
 export function StorefrontWordmark({ storeName }) {
-  const [brand, tagline] = (storeName || 'FRANCISCO').split(/\s+[–—]\s+/, 2);
+  const [brand, tagline] = (storeName || 'FRANCISCO').split(/\s+[-–—]\s+/, 2);
 
   return (
     <span className="francisco-wordmark">
