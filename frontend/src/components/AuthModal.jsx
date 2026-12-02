@@ -93,8 +93,8 @@ function AuthModal({
     e.preventDefault();
     setErrorMsg('');
 
-    if (registerPassword.length < 6) {
-      setErrorMsg('A senha deve conter no mínimo 6 caracteres.');
+    if (registerPassword.length < 8) {
+      setErrorMsg('A senha deve conter no mínimo 8 caracteres.');
       return;
     }
 
@@ -255,6 +255,7 @@ function AuthModal({
               <label htmlFor="reg-name">Nome Completo *</label>
               <input
                 id="reg-name"
+                maxLength={100}
                 type="text"
                 required
                 placeholder="Ex: Mariana Silva"
@@ -267,6 +268,7 @@ function AuthModal({
               <label htmlFor="reg-email">E-mail *</label>
               <input
                 id="reg-email"
+                maxLength={150}
                 type="email"
                 required
                 placeholder="mariana@exemplo.com"
@@ -281,6 +283,7 @@ function AuthModal({
                 <label htmlFor="reg-phone">WhatsApp / Telefone</label>
                 <input
                   id="reg-phone"
+                  maxLength={20}
                   type="tel"
                   placeholder="(11) 98888-7777"
                   value={phone}
@@ -289,12 +292,13 @@ function AuthModal({
               </div>
 
               <div className="auth-input-group">
-                <label htmlFor="reg-password">Senha (mín. 6 dígitos) *</label>
+                <label htmlFor="reg-password">Senha (mín. 8 caracteres) *</label>
                 <input
                   id="reg-password"
+                  minLength={8}
                   type={revealPassword ? "text" : "password"}
                   required
-                  placeholder="Mínimo 6 caracteres"
+                  placeholder="Mínimo 8 caracteres"
                   value={registerPassword}
                   onChange={(e) => setRegisterPassword(e.target.value)}
                   autoComplete="new-password"
@@ -319,6 +323,7 @@ function AuthModal({
               <label htmlFor="reg-address">Endereço Padrão de Entrega (Opcional)</label>
               <input
                 id="reg-address"
+                maxLength={255}
                 type="text"
                 placeholder="Rua, Número, Bairro e Ponto de Referência"
                 value={address}
