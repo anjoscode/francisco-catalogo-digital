@@ -36,7 +36,7 @@ function createLimiter(maxAttempts, now = Date.now) {
 
 function validateCredentials(req, res, next) {
   const { email, password } = req.body || {};
-  if (typeof email !== 'string' || email.length > 254 ||
+  if (typeof email !== 'string' || email.trim().length > 150 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
       typeof password !== 'string' || !password ||
       Buffer.byteLength(password, 'utf8') > 72) {
@@ -49,9 +49,9 @@ function validateRegistration(req, res, next) {
   const { name, password, phone, address } = req.body || {};
   const optionalText = (value, max) =>
     value == null || (typeof value === 'string' && value.length <= max);
-  if (typeof name !== 'string' || !name.trim() || name.length > 150 ||
+  if (typeof name !== 'string' || !name.trim() || name.trim().length > 100 ||
       typeof password !== 'string' || password.length < 8 ||
-      !optionalText(phone, 30) || !optionalText(address, 255)) {
+      !optionalText(phone, 20) || !optionalText(address, 255)) {
     return res.status(400).json({ erro: 'Confira os dados do cadastro. A senha deve ter no mínimo 8 caracteres.' });
   }
   return next();
