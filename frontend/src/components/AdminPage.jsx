@@ -5,6 +5,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { formatPrice } from '../config/storeConfig';
 import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon } from './StorefrontIcon';
+import AdminReviews from './AdminReviews';
 import './AdminPage.css';
 
 const orderLabels = { pendente: 'Pendente', preparando: 'Em preparo', confirmado: 'Confirmado', saiu_entrega: 'Saiu para entrega', entregue: 'Entregue', cancelado: 'Cancelado' };
@@ -598,7 +599,7 @@ function AdminPage({
         <nav id="admin-navigation" className={menuOpen ? 'is-open' : ''} aria-label="Navegação administrativa">
           {[
             ['dashboard', 'shield', 'Painel'], ['products', 'bag', 'Produtos'], ['categories', 'tag', 'Categorias'],
-            ['orders', 'cart', 'Pedidos'], ['settings', 'wellness', 'Configurações'],
+            ['orders', 'cart', 'Pedidos'], ['reviews', 'message', 'Avaliações'], ['settings', 'wellness', 'Configurações'],
           ].map(([tab, icon, label]) => (
             <button key={tab} type="button" className="admin-nav-item" aria-current={activeTab === tab ? 'page' : undefined} onClick={() => navigate(tab)}>
               <StorefrontIcon name={icon} /> {label}
@@ -921,6 +922,8 @@ function AdminPage({
           )}
 
           {/* ── ABA 4: CONFIGURAÇÕES DA LOJA & WHATSAPP ─────────────────────── */}
+          {activeTab === 'reviews' && <AdminReviews apiBase={API_BASE_URL} adminFetch={adminFetch} />}
+
           {activeTab === 'settings' && (
             <div className="admin-tab-pane">
               <div className="pane-intro-row">
