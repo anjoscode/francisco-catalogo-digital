@@ -81,7 +81,7 @@ function readStoreRoute() {
 }
 
 function normalizeSearch(value) {
-  return (value || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  return String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
 
 function App() {
@@ -329,7 +329,7 @@ function App() {
     const term = normalizeSearch(searchTerm.trim());
     return allProducts.filter((product) => {
       const matchesCategory = selectedFilterKey === 'all' || selectedFilterKey === `cat-${product.category_id}`;
-      const matchesSearch = !term || [product.name, product.description, product.category_name]
+      const matchesSearch = !term || [product.name, product.description, product.category_name, product.olfactory_family, product.olfactory_character, product.olfactory_description, ...(Array.isArray(product.olfactory_notes) ? product.olfactory_notes : [])]
         .some((value) => normalizeSearch(value).includes(term));
       return matchesCategory && matchesSearch && (!favoritesOnly || favoriteIds.includes(String(product.id)));
     });
