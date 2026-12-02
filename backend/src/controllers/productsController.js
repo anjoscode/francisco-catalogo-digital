@@ -5,6 +5,26 @@ const { withOlfactoryProfile } = require('../config/bortolettoCatalog');
 
 const normalizeSearch = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
+
+// Validação compatível com os campos do painel e com DECIMAL(10,2).
+function validProduct(body) {
+  if (!body || typeof body !== 'object') return false;
+  const { category_id, name, description, price, image_url, is_featured, is_active } = body;
+  const category = Number(category_id);
+  const validCategory = (typeof category_id === 'number' || (typeof category_id === 'string' && /^\d+$/.test(category_id))) &&
+    Number.isSafeInteger(category) && category > 0 && category <= 2147483647;
+  const validPrice = (typeof price === 'number' || (typeof price === 'string' && /^\d+(\.\d{1,2})?$/.test(price))) &&
+    Number.isFinite(Number(price)) && Number(price) >= 0 && Number(price) <= 99999999.99 &&
+    Math.abs(Number(price) * 100 - Math.round(Number(price) * 100)) < 0.00001;
+  const validFlag = value => value === undefined || [true, false, 0, 1].includes(value);
+  const validImage = image_url == null || image_url === '' ||
+    (typeof image_url === 'string' && image_url.length <= 255 &&
+      (/^https?:\/\/[^\s]+$/i.test(image_url) || /^\/images\/[a-z0-9_./%-]+$/i.test(image_url)));
+  return validCategory && validPrice && typeof name === 'string' && name.trim().length > 0 &&
+    name.trim().length <= 150 && (description == null || (typeof description === 'string' && Buffer.byteLength(description, 'utf8') <= 16000)) &&
+    validImage && validFlag(is_featured) && validFlag(is_active);
+}
+
 // 1. Listar todos os produtos (com filtros opcionais por categoria ou termo de busca)
 // GET /api/products?category_id=1&search=floral
 async function getAllProducts(req, res) {
@@ -106,10 +126,10 @@ async function getProductById(req, res) {
 // Fluxo didático: Formulário Admin -> POST /api/products -> Controller -> INSERT INTO products -> Retorna Produto Criado
 async function createProduct(req, res) {
   try {
-    const { category_id, name, description, price, image_url, is_featured, is_active } = req.body;
+    const { category_id, name, description, price, image_url, is_featured, is_active } = req.body || {};
 
-    if (!name || !price || !category_id) {
-      return res.status(400).json({ erro: 'Nome, preço e categoria são campos obrigatórios.' });
+    if (!validProduct(req.body)) {
+      return res.status(400).json({ erro: 'Confira nome, preço, categoria, descrição e imagem do produto.' });
     }
 
     const valorPreco = parseFloat(price);
@@ -151,6 +171,7 @@ async function createProduct(req, res) {
 
     // Modo Contingência
     const categoria = db.mockData.categories.find(c => c.id === idCategoria);
+    if (!categoria) return res.status(400).json({ erro: 'Categoria não encontrada.' });
     const novoProduto = {
       id: db.mockData.products.length > 0 ? Math.max(...db.mockData.products.map(p => p.id)) + 1 : 1,
       category_id: idCategoria,
@@ -180,6 +201,9 @@ async function createProduct(req, res) {
 async function updateProduct(req, res) {
   try {
     const { id } = req.params;
+    if (!/^\d+$/.test(id) || !Number.isSafeInteger(Number(id)) || Number(id) < 1 || !validProduct(req.body)) {
+      return res.status(400).json({ erro: 'Confira os dados do produto.' });
+    }
     const { category_id, name, description, price, image_url, is_featured, is_active } = req.body;
 
     const valorPreco = parseFloat(price);
@@ -193,7 +217,8 @@ async function updateProduct(req, res) {
         SET category_id = ?, name = ?, description = ?, price = ?, image_url = ?, is_featured = ?, is_active = ?
         WHERE id = ?
       `;
-      await db.query(sql, [idCategoria, name, description, valorPreco, image_url, emDestaque, ativo, id]);
+      const result = await db.query(sql, [idCategoria, name.trim(), description || '', valorPreco, image_url || '', emDestaque, ativo, id]);
+      if (!result.affectedRows) return res.status(404).json({ erro: 'Produto não encontrado.' });
       return res.json({ mensagem: 'Produto atualizado com sucesso!' });
     }
 
@@ -204,6 +229,7 @@ async function updateProduct(req, res) {
     }
 
     const categoria = db.mockData.categories.find(c => c.id === idCategoria);
+    if (!categoria) return res.status(400).json({ erro: 'Categoria não encontrada.' });
     db.mockData.products[index] = {
       ...db.mockData.products[index],
       category_id: idCategoria,
