@@ -662,3 +662,11 @@
   .store-highlights .francisco-catalog-heading { align-content: start; justify-content: start; gap: .95rem; }
   .store-highlights .francisco-catalog-heading h2 { font-size: clamp(1.65rem, 2.5vw, 2.15rem); }
 }
+
+/* Favoritos: botão independente da foto e do carrinho. */
+.francisco-home .store-card { position: relative; }
+.francisco-home .store-favorite-toggle { position: absolute; top: .65rem; right: .65rem; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--store-line); background: var(--store-surface); color: var(--store-ink); cursor: pointer; }
+.francisco-home .store-favorite-toggle svg { width: 22px; height: 22px; }
+.francisco-home .store-favorite-toggle[aria-pressed="true"] { color: var(--store-gold); }
+.francisco-home .store-favorite-toggle[aria-pressed="true"] svg { fill: currentColor; }
+.francisco-home .store-favorite-toggle:focus-visible { outline: 2px solid var(--store-gold); outline-offset: 3px; }
