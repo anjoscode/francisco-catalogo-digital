@@ -62,10 +62,11 @@ function Header({
         <div className="store-header-actions">
           <button
             type="button"
+            className="store-theme-toggle"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
           >
-            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+            <StorefrontIcon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
           {currentUser ? (
             <details className="store-account">
