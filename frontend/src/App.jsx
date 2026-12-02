@@ -583,6 +583,10 @@ function App() {
         <ProductQuickView
           key={quickViewProduct?.id || 'none'}
           product={quickViewProduct}
+          apiBase={API_BASE_URL}
+          token={authToken}
+          currentUser={currentUser}
+          onLogin={() => { setQuickViewProduct(null); setIsAuthModalOpen(true); }}
           isFavorite={favoriteIds.includes(String(quickViewProduct?.id))}
           onToggleFavorite={toggleFavorite}
           isOpen={!!quickViewProduct}
