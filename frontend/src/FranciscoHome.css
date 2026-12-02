@@ -670,3 +670,26 @@
 .francisco-home .store-favorite-toggle[aria-pressed="true"] { color: var(--store-gold); }
 .francisco-home .store-favorite-toggle[aria-pressed="true"] svg { fill: currentColor; }
 .francisco-home .store-favorite-toggle:focus-visible { outline: 2px solid var(--store-gold); outline-offset: 3px; }
+
+/* Navegação editorial: categorias agrupadas, com suporte a teclado e toque. */
+.francisco-home .store-header-inner { position: relative; }
+.francisco-home .francisco-mega { position: static; }
+.francisco-home .francisco-mega-trigger { gap: .4rem; }
+.francisco-home .francisco-mega-trigger[aria-expanded="true"] { color: var(--francisco-gold); }
+.francisco-home .francisco-mega-panel { position: absolute; z-index: 5; top: 100%; inset-inline: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 1.25rem; padding: clamp(1rem,3vw,2rem); max-height: 65vh; overflow-y: auto; color: var(--store-ink); background: var(--store-surface); border: 1px solid var(--store-line); border-top: 2px solid var(--store-gold); box-shadow: 0 12px 28px #0002; }
+.francisco-home .francisco-mega-panel h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .65rem; color: var(--store-muted); }
+.francisco-home .store-nav .francisco-mega-panel button { color: var(--store-ink); min-height: 44px; text-align: left; font-weight: 500; }
+.francisco-home .store-nav .francisco-mega-panel button:hover { color: var(--store-ink) !important; text-decoration: underline; text-underline-offset: .3em; }
+.francisco-home .store-nav .francisco-mega-all { grid-column: 1/-1; border-top: 1px solid var(--store-line); padding-top: .65rem; }
+.francisco-home .store-search input::placeholder { color: #536059 !important; }
+@media (max-width: 640px) {
+  .francisco-home .store-nav .francisco-nav-direct { display: none; }
+  .francisco-home .store-header-inner { grid-template-columns: minmax(0,1fr); grid-template-areas: 'brand' 'actions' 'search' 'nav'; }
+  .francisco-home .store-header-actions { justify-content: center; flex-wrap: wrap; }
+  .francisco-home .store-brand { justify-self: center; }
+  .francisco-home .store-nav { justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .francisco-home .francisco-mega-panel { animation: francisco-menu-in .16s ease-out; }
+  @keyframes francisco-menu-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+}
