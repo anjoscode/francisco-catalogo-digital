@@ -1,9 +1,9 @@
 
 <div align="center">
 
-# FRANCISCO
+# Catálogo Digital do Francisco
 
-### Produtos & Bem-Estar
+### FRANCISCO - Produtos & Bem-Estar
 
 **Catálogo digital de produtos da Atlântica Natural**
 
@@ -39,7 +39,7 @@ O projeto surgiu de uma necessidade real: oferecer uma solução digital para au
 
 A plataforma reúne um catálogo digital, ferramentas de pesquisa, carrinho de compras, integração com o WhatsApp e uma área administrativa para gerenciamento da loja.
 
-Além de sua finalidade comercial, o projeto foi desenvolvido no contexto do curso técnico em Desenvolvimento de Sistemas do SENAI, aplicando conhecimentos de programação, desenvolvimento web, banco de dados, engenharia de software e experiência do usuário.
+Além de sua finalidade comercial, o projeto foi desenvolvido como trabalho individual do 3º ano A do Ensino Médio integrado ao curso técnico em Desenvolvimento de Sistemas da E. E. Prefeito Antônio Prátici, aplicando conhecimentos de programação, desenvolvimento web, banco de dados, engenharia de software e experiência do usuário.
 
 ## Objetivos
 
@@ -759,8 +759,10 @@ Os indicadores representam metas de desenvolvimento, não resultados já obtidos
 
 | Informação | Detalhe |
 |---|---|
-| Instituição | SENAI |
-| Curso | Técnico em Desenvolvimento de Sistemas |
+| Escola | E. E. Prefeito Antônio Prátici |
+| Estudante | Matheus Henrique |
+| Turma | 3º ano A |
+| Formação | Ensino Médio integrado ao Técnico em Desenvolvimento de Sistemas |
 | Modalidade | Projeto individual |
 | Área | Desenvolvimento Full-Stack |
 | Tema | Catálogo digital de revenda |
@@ -782,7 +784,7 @@ O desenvolvimento integra conhecimentos de:
 
 ## Direitos e atribuições
 
-O FRANCISCO é um projeto independente de catálogo digital para revenda.
+O Catálogo Digital do Francisco é um projeto independente de catálogo digital para revenda.
 
 As marcas Atlântica Natural, Bortoletto, Geoflex e Marita, assim como seus respectivos nomes, embalagens e identidades visuais, pertencem aos seus titulares.
 
@@ -790,9 +792,11 @@ A utilização das fotografias e materiais comerciais deve respeitar as permiss�
 
 ## Autor
 
-**Matheus Anjos**
+**Matheus Henrique**
 
-Estudante de Desenvolvimento de Sistemas — SENAI.
+Estudante do 3º ano A do Ensino Médio integrado ao curso técnico em Desenvolvimento de Sistemas.
+
+**Escola:** E. E. Prefeito Antônio Prátici.
 
 [![GitHub](https://img.shields.io/badge/GitHub-anjoscode-181717?style=flat-square&logo=github)](https://github.com/anjoscode)
 
