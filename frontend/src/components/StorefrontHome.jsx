@@ -163,6 +163,30 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
   );
 }
 
+function ProductShelf({ title, subtitle, products, onExplore, favoriteIds, onToggleFavorite, onAddToCart, onOpenQuickView }) {
+  const track = useRef(null);
+  const move = direction => {
+    const element = track.current;
+    if (element) element.scrollBy({ left: direction * element.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  if (!products.length) return null;
+  return (
+    <section className="francisco-shelf" aria-label={title}>
+      <div className="francisco-shelf-heading">
+        <div><p className="francisco-shelf-kicker">Descubra nossa seleção</p><h2>{title}</h2><p>{subtitle}</p></div>
+        <button className="francisco-text-action" type="button" onClick={onExplore}>Ver coleção →</button>
+      </div>
+      <div className="francisco-shelf-controls">
+        <button type="button" aria-label={`Produtos anteriores: ${title}`} onClick={() => move(-1)}>‹</button>
+        <button type="button" aria-label={`Próximos produtos: ${title}`} onClick={() => move(1)}>›</button>
+      </div>
+      <div className="francisco-shelf-track" ref={track} tabIndex={0} aria-label={`Vitrine: ${title}`}>
+        {products.slice(0, 12).map(product => <ProductCard editorial key={product.id} product={product} isFavorite={favoriteIds.includes(String(product.id))} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />)}
+      </div>
+    </section>
+  );
+}
+
 function StorefrontHome({
   categories, allProducts, products, selectedFilterKey, onSelectFilterKey, onCategory,
   showFullCatalog, onExplore, onShowHighlights, onHome, catalogSectionRef, isLoading, error,
@@ -336,6 +360,22 @@ function StorefrontHome({
         </section>
         </div>
         </div>
+        {showingHighlights && !isLoading && !error && (
+          <>
+            {sortedCategories.map(category => {
+              const selection = allProducts.filter(product => String(product.category_id) === String(category.id));
+              return <ProductShelf key={category.id} title={categoryDetails(category).label}
+                subtitle={category.slug?.startsWith('perfumes-') ? 'Explore fragrâncias da nossa seleção.' : 'Descubra produtos para o seu dia a dia.'}
+                products={selection} onExplore={() => onCategory(category.id)}
+                favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite}
+                onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />;
+            })}
+            <section className="francisco-discovery">
+              <div><p className="francisco-shelf-kicker">Atendimento personalizado</p><h2>Encontre sua próxima fragrância</h2><p>Explore o catálogo de acordo com suas preferências e descubra produtos que combinam com você.</p></div>
+              <button type="button" className="store-primary" onClick={onOpenAssistant}>Abrir assistente de produtos</button>
+            </section>
+          </>
+        )}
       </main>
       <StorefrontFooter
         categories={sortedCategories}
