@@ -182,6 +182,20 @@ function App() {
   const [categories, setCategories]               = useState([]);
   const [selectedFilterKey, setSelectedFilterKey] = useState('all');
   const [showFullCatalog, setShowFullCatalog] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('francisco_favorites') || '[]');
+      return Array.isArray(saved) ? [...new Set(saved.filter(id => typeof id === 'string' || typeof id === 'number').map(String))] : [];
+    } catch { return []; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('francisco_favorites', JSON.stringify(favoriteIds)); } catch {}
+  }, [favoriteIds]);
+  const toggleFavorite = (id) => {
+    const key = String(id);
+    setFavoriteIds(previous => previous.includes(key) ? previous.filter(value => value !== key) : [...previous, key]);
+  };
   const [searchTerm, setSearchTerm]               = useState('');
   const [isLoading, setIsLoading]                 = useState(true);
   const [reloadCatalog, setReloadCatalog]        = useState(0);
@@ -317,9 +331,9 @@ function App() {
       const matchesCategory = selectedFilterKey === 'all' || selectedFilterKey === `cat-${product.category_id}`;
       const matchesSearch = !term || [product.name, product.description, product.category_name]
         .some((value) => normalizeSearch(value).includes(term));
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesSearch && (!favoritesOnly || favoriteIds.includes(String(product.id)));
     });
-  }, [allProducts, searchTerm, selectedFilterKey]);
+  }, [allProducts, searchTerm, selectedFilterKey, favoritesOnly, favoriteIds]);
 
   const searchSuggestions = useMemo(() => {
     const term = normalizeSearch(searchTerm.trim());
@@ -373,6 +387,7 @@ function App() {
   };
 
   const resetCatalogFilters = () => {
+    setFavoritesOnly(false);
     setSelectedFilterKey('all');
     setSearchTerm('');
   };
@@ -383,7 +398,16 @@ function App() {
     window.scrollTo(0, 0);
   };
 
+  const openFavorites = () => {
+    resetCatalogFilters();
+    setFavoritesOnly(true);
+    setShowFullCatalog(true);
+    if (isPreview) navigateTo('/');
+    window.scrollTo(0, 0);
+  };
+
   const openCategory = (id) => {
+    setFavoritesOnly(false);
     setSelectedFilterKey(`cat-${id}`);
     if (!showFullCatalog) window.scrollTo(0, 0);
   };
@@ -459,6 +483,8 @@ function App() {
           searchSuggestions={searchSuggestions}
           setSearchTerm={setSearchTerm}
           cartCount={totalCartCount}
+          favoriteCount={favoriteIds.length}
+          onOpenFavorites={openFavorites}
           onOpenOrderDrawer={() => setIsOrderDrawerOpen(true)}
           onOpenAssistant={() => setIsAssistantOpen(true)}
           onOpenAdmin={() => navigateTo('/admin')}
@@ -514,6 +540,9 @@ function App() {
           <StorefrontHome
             categories={catalogCategories}
             allProducts={allProducts}
+            favoriteIds={favoriteIds}
+            onToggleFavorite={toggleFavorite}
+            favoritesOnly={favoritesOnly}
             products={filteredProducts}
             selectedFilterKey={selectedFilterKey}
             onSelectFilterKey={setSelectedFilterKey}
