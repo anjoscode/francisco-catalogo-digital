@@ -154,6 +154,8 @@ function StorefrontHome({
 }) {
   const [volume, setVolume] = useState('');
   const [family, setFamily] = useState('');
+  const [aroma, setAroma] = useState('');
+  const aromaOptions = [...new Set(products.flatMap(product => [product.olfactory_character, ...(Array.isArray(product.olfactory_notes) ? product.olfactory_notes : [])]).filter(Boolean))].sort(nameOrder.compare);
   const [minimum, setMinimum] = useState('');
   const [maximum, setMaximum] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -171,6 +173,7 @@ function StorefrontHome({
   const highlights = [...new Map([...byCategory.values(), ...highlightPool].map((product) => [product.id, product])).values()].slice(0, 4);
   const visibleProducts = showingHighlights ? highlights : products
     .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || product.olfactory_family === family)
+      && (!aroma || product.olfactory_character === aroma || (Array.isArray(product.olfactory_notes) && product.olfactory_notes.includes(aroma)))
       && (minimum === '' || Number(product.price) >= Number(minimum))
       && (maximum === '' || Number(product.price) <= Number(maximum)))
     .sort((a, b) => {
@@ -182,6 +185,7 @@ function StorefrontHome({
   const clear = () => {
     setVolume('');
     setFamily('');
+    setAroma('');
     setSort('name');
     setMinimum('');
     setMaximum('');
@@ -247,6 +251,14 @@ function StorefrontHome({
                   </select>
                 </label>
               )}
+              {(aromaOptions.length > 0 || aroma) && (
+                <label>Perfil aromático ou nota
+                  <select value={aroma} onChange={(event) => setAroma(event.target.value)}>
+                    <option value="">Todos</option>
+                    {[...new Set([aroma, ...aromaOptions].filter(Boolean))].map(value => <option key={value}>{value}</option>)}
+                  </select>
+                </label>
+              )}
               <fieldset className="catalog-price-range">
                 <legend>Faixa de preço</legend>
                 <label>Mínimo (R$)<input type="number" min="0" step="0.01" value={minimum} onChange={(event) => setMinimum(event.target.value)} /></label>
@@ -289,7 +301,7 @@ function StorefrontHome({
           )}
           {!isLoading && !error && (visibleProducts.length > 0 ? (
             <CatalogGrid
-              key={JSON.stringify([showFullCatalog, sort, volume, family, visibleProducts.map((product) => product.id)])}
+              key={JSON.stringify([showFullCatalog, sort, volume, family, aroma, visibleProducts.map((product) => product.id)])}
               favoriteIds={favoriteIds}
               onToggleFavorite={onToggleFavorite}
               products={visibleProducts}
