@@ -1,5 +1,5 @@
 // src/App.jsx
-// Aplicação Principal: FRANCISCO — Produtos & Bem-Estar (Catálogo Digital & Painel Administrativo)
+// Aplicação Principal: FRANCISCO - Produtos & Bem-Estar (Catálogo Digital & Painel Administrativo)
 import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import useAdminSession from './useAdminSession';
@@ -216,7 +216,7 @@ function App() {
 
   // ── Configurações da Loja ──────────────────────────────────────────────
   const [storeSettings, setStoreSettings]         = useState({
-    store_name: 'FRANCISCO — Produtos & Bem-Estar',
+    store_name: 'FRANCISCO - Produtos & Bem-Estar',
     whatsapp_number: DEFAULT_WHATSAPP_NUMBER,
   });
 
