@@ -149,7 +149,7 @@ function AuthModal({
         
         {/* Topo do Modal */}
         <div className="auth-modal-header">
-          <StorefrontWordmark storeName="FRANCISCO — Produtos & Bem-Estar" />
+          <StorefrontWordmark storeName="FRANCISCO - Produtos & Bem-Estar" />
           <button
             type="button"
             className="btn-auth-close"
