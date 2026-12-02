@@ -3,9 +3,14 @@
 const db = require('../config/database');
 
 const MAX_TOTAL_CENTS = 9999999999;
+const MAX_ORDER_QUANTITY = 100;
+const optionalText = (value, max) => value == null || (typeof value === 'string' && value.length <= max);
 
 function requestedLines(items) {
   if (!Array.isArray(items) || !items.length || items.length > 100) return null;
+  const numeric = value => typeof value === 'number' || (typeof value === 'string' && /^\d+$/.test(value));
+  if (!items.every(item => item && typeof item === 'object' && !Array.isArray(item) &&
+    numeric(item.product_id ?? item.id) && numeric(item.quantity ?? 1))) return null;
   const lines = items.map((item) => ({
     id: Number(item?.product_id ?? item?.id),
     quantity: Number(item?.quantity ?? 1),
@@ -13,8 +18,8 @@ function requestedLines(items) {
     quotedPrice: item?.price ?? item?.unit_price,
   }));
   return lines.every(({ id, quantity }) =>
-    Number.isSafeInteger(id) && id > 0 && Number.isInteger(quantity) && quantity > 0 && quantity <= 2147483647
-  ) ? lines : null;
+    Number.isSafeInteger(id) && id > 0 && Number.isInteger(quantity) && quantity > 0 && quantity <= MAX_ORDER_QUANTITY
+  ) && lines.reduce((sum, line) => sum + line.quantity, 0) <= MAX_ORDER_QUANTITY ? lines : null;
 }
 
 function priceOrder(lines, products) {
@@ -63,7 +68,11 @@ async function createOrder(req, res) {
   const { customer_name, customer_phone, delivery_address, payment_method, change_for, notes, items: requested } = req.body || {};
   const lines = requestedLines(requested);
   if (typeof customer_name !== 'string' || !customer_name.trim() ||
-      typeof delivery_address !== 'string' || !delivery_address.trim() || !lines) {
+      customer_name.trim().length > 100 ||
+      typeof delivery_address !== 'string' || !delivery_address.trim() || delivery_address.length > 1000 ||
+      !optionalText(customer_phone, 20) || !optionalText(notes, 1000) ||
+      !optionalText(change_for, 30) ||
+      (payment_method != null && !['pix', 'card', 'cash'].includes(payment_method)) || !lines) {
     return res.status(400).json({ erro: 'Informe nome, endereço e produtos com quantidades válidas.' });
   }
 
@@ -154,7 +163,10 @@ async function getAllOrders(req, res) {
 async function updateOrderStatus(req, res) {
   try {
     const { id } = req.params;
-    const { status } = req.body;
+    const { status } = req.body || {};
+    if (!/^\d+$/.test(id) || !Number.isSafeInteger(Number(id)) || Number(id) < 1) {
+      return res.status(400).json({ erro: 'Pedido inválido.' });
+    }
 
     if (!['pendente', 'preparando', 'confirmado', 'saiu_entrega', 'entregue', 'cancelado'].includes(status)) {
       return res.status(400).json({ erro: 'Situação do pedido inválida.' });
@@ -222,7 +234,7 @@ function formatWhatsAppLink(
   items.forEach((item, index) => {
     const nome = item.name || item.product_name;
     const qtd = item.quantity || 1;
-    const preco = parseFloat(item.price || item.unit_price);
+    const preco = parseFloat(item.price ?? item.unit_price);
     const subtotal = preco * qtd;
     texto += `${index + 1}. ${nome} (${qtd}x R$ ${preco.toFixed(2).replace('.', ',')}) = *R$ ${subtotal.toFixed(2).replace('.', ',')}*\n`;
   });
