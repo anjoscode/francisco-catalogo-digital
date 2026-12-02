@@ -86,10 +86,12 @@ async function getSettings(req, res) {
 // PUT /api/admin/settings
 async function updateSettings(req, res) {
   try {
-    const { store_name, whatsapp_number, greeting_message } = req.body;
+    const { store_name, whatsapp_number, greeting_message } = req.body || {};
 
-    if (!store_name || !whatsapp_number) {
-      return res.status(400).json({ erro: 'Nome da loja e WhatsApp são obrigatórios.' });
+    if (typeof store_name !== 'string' || !store_name.trim() || store_name.trim().length > 100 ||
+        typeof whatsapp_number !== 'string' || !/^\d{10,15}$/.test(whatsapp_number) ||
+        (greeting_message != null && (typeof greeting_message !== 'string' || greeting_message.length > 1000))) {
+      return res.status(400).json({ erro: 'Informe um nome válido e o WhatsApp com DDI e DDD, somente números.' });
     }
 
     if (!db.isUsingFallback()) {
@@ -98,13 +100,14 @@ async function updateSettings(req, res) {
         SET store_name = ?, whatsapp_number = ?, greeting_message = ? 
         WHERE id = 1
       `;
-      await db.query(sql, [store_name, whatsapp_number, greeting_message || '']);
+      const result = await db.query(sql, [store_name.trim(), whatsapp_number, greeting_message || '']);
+      if (!result.affectedRows) return res.status(503).json({ erro: 'Configurações da loja não encontradas.' });
       return res.json({ mensagem: 'Configurações atualizadas com sucesso!' });
     }
 
     db.mockData.store_settings = {
       ...db.mockData.store_settings,
-      store_name,
+      store_name: store_name.trim(),
       whatsapp_number,
       greeting_message: greeting_message || ''
     };
