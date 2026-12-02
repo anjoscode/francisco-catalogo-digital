@@ -532,7 +532,7 @@ function AdminPage({
                   id="admin-email"
                   type="email"
                   required
-                  placeholder="admin@francisco.com"
+                  placeholder="Digite seu e-mail"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   autoComplete="email"
