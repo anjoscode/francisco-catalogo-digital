@@ -178,7 +178,7 @@ function ProductQuickView({
               <span className="guarantee-icon" aria-hidden="true">🛡️</span>
               <p>
                 <strong>Revenda Confiável:</strong> Produto original e lacrado.
-                Atendimento direto pelo WhatsApp para tirar dúvidas e combinar entrega.
+                Atendimento direto pelo WhatsApp para tirar dúvidas e confirmar o horário de retirada.
               </p>
             </div>
 
