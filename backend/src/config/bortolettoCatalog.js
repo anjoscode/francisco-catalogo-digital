@@ -40,9 +40,12 @@ function matchVariant(product) {
 }
 
 function withOlfactoryProfile(product) {
-  const profile = matchVariant(product)?.olfactory;
-  if (!profile) return product;
-  return { ...product, olfactory_family: profile.family, olfactory_notes: profile.notes, olfactory_character: profile.character, olfactory_description: profile.description, olfactory_source: profile.source };
+  const variant = matchVariant(product);
+  if (!variant) return product;
+  const identified = { ...product, fragrance_key: variant.key.split(':')[0], fragrance_name: variant.name.replace(/ \(\d+ ml\)$/, ''), fragrance_volume_ml: variant.volume };
+  const profile = variant.olfactory;
+  if (!profile) return identified;
+  return { ...identified, olfactory_family: profile.family, olfactory_notes: profile.notes, olfactory_character: profile.character, olfactory_description: profile.description, olfactory_source: profile.source };
 }
 
 function loadBortolettoCatalog(data) {
