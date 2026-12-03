@@ -16,7 +16,7 @@ const poolConfig = {
 };
 
 // Remote databases can require TLS; certificate verification remains enabled.
-if (process.env.DB_SSL === 'true') {
+if (process.env.DB_SSL === 'true' || process.env.DB_HOST?.endsWith('.tidbcloud.com')) {
   poolConfig.ssl = { rejectUnauthorized: true };
   if (process.env.DB_SSL_CA) poolConfig.ssl.ca = process.env.DB_SSL_CA.replace(/\\n/g, '\n');
 }
@@ -436,6 +436,9 @@ async function testConnection() {
     const connection = await pool.getConnection();
     console.log('✅ Conexão com o banco de dados MySQL realizada com sucesso!');
     connection.release();
+    if (process.env.VERCEL) {
+      await pool.query("CREATE TABLE IF NOT EXISTS product_reviews (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  product_id INT NOT NULL,\n  user_id INT NOT NULL,\n  rating TINYINT UNSIGNED NOT NULL,\n  comment VARCHAR(500) NOT NULL DEFAULT '',\n  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',\n  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT chk_review_rating CHECK (rating BETWEEN 1 AND 5),\n  CONSTRAINT uq_review_product_user UNIQUE (product_id, user_id),\n  CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,\n  CONSTRAINT fk_review_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,\n  INDEX idx_review_public (product_id, status, updated_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+    }
     isUsingFallback = false;
     return true;
   } catch (error) {
