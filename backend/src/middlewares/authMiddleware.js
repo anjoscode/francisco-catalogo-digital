@@ -27,8 +27,13 @@ function verifyToken(req, res, next) {
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
+    if (!decoded || typeof decoded !== 'object' || !Number.isSafeInteger(decoded.id) || decoded.id <= 0 ||
+        typeof decoded.email !== 'string' || !decoded.email.trim() || !['admin', 'client'].includes(decoded.role) ||
+        !Number.isFinite(decoded.exp)) {
+      return res.status(401).json({ erro: 'Sessão inválida. Faça login novamente.' });
+    }
     req.user = decoded;
-    next();
+    return next();
   } catch (err) {
     return res.status(401).json({ erro: 'Token inválido ou expirado. Faça login novamente.' });
   }
@@ -38,11 +43,35 @@ function verifyToken(req, res, next) {
  * Garante que o usuário autenticado tenha privilégio de Administrador ('admin')
  */
 function requireAdmin(req, res, next) {
-  verifyToken(req, res, () => {
-    if (req.user && req.user.role === 'admin') {
-      return next();
+  return verifyToken(req, res, async () => {
+    const user = req.user;
+    const denied = () => res.status(403).json({ erro: 'Acesso negado. Apenas administradores podem acessar este recurso.' });
+    if (user?.role !== 'admin' || !Number.isSafeInteger(user.id) || user.id <= 0 ||
+        typeof user.email !== 'string' || !user.email.trim()) return denied();
+    try {
+      const db = require('../config/database');
+      const email = user.email.trim().toLowerCase();
+      let account;
+      if (db.isUsingFallback()) {
+        account = db.mockData.users.find(row => row.email.toLowerCase() === email);
+        if (!account) {
+          const legacy = db.mockData.administrators.find(row => row.email.toLowerCase() === email);
+          if (legacy) account = { ...legacy, role: 'admin' };
+        }
+      } else {
+        const rows = await db.query('SELECT id, role FROM users WHERE email = ?', [email]);
+        account = rows[0];
+        if (!account) {
+          const legacy = await db.query('SELECT id FROM administrators WHERE email = ?', [email]);
+          if (legacy[0]) account = { ...legacy[0], role: 'admin' };
+        }
+      }
+      if (!account || account.role !== 'admin' || Number(account.id) !== user.id) return denied();
+    } catch (error) {
+      console.warn('Falha na verificação administrativa:', error.code || error.name);
+      return res.status(503).json({ erro: 'Não foi possível confirmar as permissões administrativas.' });
     }
-    return res.status(403).json({ erro: 'Acesso negado. Apenas administradores podem acessar este recurso.' });
+    return next();
   });
 }
 
