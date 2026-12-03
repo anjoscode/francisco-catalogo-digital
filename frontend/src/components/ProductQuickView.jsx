@@ -172,6 +172,7 @@ function ProductQuickView({
                 {Array.isArray(product.olfactory_notes) && product.olfactory_notes.length > 0 && (
                   <div><h4>Notas olfativas de referência</h4><ul className="quickview-note-list">{product.olfactory_notes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>
                 )}
+                {product.olfactory_reference_kind === 'retail' && <small>Referência divulgada em catálogo comercial; não constitui confirmação da fórmula ou classificação olfativa do fabricante.</small>}
                 {product.olfactory_reference_edition && <small>Classificação e referência: tabela Bortoletto ({product.olfactory_reference_edition}).</small>}
                 {product.olfactory_source && <small> Perfil e notas conforme material comercial de referência; não representam uma fórmula completa.</small>}
               </section>

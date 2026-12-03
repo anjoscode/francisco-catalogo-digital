@@ -23,6 +23,11 @@ test('preserva preço, fotografia e identidade de todas as variantes', () => {
       assert.equal(enriched.catalog_family, variant.referenceTable.family);
       assert.equal(enriched.olfactory_reference_source, variant.referenceTable.source);
     }
+    if (variant.retailReference) {
+      assert.equal(enriched.olfactory_reference, variant.retailReference.reference);
+      assert.equal(enriched.olfactory_reference_kind, 'retail');
+      assert.equal(enriched.olfactory_reference_source, variant.retailReference.source);
+    }
     if (!variant.olfactory) assert.equal(enriched.olfactory_notes, undefined);
   }
 });

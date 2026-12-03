@@ -311,7 +311,11 @@
     "description": "Advance é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/aabd22fa-049e-4356-a93d-0b2ac6ae3ef5.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-advance-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/aabd22fa-049e-4356-a93d-0b2ac6ae3ef5.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/aabd22fa-049e-4356-a93d-0b2ac6ae3ef5.jpeg",
+    "retailReference": {
+      "reference": "Creed Aventus",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "advance:100",
@@ -323,7 +327,11 @@
     "description": "Advance é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d1d63986-e58f-4b56-9034-2bf0dc480bfd.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-advance-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d1d63986-e58f-4b56-9034-2bf0dc480bfd.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d1d63986-e58f-4b56-9034-2bf0dc480bfd.jpeg",
+    "retailReference": {
+      "reference": "Creed Aventus",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "al-asad:15",
@@ -1263,7 +1271,11 @@
     "description": "Fortune Gold Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/817804c2-f3c7-446f-9916-7125eb1d5deb.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fortune-gold-elixir-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/817804c2-f3c7-446f-9916-7125eb1d5deb.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/817804c2-f3c7-446f-9916-7125eb1d5deb.jpeg",
+    "retailReference": {
+      "reference": "1 Million — Paco Rabanne",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "fortune-gold-elixir:100",
@@ -1275,7 +1287,11 @@
     "description": "Fortune Gold Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/b58cd423-5ecd-4ddc-8bc4-f25cb9b0009c.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fortune-gold-elixir-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b58cd423-5ecd-4ddc-8bc4-f25cb9b0009c.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b58cd423-5ecd-4ddc-8bc4-f25cb9b0009c.jpeg",
+    "retailReference": {
+      "reference": "1 Million — Paco Rabanne",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "gabby:15",
@@ -1431,7 +1447,11 @@
     "description": "Imortal Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/276fcb20-7462-423d-86f3-5d1951c65061.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-black-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/276fcb20-7462-423d-86f3-5d1951c65061.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/276fcb20-7462-423d-86f3-5d1951c65061.jpg",
+    "retailReference": {
+      "reference": "Invictus Victory / Black — Paco Rabanne",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "imortal-black:100",
@@ -1443,7 +1463,11 @@
     "description": "Imortal Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d79e810d-631f-47a0-8685-9ddb4045f9ee.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-black-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d79e810d-631f-47a0-8685-9ddb4045f9ee.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d79e810d-631f-47a0-8685-9ddb4045f9ee.jpg",
+    "retailReference": {
+      "reference": "Invictus Victory / Black — Paco Rabanne",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "indomavel:15",
@@ -1509,7 +1533,11 @@
     "description": "Indomável Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/02fbaeb2-35c8-467f-bcad-dcf827b885aa.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-elixir-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/02fbaeb2-35c8-467f-bcad-dcf827b885aa.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/02fbaeb2-35c8-467f-bcad-dcf827b885aa.jpeg",
+    "retailReference": {
+      "reference": "Sauvage — Dior",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "indomavel-elixir:100",
@@ -1521,7 +1549,11 @@
     "description": "Indomável Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3577b0ce-6a56-44e9-8b2f-9fd074543acc.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-elixir-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3577b0ce-6a56-44e9-8b2f-9fd074543acc.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3577b0ce-6a56-44e9-8b2f-9fd074543acc.jpeg",
+    "retailReference": {
+      "reference": "Sauvage — Dior",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "j-alphaa:15",
@@ -1703,7 +1735,11 @@
     "description": "Loved é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/92cf9293-3a7f-4911-8ae4-31f75a7d5bf5.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-loved-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/92cf9293-3a7f-4911-8ae4-31f75a7d5bf5.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/92cf9293-3a7f-4911-8ae4-31f75a7d5bf5.jpg",
+    "retailReference": {
+      "reference": "Delina — Parfums de Marly",
+      "source": "https://atantica-natural.lojaintegrada.com.br/bortoletto-fragrancia-loved-100ml"
+    }
   },
   {
     "key": "loved:100",
@@ -1715,7 +1751,11 @@
     "description": "Loved é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a62f8d57-0749-4244-aec5-c31b9e1cca45.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-loved-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a62f8d57-0749-4244-aec5-c31b9e1cca45.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a62f8d57-0749-4244-aec5-c31b9e1cca45.jpg",
+    "retailReference": {
+      "reference": "Delina — Parfums de Marly",
+      "source": "https://atantica-natural.lojaintegrada.com.br/bortoletto-fragrancia-loved-100ml"
+    }
   },
   {
     "key": "luxuria:15",
@@ -1893,7 +1933,11 @@
     "description": "Ocean Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/00ee98db-69e4-4458-87b3-eccec41bd4c8.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-ocean-elixir-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/00ee98db-69e4-4458-87b3-eccec41bd4c8.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/00ee98db-69e4-4458-87b3-eccec41bd4c8.jpeg",
+    "retailReference": {
+      "reference": "Acqua Di Giò Profondo — Giorgio Armani",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "ocean-elixir:100",
@@ -1905,7 +1949,11 @@
     "description": "Ocean Elixir é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3765ec19-a166-4c83-9d70-fde5dc533940.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-ocean-elixir-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3765ec19-a166-4c83-9d70-fde5dc533940.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3765ec19-a166-4c83-9d70-fde5dc533940.jpeg",
+    "retailReference": {
+      "reference": "Acqua Di Giò Profondo — Giorgio Armani",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "onyx:15",
@@ -1941,7 +1989,11 @@
     "description": "Phakar Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7b36791f-8976-4c19-81d6-031753416390.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phakar-black-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7b36791f-8976-4c19-81d6-031753416390.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7b36791f-8976-4c19-81d6-031753416390.jpg",
+    "retailReference": {
+      "reference": "Fakhar Black — Lattafa",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "phakar-black:100",
@@ -1953,7 +2005,11 @@
     "description": "Phakar Black é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a92d5e87-6440-4494-ab09-67e7a6399c7a.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-phakar-black-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a92d5e87-6440-4494-ab09-67e7a6399c7a.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a92d5e87-6440-4494-ab09-67e7a6399c7a.jpg",
+    "retailReference": {
+      "reference": "Fakhar Black — Lattafa",
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    }
   },
   {
     "key": "phakar-rose:15",
@@ -2209,7 +2265,11 @@
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/85f8f95a-c99b-4cde-b46a-9d2f63318f8d.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-rouge-15ml",
     "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/85f8f95a-c99b-4cde-b46a-9d2f63318f8d.jpg",
-    "packaging": "Parfum For All"
+    "packaging": "Parfum For All",
+    "retailReference": {
+      "reference": "Baccarat Rouge — Maison Francis Kurkdjian",
+      "source": "https://perfumesbortoletto2.lojavirtualnuvem.com.br/produtos/"
+    }
   },
   {
     "key": "rouge:100",
@@ -2222,7 +2282,11 @@
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/1d86e208-d512-4376-8c31-ac9c1ae04f79.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-rouge-100ml",
     "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1d86e208-d512-4376-8c31-ac9c1ae04f79.jpg",
-    "packaging": "Parfum For All"
+    "packaging": "Parfum For All",
+    "retailReference": {
+      "reference": "Baccarat Rouge — Maison Francis Kurkdjian",
+      "source": "https://perfumesbortoletto2.lojavirtualnuvem.com.br/produtos/"
+    }
   },
   {
     "key": "royale:15",

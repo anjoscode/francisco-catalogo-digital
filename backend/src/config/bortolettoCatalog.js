@@ -88,6 +88,7 @@ function withOlfactoryProfile(product) {
   };
   const profile = variant.olfactory || {};
   const table = variant.referenceTable || {};
+  const retail = variant.retailReference || {};
   return {
     ...identified,
     olfactory_family: profile.family,
@@ -96,9 +97,10 @@ function withOlfactoryProfile(product) {
     olfactory_description: profile.description,
     olfactory_source: profile.source,
     catalog_family: table.family,
-    olfactory_reference: table.reference,
-    olfactory_reference_source: table.source,
+    olfactory_reference: table.reference || retail.reference,
+    olfactory_reference_source: table.source || retail.source,
     olfactory_reference_edition: table.edition,
+    olfactory_reference_kind: table.reference ? 'table' : retail.reference ? 'retail' : undefined,
   };
 }
 
