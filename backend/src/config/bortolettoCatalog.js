@@ -42,10 +42,31 @@ function matchVariant(product) {
 function withOlfactoryProfile(product) {
   const variant = matchVariant(product);
   if (!variant) return product;
-  const identified = { ...product, fragrance_key: variant.key.split(':')[0], fragrance_name: variant.name.replace(/ \(\d+ ml\)$/, ''), fragrance_volume_ml: variant.volume };
-  const profile = variant.olfactory;
-  if (!profile) return identified;
-  return { ...identified, olfactory_family: profile.family, olfactory_notes: profile.notes, olfactory_character: profile.character, olfactory_description: profile.description, olfactory_source: profile.source };
+  const fragranceName = variant.name.replace(/ \(\d+ ml\)$/, '');
+  const presentation = variant.volume === 15 ? 'O frasco compacto de 15 ml é uma opção prática para transportar e conhecer a fragrância.' : 'A apresentação de 100 ml é uma opção para quem deseja um frasco maior para uso pessoal.';
+  const editorial = `${fragranceName} integra a linha de perfumaria Bortoletto, da Atlântica Natural. ${presentation}`;
+  const identified = {
+    ...product,
+    fragrance_key: variant.key.split(':')[0],
+    fragrance_name: fragranceName,
+    fragrance_volume_ml: variant.volume,
+    catalog_description: !product.description?.trim() || product.description.trim() === variant.description ? editorial : product.description,
+    catalog_product_source: variant.source,
+  };
+  const profile = variant.olfactory || {};
+  const table = variant.referenceTable || {};
+  return {
+    ...identified,
+    olfactory_family: profile.family,
+    olfactory_notes: profile.notes,
+    olfactory_character: profile.character,
+    olfactory_description: profile.description,
+    olfactory_source: profile.source,
+    catalog_family: table.family,
+    olfactory_reference: table.reference,
+    olfactory_reference_source: table.source,
+    olfactory_reference_edition: table.edition,
+  };
 }
 
 function loadBortolettoCatalog(data) {
