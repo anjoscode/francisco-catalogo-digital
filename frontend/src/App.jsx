@@ -6,6 +6,7 @@ import useAdminSession from './useAdminSession';
 import StorefrontHome, { StorefrontNavigation } from './components/StorefrontHome';
 import StorefrontPreview from './components/StorefrontPreview';
 import ProductQuickView from './components/ProductQuickView';
+import MobileCatalogNav from './components/MobileCatalogNav';
 import ProductAssistantModal from './components/ProductAssistantModal';
 import OrderDrawer from './components/OrderDrawer';
 import AuthModal from './components/AuthModal';
@@ -408,8 +409,10 @@ function App() {
 
   const openCategory = (id) => {
     setFavoritesOnly(false);
+    setSearchTerm('');
     setSelectedFilterKey(`cat-${id}`);
-    if (!showFullCatalog) window.scrollTo(0, 0);
+    setShowFullCatalog(true);
+    window.scrollTo(0, 0);
   };
 
   const showHighlights = () => {
@@ -564,6 +567,18 @@ function App() {
             whatsappHref={whatsappHref}
           />
         )}
+
+        {!isPreview && <MobileCatalogNav
+          onHome={() => { navigateHome(); window.scrollTo(0,0); }}
+          onCatalog={() => { if (!(showFullCatalog || selectedFilterKey !== 'all' || searchTerm.trim()) || favoritesOnly) openCatalog(); else { const toggle = document.querySelector('.catalog-filter-toggle'); if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click(); toggle?.scrollIntoView({block:'center'}); toggle?.focus({preventScroll:true}); } }}
+          onFavorites={openFavorites}
+          onOrder={() => setIsOrderDrawerOpen(true)}
+          onSearch={() => { window.scrollTo(0,0); document.getElementById('store-search-input')?.focus({preventScroll:true}); }}
+          onFilters={() => { const toggle = document.querySelector('.catalog-filter-toggle'); if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click(); toggle?.scrollIntoView({block:'center'}); toggle?.focus({preventScroll:true}); }}
+          catalogActive={showFullCatalog || selectedFilterKey !== 'all' || Boolean(searchTerm.trim())}
+          favoritesOnly={favoritesOnly} favoriteCount={favoriteIds.length} cartCount={totalCartCount}
+          hidden={isOrderDrawerOpen || !!quickViewProduct || isAssistantOpen || isAuthModalOpen}
+        />}
 
         {/* 5 ── Componentes de Suporte / Modais / Drawers */}
         <OrderDrawer
