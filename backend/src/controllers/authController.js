@@ -15,6 +15,7 @@ if (!JWT_SECRET) {
  * POST /api/auth/register
  */
 async function register(req, res) {
+  if (process.env.ENABLE_CUSTOMER_ACCOUNTS !== 'true') return res.status(403).json({ erro: 'Cadastro de clientes temporariamente desativado.' });
   try {
     const { name, email, password, phone, address } = req.body;
 
@@ -191,6 +192,7 @@ async function login(req, res) {
     }
 
     const userRole = user.role || 'client';
+    if (userRole === 'client' && process.env.ENABLE_CUSTOMER_ACCOUNTS !== 'true') return res.status(403).json({ erro: 'Contas de clientes temporariamente desativadas.' });
 
     // Emissão do token JWT com payload enriquecido
     const token = jwt.sign(
