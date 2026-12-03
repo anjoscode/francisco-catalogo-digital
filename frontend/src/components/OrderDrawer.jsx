@@ -5,7 +5,7 @@ import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 import './OrderDrawer.css';
 
-const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês';
+const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria';
 const paymentOptions = [
   { value: 'pix', icon: 'pix', title: 'PIX', description: 'Pagamento na retirada ou chave direta' },
   { value: 'card', icon: 'card', title: 'Cartão na retirada', description: 'Pagamento presencial com cartão' },
@@ -257,7 +257,7 @@ function OrderDrawer({
             <div className="order-empty">
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
               <h3 role="status">Mensagem pronta para o WhatsApp</h3>
-              <p>Seu pedido foi registrado. Abra o WhatsApp, confira a conversa e envie a mensagem para confirmar o horário de retirada com a loja.</p>
+              <p>Seu pedido foi registrado. Abra o WhatsApp do revendedor, confira a conversa e envie a mensagem para confirmar o horário de retirada com a loja.</p>
               <a className="order-primary" href={preparedMessage.whatsappUrl}>
                 <StorefrontIcon name="message" /> Abrir WhatsApp
               </a>
@@ -307,7 +307,7 @@ function OrderDrawer({
                 <h3 className="order-section-title" id="order-summary-title"><StorefrontIcon name="tag" /> Resumo do pedido</h3>
                 <dl>
                   <div><dt>Subtotal</dt><dd>{totalLabel}</dd></div>
-                  <div><dt>Modalidade</dt><dd>Retirada no local</dd></div>
+                  <div><dt>Modalidade</dt><dd>Retirada na portaria</dd></div>
                   <div><dt>Total estimado dos produtos</dt><dd>{totalLabel}</dd></div>
                 </dl>
               </section>
@@ -321,8 +321,8 @@ function OrderDrawer({
                   <input id="drawer-name" name="name" autoComplete="name" maxLength={100} required value={customerName} placeholder="Nome e sobrenome"
                     {...errorAttributes('drawer-name', errors.name)} onChange={(event) => updateField(setCustomerName, 'name', event.target.value)} />
                 </OrderField>
-                <section className="order-summary" aria-label="Local de retirada">
-                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Retirada no local</h3>
+                <section className="order-summary" aria-label="Local de retirada na portaria">
+                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Retirada na portaria</h3>
                   <p><strong>{PICKUP_ADDRESS}</strong></p>
                   <p>Confirme o horário de retirada pelo WhatsApp.</p>
                 </section>
@@ -357,7 +357,7 @@ function OrderDrawer({
 
         {selectedCount > 0 && (
           <footer className="order-footer">
-            {!whatsappNumber && <p className="order-error">O WhatsApp da loja ainda não está configurado.</p>}
+            {!whatsappNumber && <p className="order-error">O WhatsApp do revendedor ainda não está configurado.</p>}
             {submitError && <p className="order-error" role="alert">{submitError}</p>}
             {isSubmitting && <p className="order-sr-only" role="status">Preparando o pedido.</p>}
             <div className="order-footer-row">
