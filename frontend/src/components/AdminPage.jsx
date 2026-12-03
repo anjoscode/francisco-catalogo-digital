@@ -765,6 +765,7 @@ function AdminPage({
                   </select>
                 </div>
 
+                <button type="button" className="btn-refresh-data" onClick={() => { setSearchTerm(''); setCategoryFilter('all'); setVolumeFilter(''); setAvailability(''); }}>Limpar filtros</button>
                 <span className="table-count-label">
                   Exibindo {filteredProducts.length} de {products.length} itens
                 </span>
@@ -882,7 +883,7 @@ function AdminPage({
                 </button>
               </div>
 
-              <div className="admin-table-filters-bar"><label>Buscar pedidos <input type="search" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Número, nome ou telefone" /></label><label>Situação <select value={orderFilter} onChange={e => setOrderFilter(e.target.value)}><option value="">Todas</option>{Object.entries(orderLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>
+              <div className="admin-table-filters-bar"><label>Buscar pedidos <input type="search" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Número, nome ou telefone" /></label><label>Situação <select value={orderFilter} onChange={e => setOrderFilter(e.target.value)}><option value="">Todas</option>{Object.entries(orderLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label><button type="button" className="btn-refresh-data" onClick={() => { setOrderSearch(''); setOrderFilter(''); }}>Limpar filtros</button><span className="table-count-label" role="status">{filteredOrders.length} de {orders.length} pedidos</span></div>
               <div className="admin-table-responsive">
                 <table className="admin-data-table orders-table">
                   <thead>
@@ -1004,7 +1005,7 @@ function AdminPage({
                     />
                   </div>
 
-                  <button type="submit" className="btn-save-settings">
+                  <button type="submit" className="btn-save-settings" disabled={busyKeys.includes('settings')}>
                     Salvar Alterações de Configuração
                   </button>
                 </form>
