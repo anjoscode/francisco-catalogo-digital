@@ -794,8 +794,8 @@
 .francisco-home .review-submit:disabled {opacity:.55;cursor:not-allowed;}
 .francisco-home .product-reviews button:focus-visible,.francisco-home .review-form textarea:focus-visible {outline:2px solid var(--store-gold);outline-offset:3px;}
 
-/* Campanhas editoriais: cenários distintos, fotografias originais do catálogo. */
-.francisco-home .francisco-campaign {display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-items:center;isolation:isolate;overflow:hidden;margin-block:clamp(1.6rem,4vw,3.5rem);min-height:320px;border-radius:.45rem;}
+/* Campanhas editoriais: fotografias do catálogo, cenários construídos em CSS. */
+.francisco-home .francisco-campaign {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch;isolation:isolate;overflow:hidden;margin-block:clamp(1.8rem,4vw,3.6rem);min-height:340px;border-radius:.3rem;}
 .francisco-home .campaign-perfumery {background:#142f23;color:#faf8f3;}
 .francisco-home .campaign-wellness {background:var(--francisco-footer);color:var(--store-ink);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);}
 .francisco-home .francisco-campaign-copy {padding:clamp(1.5rem,4vw,3.8rem);display:grid;gap:.9rem;align-content:center;}
@@ -804,10 +804,21 @@
 .francisco-home .francisco-campaign-copy>p:not(.francisco-shelf-kicker) {font-size:.95rem;line-height:1.65;max-width:36ch;}
 .francisco-home .francisco-campaign-action {justify-self:start;color:inherit;font-weight:650;min-height:44px;border-bottom:1px solid currentColor;padding:.4rem 0;}
 .francisco-home .francisco-campaign-action:focus-visible {outline-color:currentColor;}
-.francisco-home .francisco-campaign-scene {position:relative;display:flex;align-items:end;justify-content:center;gap:clamp(.5rem,1.2vw,1.1rem);padding:clamp(1.5rem,3vw,3rem);min-height:320px;background:radial-gradient(ellipse at 50% 36%,#67816c 0%,#345442 48%,#142f23 90%);}
-.francisco-home .campaign-wellness .francisco-campaign-scene {grid-column:1;grid-row:1;background:linear-gradient(130deg,#e4dfce,#b4c1ab);}
+.francisco-home .francisco-campaign-scene {position:relative;isolation:isolate;display:flex;align-items:end;justify-content:center;gap:clamp(.5rem,1.2vw,1.1rem);padding:clamp(2rem,4vw,3.5rem) clamp(1rem,2.6vw,2.4rem);min-height:340px;background:radial-gradient(ellipse at 50% 12%,#a6a68a 0%,#6d806c 34%,#344f3e 72%);}
+.francisco-home .francisco-campaign-scene::before {content:"";position:absolute;z-index:-1;inset:70% 0 0;background:linear-gradient(170deg,#b5ab94,#85785d);box-shadow:0 -5px 22px #142f2325;}
+.francisco-home .campaign-wellness .francisco-campaign-scene {grid-column:1;grid-row:1;background:linear-gradient(125deg,#eae2d3 20%,#d6ddcd 75%,#b0bdab);}
+.francisco-home .campaign-wellness .francisco-campaign-scene::before {background:linear-gradient(155deg,#d6c6ac,#a49c88);}
 .francisco-home .campaign-wellness .francisco-campaign-copy {grid-column:2;grid-row:1;}
-.francisco-home .francisco-campaign-product {display:grid;place-items:center;width:30%;max-width:190px;aspect-ratio:3/4;padding:.4rem;background:#faf8f3;border-radius:.3rem;box-shadow:0 12px 28px #101b1640;transform:translateY(-.5rem);}
+.francisco-home .francisco-campaign-product {display:grid;place-items:center;width:30%;max-width:190px;aspect-ratio:3/4;padding:.5rem;background:#faf8f3;border-radius:.18rem;box-shadow:0 12px 26px #101b1630;transform:translateY(-.5rem);}
 .francisco-home .francisco-campaign-product:nth-child(2) {transform:translateY(-1.75rem);}
 .francisco-home .francisco-campaign-product img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply;}
-@media(max-width:700px){.francisco-home .francisco-campaign,.francisco-home .campaign-wellness {grid-template-columns:minmax(0,1fr);min-height:0;}.francisco-home .campaign-wellness .francisco-campaign-copy,.francisco-home .campaign-wellness .francisco-campaign-scene {grid-column:auto;grid-row:auto;}.francisco-home .francisco-campaign-scene {min-height:210px;padding:1.5rem 1rem;}.francisco-home .francisco-campaign-product {max-width:120px;}.francisco-home .francisco-campaign-copy {padding:1.5rem;}}
+/* Coleções: linguagem masculina e feminina sem trocar a embalagem real. */
+.francisco-home .francisco-editorial-tile {min-height:clamp(180px,24vw,285px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0, .9fr);gap:.65rem;align-items:center;overflow:hidden;}
+.francisco-home .collection-masculine {background:linear-gradient(120deg,#25392e,#526352);color:#faf8f3;border-color:transparent;}
+.francisco-home .collection-feminine {background:linear-gradient(125deg,#eadfd3,#e4c9c4);color:#252b27;border-color:transparent;}
+.francisco-home .francisco-editorial-tile .collection-copy {width:100%;gap:.65rem;position:relative;z-index:1;}
+.francisco-home .collection-copy em {font-size:.7rem;font-style:normal;letter-spacing:.12em;text-transform:uppercase;}
+.francisco-home .francisco-editorial-tile .francisco-category-artwork {display:grid;place-items:center;width:100%;height:clamp(120px,18vw,210px);background:#faf8f3;border-radius:.15rem;padding:.5rem;}
+.francisco-home .francisco-editorial-tile .francisco-category-artwork img {position:static;inset:auto;width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain;z-index:auto;mix-blend-mode:multiply;}
+.francisco-home .francisco-editorial-tile .francisco-category-artwork svg {color:#345442;}
+@media(max-width:700px){.francisco-home .francisco-campaign,.francisco-home .campaign-wellness {grid-template-columns:minmax(0,1fr);min-height:0;}.francisco-home .campaign-wellness .francisco-campaign-copy,.francisco-home .campaign-wellness .francisco-campaign-scene {grid-column:auto;grid-row:auto;}.francisco-home .francisco-campaign-scene {min-height:210px;padding:2rem 1rem 1.5rem;}.francisco-home .francisco-campaign-product {max-width:120px;}.francisco-home .francisco-campaign-copy {padding:1.5rem;}}
