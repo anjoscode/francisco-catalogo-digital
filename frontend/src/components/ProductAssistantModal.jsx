@@ -347,14 +347,17 @@ function ProductAssistantModal({
     for (const { product } of scoredList) {
       const name = product.name || '';
       const volume = /\(?\b(15|100)\s*ml\)?\s*$/i.exec(name);
-      const baseName = volume ? name.slice(0, volume.index).trim() : name;
-      const key = isPerfume(product) && volume ? String(product.category_id) + ':' + baseName.toLowerCase().normalize('NFC') : 'product:' + product.id;
+      const canonical = isPerfume(product) && product.fragrance_key;
+      const baseName = canonical ? product.fragrance_name || name : isPerfume(product) && volume ? name.slice(0, volume.index).trim() : name;
+      const key = canonical ? 'fragrance:' + product.category_id + ':' + product.fragrance_key
+        : isPerfume(product) && volume ? String(product.category_id) + ':' + baseName.toLowerCase().normalize('NFC') : 'product:' + product.id;
       if (!groups.has(key)) groups.set(key, { key, name: baseName, variants: [] });
       groups.get(key).variants.push(product);
     }
+    const volumeOf = product => Number(product.fragrance_volume_ml || (isPerfume(product) ? /\b(15|100)\s*ml\b/i.exec(product.name)?.[1] : 0)) || 0;
     const finalRecommendations = [...groups.values()].slice(0, 3).map(group => ({
       ...group,
-      variants: group.variants.sort((a,b) => (Number(/(15|100)\s*ml/i.exec(a.name)?.[1]) || 0) - (Number(/(15|100)\s*ml/i.exec(b.name)?.[1]) || 0))
+      variants: group.variants.sort((a,b) => volumeOf(a) - volumeOf(b))
     }));
     setRecommendedProducts(finalRecommendations);
   };
@@ -493,7 +496,7 @@ function ProductAssistantModal({
                       <div key={prod.id} className="assistant-variant">
                         <div className="rec-card-img-box"><RecommendationPhoto src={productMainPhoto(prod)} /></div>
                         <div className="rec-card-details">
-                          <h5>{/\b(15|100)\s*ml\b/i.exec(prod.name)?.[1] ? /\b(15|100)\s*ml\b/i.exec(prod.name)[1] + ' ml' : prod.name}</h5>
+                          <h5>{prod.fragrance_volume_ml ? prod.fragrance_volume_ml + ' ml' : isPerfume(prod) && /\b(15|100)\s*ml\b/i.exec(prod.name)?.[1] ? /\b(15|100)\s*ml\b/i.exec(prod.name)[1] + ' ml' : prod.name}</h5>
                           <span className="rec-card-price">{formatPrice(prod.price)}</span>
                         </div>
                         <div className="rec-card-actions">
