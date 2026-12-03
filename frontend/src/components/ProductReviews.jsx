@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function ProductReviews({ productId, apiBase, token, currentUser, onLogin }) {
+export default function ProductReviews({ productId, apiBase, token, currentUser, customerAccountsEnabled = false, onLogin }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [rating, setRating] = useState(0);
@@ -25,7 +25,7 @@ export default function ProductReviews({ productId, apiBase, token, currentUser,
 
   async function submit(event) {
     event.preventDefault();
-    if (sending || !token || !rating || comment.length > 500) return;
+    if (!customerAccountsEnabled || sending || !token || !rating || comment.length > 500) return;
     setSending(true);
     setNotice('');
     try {
@@ -54,7 +54,7 @@ export default function ProductReviews({ productId, apiBase, token, currentUser,
           <small>Cliente cadastrado · {new Date(review.updated_at).toLocaleDateString('pt-BR')}</small>
         </article>)}
         {data.total > data.reviews.length && <p>Exibindo as {data.reviews.length} avaliações mais recentes.</p>}
-        {currentUser?.role === 'client' && token ? <form onSubmit={submit} className="review-form">
+        {customerAccountsEnabled && (currentUser?.role === 'client' && token ? <form onSubmit={submit} className="review-form">
           <h4>Deixe sua avaliação</h4>
           <fieldset disabled={sending}><legend>Nota de 1 a 5 estrelas</legend>
             <div className="review-rating">{[1,2,3,4,5].map(n => <label key={n} title={n + ' estrelas'}>
@@ -66,7 +66,7 @@ export default function ProductReviews({ productId, apiBase, token, currentUser,
           <textarea id="product-review-comment" value={comment} onChange={event => setComment(event.target.value)} maxLength={500} rows={3} disabled={sending} />
           <small>{comment.length}/500 · Não inclua dados pessoais. Um novo envio substitui sua avaliação anterior e passa por moderação.</small>
           <button type="submit" className="review-submit" disabled={sending || !rating}>{sending ? 'Enviando…' : 'Enviar avaliação'}</button>
-        </form> : !currentUser && <button type="button" className="review-submit" onClick={onLogin}>Entre na sua conta para avaliar</button>}
+        </form> : !currentUser && <button type="button" className="review-submit" onClick={onLogin}>Entre na sua conta para avaliar</button>)}
       </>}
       {notice && <p role="status">{notice}</p>}
     </section>
