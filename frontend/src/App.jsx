@@ -219,7 +219,10 @@ function App() {
   const loadCategories = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/categories`);
-      if (res.ok) setCategories(await res.json());
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) setCategories(data);
+      }
     } catch (err) {
       console.warn('Categorias operando em modo fallback:', err);
     }
@@ -230,10 +233,13 @@ function App() {
 
     const controller = new AbortController();
     async function loadProducts() {
+      setIsLoading(true);
+      setError(null);
       try {
         const res = await fetch(`${API_BASE_URL}/products`, { signal: controller.signal });
         if (!res.ok) throw new Error('Falha ao obter dados do catálogo.');
         const products = await res.json();
+        if (!Array.isArray(products)) throw new Error('A API devolveu uma lista de produtos inválida.');
         if (!controller.signal.aborted) {
           setAllProducts(products);
           setError(null);
