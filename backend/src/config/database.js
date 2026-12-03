@@ -15,6 +15,11 @@ const poolConfig = {
   queueLimit: 0
 };
 
+// Remote databases can require TLS; certificate verification remains enabled.
+if (process.env.DB_SSL === 'true') {
+  poolConfig.ssl = { rejectUnauthorized: true };
+  if (process.env.DB_SSL_CA) poolConfig.ssl.ca = process.env.DB_SSL_CA.replace(/\\n/g, '\n');
+}
 const pool = mysql.createPool(poolConfig);
 
 let isUsingFallback = false;
