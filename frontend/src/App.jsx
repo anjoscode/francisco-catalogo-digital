@@ -374,34 +374,39 @@ function App() {
   }, [allProducts, searchTerm]);
 
   /* ── Operações do Pedido ─────────────────────────────────────────────── */
-  const handleAddToCart = (product) => {
+  const handleAddToCart = (product, quantity = 1) => {
     if (!product || Number(product.is_active ?? 1) !== 1 || product.price == null ||
         !Number.isFinite(Number(product.price)) || Number(product.price) <= 0) {
       showToast('Este produto está indisponível.', 'error');
       return;
     }
-    if (cartItems.reduce((sum, item) => sum + item.quantity, 0) >= 100) {
-      showToast('O pedido permite até 100 unidades.', 'error');
-      return;
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || cartItems.reduce((sum, item) => sum + item.quantity, 0) + quantity > 100) {
+      showToast('Quantidade máxima atingida: o pedido permite até 100 unidades.', 'error');
+      return false;
     }
     setCartItems((prev) => {
-      if (prev.reduce((sum, item) => sum + item.quantity, 0) >= 100) return prev;
+      if (prev.reduce((sum, item) => sum + item.quantity, 0) + quantity > 100) return prev;
       const exists = prev.find((item) => item.id === product.id);
       if (exists) {
         return prev.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
         );
       }
-      return [...prev, { ...product, quantity: 1 }];
+      return [...prev, { ...product, quantity }];
     });
 
     showToast(`"${product.name}" adicionado ao seu pedido.`, 'success');
+    return true;
   };
 
   const handleUpdateQuantity = (productId, newQuantity) => {
     if (!Number.isSafeInteger(newQuantity)) return;
     if (newQuantity <= 0) {
       handleRemoveItem(productId);
+      return;
+    }
+    if (cartItems.reduce((sum, item) => sum + (item.id === productId ? newQuantity : item.quantity), 0) > 100) {
+      showToast('Quantidade máxima atingida: o pedido permite até 100 unidades.', 'error');
       return;
     }
     setCartItems((prev) =>
@@ -639,6 +644,7 @@ function App() {
         <ProductQuickView
           key={quickViewProduct?.id || 'none'}
           product={quickViewProduct}
+          remainingQuantity={Math.max(0, 100 - totalCartCount)}
           apiBase={API_BASE_URL}
           token={authToken}
           currentUser={currentUser}
