@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import CategoryFilter from './CategoryFilter';
 import HeroSection from './HeroSection';
 import ProductCard from './ProductCard';
@@ -225,31 +225,43 @@ function StorefrontHome({
   const [volume, setVolume] = useState('');
   const [family, setFamily] = useState('');
   const [aroma, setAroma] = useState('');
-  const aromaOptions = [...new Set(products.flatMap(product => [product.olfactory_character, ...(Array.isArray(product.olfactory_notes) ? product.olfactory_notes : [])]).filter(Boolean))].sort(nameOrder.compare);
+  const aromaOptions = useMemo(() => [...new Set(products.flatMap(product => [product.olfactory_character, ...(Array.isArray(product.olfactory_notes) ? product.olfactory_notes : [])]).filter(Boolean))].sort(nameOrder.compare), [products]);
   const [minimum, setMinimum] = useState('');
   const [maximum, setMaximum] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const perfumeFamilies = [...new Set(products.map((product) => product.olfactory_family).filter(Boolean))].sort(nameOrder.compare);
+  const perfumeFamilies = useMemo(() => [...new Set(products.map(product => product.olfactory_family).filter(Boolean))].sort(nameOrder.compare), [products]);
   const [sort, setSort] = useState('name');
-  const sortedCategories = [...categories].sort((a, b) => categoryDetails(a).order - categoryDetails(b).order);
-  const featured = products.filter((product) => Number(product.is_featured) === 1);
+  const sortedCategories = useMemo(() => [...categories].sort((a, b) => categoryDetails(a).order - categoryDetails(b).order), [categories]);
+  const featured = useMemo(() => products.filter(product => Number(product.is_featured) === 1), [products]);
   const showingHighlights = !showFullCatalog;
   useEffect(() => {
     if (showingHighlights) {
       setVolume(''); setFamily(''); setAroma(''); setMinimum(''); setMaximum(''); setSort('name');
     }
   }, [showingHighlights]);
-  const highlightPool = featured.length ? featured : products;
-  const mensPerfume = highlightPool.find((product) => product.name === 'Zeus (15ml)');
-  const byCategory = new Map();
-  for (const product of [mensPerfume, ...highlightPool].filter(Boolean)) {
-    if (!byCategory.has(String(product.category_id))) byCategory.set(String(product.category_id), product);
-  }
-  const highlights = [...new Map([...byCategory.values(), ...highlightPool].map((product) => [product.id, product])).values()].slice(0, 4);
+  const highlights = useMemo(() => {
+    const highlightPool = featured.length ? featured : products;
+    const mensPerfume = highlightPool.find((product) => product.name === 'Zeus (15ml)');
+    const byCategory = new Map();
+    for (const product of [mensPerfume, ...highlightPool].filter(Boolean)) {
+      if (!byCategory.has(String(product.category_id))) byCategory.set(String(product.category_id), product);
+    }
+    return [...new Map([...byCategory.values(), ...highlightPool].map((product) => [product.id, product])).values()].slice(0, 4);
+  }, [featured, products]);
+  const productsByCategory = useMemo(() => {
+    const groups = new Map();
+    for (const product of allProducts) {
+      const key = String(product.category_id);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(product);
+    }
+    return groups;
+  }, [allProducts]);
+  const categoryProducts = id => productsByCategory.get(String(id)) || [];
   const shelfSelection = perfume => {
     const highlighted = new Set(highlights.map(product => String(product.id)));
     const groups = sortedCategories.filter(category => Boolean(category.slug?.startsWith('perfumes-')) === perfume)
-      .map(category => allProducts.filter(product => String(product.category_id) === String(category.id) && !highlighted.has(String(product.id))));
+      .map(category => categoryProducts(category.id).filter(product => !highlighted.has(String(product.id))));
     const selection = [];
     for (let index = 0; selection.length < 12 && groups.some(group => index < group.length); index++) {
       for (const group of groups) if (group[index] && selection.length < 12) selection.push(group[index]);
@@ -258,8 +270,7 @@ function StorefrontHome({
   };
   const campaignProducts = (isPerfume) => {
     const groups = sortedCategories.filter(category => Boolean(category.slug?.startsWith('perfumes-')) === isPerfume)
-      .map(category => allProducts.filter(product => String(product.category_id) === String(category.id)
-        && Number(product.is_active ?? 1) === 1 && productMainPhoto(product) && (!isPerfume || perfumeVolume(product) === '100')));
+      .map(category => categoryProducts(category.id).filter(product => Number(product.is_active ?? 1) === 1 && productMainPhoto(product) && (!isPerfume || perfumeVolume(product) === '100')));
     const chosen = [];
     const photos = new Set();
     for (let i = 0; chosen.length < 6 && groups.some(group => i < group.length); i++) {
@@ -272,7 +283,7 @@ function StorefrontHome({
     }
     return chosen;
   };
-  const visibleProducts = showingHighlights ? highlights : products
+  const visibleProducts = useMemo(() => showingHighlights ? highlights : products
     .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || product.olfactory_family === family)
       && (!aroma || product.olfactory_character === aroma || (Array.isArray(product.olfactory_notes) && product.olfactory_notes.includes(aroma)))
       && (minimum === '' || Number(product.price) >= Number(minimum))
@@ -282,7 +293,7 @@ function StorefrontHome({
       if (sort === 'lowest') return Number(a.price) - Number(b.price) || byName;
       if (sort === 'highest') return Number(b.price) - Number(a.price) || byName;
       return byName;
-    });
+    }), [showingHighlights, highlights, products, volume, family, aroma, minimum, maximum, sort]);
   const clearLocalFilters = () => {
     setVolume('');
     setFamily('');
@@ -322,7 +333,7 @@ function StorefrontHome({
           <nav className="francisco-category-tiles" aria-label="Explore por categoria">
             {sortedCategories.map((category) => {
               const { label, icon } = categoryDetails(category);
-              const candidates = allProducts.filter(product => String(product.category_id) === String(category.id));
+              const candidates = [...categoryProducts(category.id)];
               // Prioriza a fotografia real de Rose já tratada e cadastrada no projeto.
               if (category.slug === 'perfumes-femininos') {
                 candidates.sort((a, b) => Number(productMainPhoto(b) === '/images/521-vip-rose-15ml.webp') - Number(productMainPhoto(a) === '/images/521-vip-rose-15ml.webp'));
@@ -446,7 +457,7 @@ function StorefrontHome({
               <div className="francisco-shelf-heading"><div><p className="francisco-shelf-kicker">Perfumaria</p><h2>Universo das fragrâncias</h2><p>Descubra a fragrância que combina com você.</p></div></div>
               <div className="francisco-editorial-grid">
                 {sortedCategories.filter(category => category.slug?.startsWith('perfumes-')).map(category => {
-                  const candidates = allProducts.filter(item => String(item.category_id) === String(category.id) && Number(item.is_active ?? 1) === 1 && productMainPhoto(item));
+                  const candidates = categoryProducts(category.id).filter(item => Number(item.is_active ?? 1) === 1 && productMainPhoto(item));
                   const photos = [...new Set([...candidates.filter(item => perfumeVolume(item) === '100'), ...candidates].map(productMainPhoto))].slice(0, 4);
                   const feminine = category.slug === 'perfumes-femininos';
                   return <button type="button" className={`francisco-editorial-tile ${feminine ? 'collection-feminine' : 'collection-masculine'}`} key={category.id} onClick={() => openEditorialCategory(category.id)}>
