@@ -737,6 +737,12 @@ Configure `VITE_API_BASE_URL` no frontend com a URL HTTPS da API seguida de `/ap
 
 Mantenha credenciais apenas nas configurações privadas do ambiente. A demonstração acadêmica não equivale a uma operação comercial homologada; revise os termos do plano de hospedagem antes de uso comercial.
 
+## Feature flag de contas de clientes
+
+Por padrão, cadastro, login de clientes e envio de avaliações estão desativados. A navegação, favoritos locais e pedidos via WhatsApp continuam públicos. O login administrativo e a leitura de avaliações aprovadas permanecem disponíveis. Nenhuma conta existente é apagada.
+
+Para reativar, configure `ENABLE_CUSTOMER_ACCOUNTS=true` no backend e publique a API novamente. O frontend consulta `GET /api/features` para ajustar a interface; a API aplica a restrição independentemente da interface. Sem resposta válida da API, as contas permanecem ocultas.
+
 ## Segurança e privacidade
 
 O projeto utiliza mecanismos de autenticação por JWT e hash de senhas com bcryptjs.
