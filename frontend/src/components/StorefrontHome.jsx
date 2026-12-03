@@ -446,15 +446,17 @@ function StorefrontHome({
               <div className="francisco-shelf-heading"><div><p className="francisco-shelf-kicker">Perfumaria</p><h2>Universo das fragrâncias</h2><p>Descubra a fragrância que combina com você.</p></div></div>
               <div className="francisco-editorial-grid">
                 {sortedCategories.filter(category => category.slug?.startsWith('perfumes-')).map(category => {
-                  const product = allProducts.find(item => String(item.category_id) === String(category.id) && productMainPhoto(item));
-                  return <button type="button" className="francisco-editorial-tile" key={category.id} onClick={() => openEditorialCategory(category.id)}>
-                    <span><strong>{categoryDetails(category).label}</strong><small>Explorar coleção →</small></span>
-                    {product && <img src={productMainPhoto(product)} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />}
+                  const candidates = allProducts.filter(item => String(item.category_id) === String(category.id) && Number(item.is_active ?? 1) === 1 && productMainPhoto(item));
+                  const photos = [...new Set([...candidates.filter(item => perfumeVolume(item) === '100'), ...candidates].map(productMainPhoto))].slice(0, 4);
+                  const feminine = category.slug === 'perfumes-femininos';
+                  return <button type="button" className={`francisco-editorial-tile ${feminine ? 'collection-feminine' : 'collection-masculine'}`} key={category.id} onClick={() => openEditorialCategory(category.id)}>
+                    <span className="collection-copy"><em>Linha Bortoletto</em><strong>{categoryDetails(category).label}</strong><small>Explorar coleção →</small></span>
+                    <CategoryArtwork images={photos} icon="perfume" />
                   </button>;
                 })}
               </div>
             </section>
-            <EditorialCampaign variant="perfumery" kicker="Coleção de 100 ml" title="Fragrâncias que deixam sua assinatura." description="Descubra a perfumaria Bortoletto e encontre a fragrância que expressa sua personalidade." products={campaignProducts(true)} action="Conhecer a perfumaria" onExplore={() => { clearLocalFilters(); setVolume('100'); onExplore(); }} />
+            <EditorialCampaign variant="perfumery" kicker="Coleção de 100 ml" title="Fragrâncias que deixam sua assinatura." description="Descubra a perfumaria Bortoletto e encontre a fragrância que expressa sua personalidade." products={campaignProducts(true)} action="Explorar perfumes de 100 ml" onExplore={() => { clearLocalFilters(); setVolume('100'); onExplore(); }} />
             <ProductShelf title="Descubra novas fragrâncias" subtitle="Uma seleção de perfumes femininos e masculinos."
               products={shelfSelection(true)} onExplore={openEditorialCatalog}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
