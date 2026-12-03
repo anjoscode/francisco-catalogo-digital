@@ -97,20 +97,13 @@ function App() {
   });
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const nextTheme = prev === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem('francisco_theme', nextTheme);
-      } catch (err) {
-        console.warn('Erro ao salvar preferência de tema:', err);
-      }
-      return nextTheme;
-    });
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'only light';
+    try { localStorage.setItem('francisco_theme', theme); } catch { /* preferência válida durante a sessão */ }
   }, [theme]);
 
   const [currentRoute, setCurrentRoute] = useState(readStoreRoute);

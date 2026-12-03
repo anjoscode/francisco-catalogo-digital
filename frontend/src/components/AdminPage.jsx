@@ -484,7 +484,7 @@ function AdminPage({
       );
 
       if (onShowToast) {
-        onShowToast(`Status do Pedido #${orderId} alterado para "${newStatus}".`, 'success');
+        onShowToast(`Status do Pedido #${orderId} alterado para "${orderLabels[newStatus] || newStatus}".`, 'success');
       }
     } catch (err) {
       if (onShowToast) onShowToast(err.message, 'error');
@@ -572,7 +572,7 @@ function AdminPage({
                   placeholder="Digite seu e-mail"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  autoComplete="off" name="admin-access-email"
+                  autoComplete="username" name="admin-access-email"
                 />
               </div>
 
@@ -585,7 +585,7 @@ function AdminPage({
                   placeholder="Digite sua senha de administrador"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  autoComplete="off" name="admin-access-password"
+                  autoComplete="current-password" name="admin-access-password"
                 />
               </div>
 
@@ -783,7 +783,7 @@ function AdminPage({
                       <th>Categoria</th>
                       <th>Volume</th><th>Preço</th>
                       <th>Destaque</th>
-                      <th>Disponibilidade</th>
+                      <th>Situação no catálogo</th>
                       <th>Ações</th>
                     </tr>
                   </thead>
@@ -849,7 +849,7 @@ function AdminPage({
                               className="btn-action-delete"
                               disabled={busyKeys.includes('product:' + prod.id)}
                               onClick={() => handleDeleteProduct(prod.id, prod.name)}
-                              title="Excluir Produto"
+                              title="Excluir Produto" aria-label={`Excluir ${prod.name}`}
                             >
                               <StorefrontIcon name="trash" />
                             </button>
@@ -929,6 +929,7 @@ function AdminPage({
                         </td>
                         <td>
                           <select
+                            aria-label={`Situação do pedido ${o.id}`}
                             className={`select-status status-${o.status}`}
                             value={o.status || 'pendente'}
                             disabled={busyKeys.includes('order:' + o.id)}
@@ -1024,7 +1025,7 @@ function AdminPage({
               <h3>{productForm.id ? 'Editar Produto' : '✨ Cadastrar Novo Produto'}</h3>
               <button
                 type="button"
-                className="btn-modal-close"
+                className="btn-modal-close" aria-label="Fechar formulário do produto"
                 onClick={closeProduct}
               >
                 ✕

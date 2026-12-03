@@ -176,15 +176,18 @@ function OrderDrawer({
         }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.whatsapp_url) {
+      if (!response.ok) {
         setSubmitError(data.erro || 'Não foi possível validar o pedido. Confira os itens e tente novamente.');
         return;
       }
 
-      const target = new URL(data.whatsapp_url);
-      const phone = target.origin === 'https://wa.me' ? target.pathname.slice(1) : target.origin === 'https://api.whatsapp.com' && target.pathname === '/send' ? target.searchParams.get('phone') : null;
+      let target;
+      try { target = new URL(data.whatsapp_url); } catch { target = null; }
+      const phone = target?.origin === 'https://wa.me' ? target.pathname.slice(1) : target?.origin === 'https://api.whatsapp.com' && target.pathname === '/send' ? target.searchParams.get('phone') : null;
       if (!phone || !/^\d{10,15}$/.test(phone) || !target.searchParams.get('text')) {
-        setSubmitError('Pedido registrado, mas o link do WhatsApp não pôde ser validado. Entre em contato com a loja antes de repetir o pedido.');
+        setPreparedMessage({ whatsappUrl: null });
+        onClearCart();
+        onShowToast?.('Pedido registrado; link de WhatsApp indisponível.', 'error');
         return;
       }
       const whatsappTargetUrl = `https://wa.me/${phone}?text=${encodeURIComponent(target.searchParams.get('text'))}`;
@@ -256,11 +259,14 @@ function OrderDrawer({
           {messageReady ? (
             <div className="order-empty">
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
-              <h3 role="status">Mensagem pronta para o WhatsApp</h3>
-              <p>Seu pedido foi registrado. Abra o WhatsApp do revendedor, confira a conversa e envie a mensagem para confirmar o horário de retirada com a loja.</p>
-              <a className="order-primary" href={preparedMessage.whatsappUrl}>
-                <StorefrontIcon name="message" /> Abrir WhatsApp
-              </a>
+              {preparedMessage.whatsappUrl ? <>
+                <h3 role="status">Mensagem pronta para o WhatsApp</h3>
+                <p>Seu pedido foi registrado. Abra o WhatsApp do revendedor, confira a conversa e envie a mensagem para confirmar o horário de retirada com a loja.</p>
+                <a className="order-primary" href={preparedMessage.whatsappUrl}><StorefrontIcon name="message" /> Abrir WhatsApp</a>
+              </> : <>
+                <h3 role="status">Pedido registrado</h3>
+                <p>O link não pôde ser validado. Entre em contato com o revendedor antes de repetir o pedido.</p>
+              </>}
               <button type="button" className="order-text-button" onClick={explore}>Voltar ao catálogo</button>
             </div>
           ) : !selectedCount ? (

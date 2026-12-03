@@ -15,9 +15,16 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
         try {
           await page.goto(url,{waitUntil:'domcontentloaded'});
           await page.locator('.store-card').first().waitFor({timeout:30000});
+          const themeButton = page.locator('.store-theme-toggle');
+          await page.waitForFunction(() => ['light','dark'].includes(document.documentElement.dataset.theme),null,{polling:100});
           for(const theme of ['light','dark']){
-            if(await page.locator('html').getAttribute('data-theme')!==theme) await page.locator('.store-theme-toggle').click();
-            await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+            if(await page.locator('html').getAttribute('data-theme')!==theme) {
+              await themeButton.focus();
+              await themeButton.press('Enter');
+            }
+            await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme,{polling:100,timeout:15000});
+            assert.equal(await page.locator('.storefront').getAttribute('data-theme'),theme);
+            assert.equal(await page.evaluate(()=>localStorage.getItem('francisco_theme')),theme);
             const metrics=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
             await page.screenshot({path:`auditoria/${name}-${width}-${theme}.png`,fullPage:true});
             results.push({name,width,theme,...metrics,pass:metrics.content<=metrics.viewport+1});
@@ -45,7 +52,7 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
           await page.goto(new URL('/admin',url).href);
           await page.getByRole('heading',{name:'Login Administrativo'}).waitFor();
           results.push({name,width,adminLogin:true,pass:true});
-        }catch(error){console.error(name,width,error.message);results.push({name,width,pass:false,error:error.message});}
+        }catch(error){console.error(name,width,error.message);results.push({name,width,pass:false,error:error.message});await page.screenshot({path:`auditoria/falha-${name}-${width}.png`,fullPage:true}).catch(()=>{});}
         finally{await page.close();}
       }
     }finally{await browser.close();}

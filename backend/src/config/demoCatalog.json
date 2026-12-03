@@ -45,9 +45,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
-      "is_active": 1
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/6b19bb22-8509-4f5f-8948-5a86169ce3e5.png",
+      "image_status": "foto original conferida na página do fabricante",
+      "is_active": 1,
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/brunowilli/ampola-nutricao-10ml"
     },
     {
       "name": "Ampola Crono Power – Reconstrução (10 ml)",
@@ -57,9 +58,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
-      "is_active": 1
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/bed19b02-4d7f-42e6-aea0-b2efd62bc758.png",
+      "image_status": "URL da imagem na página do fabricante; carregamento visual não confirmado",
+      "is_active": 1,
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/ampola-reconstrucao-10ml"
     },
     {
       "name": "Aloe Vita (1 litro)",
@@ -69,9 +71,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
-      "is_active": 1
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/fc0cc788-376c-4692-9b78-240c18843a04.jpg",
+      "image_status": "foto original conferida na página do fabricante",
+      "is_active": 1,
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/brunowilli/aloe-suco"
     },
     {
       "name": "Amargo (100 ml)",
@@ -105,9 +108,10 @@
       "price_source": "https://catalogoatlantica.online/",
       "price_type": "preço ao cliente divulgado em catálogo de revenda",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
-      "is_active": 1
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/57a4c547-6873-4f8a-9d14-8aba6454ecc8.png",
+      "image_status": "URL da imagem na página do fabricante; carregamento visual não confirmado",
+      "is_active": 1,
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/spray-cromo"
     },
     {
       "name": "Picolinato de Cromo (60 cápsulas)",
