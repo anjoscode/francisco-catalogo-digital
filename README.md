@@ -265,6 +265,7 @@ As principais entidades são:
 | `orders` | Registro dos pedidos |
 | `order_items` | Produtos e quantidades de cada pedido |
 | `store_settings` | Configurações gerais da loja |
+| `product_reviews` | Avaliações de clientes e situação da moderação |
 
 ### Relacionamentos
 
@@ -312,11 +313,12 @@ erDiagram
 
 Arquivos SQL disponíveis:
 
-- [`database/schema.sql`](database/schema.sql)
-- [`backend/database/schema.sql`](backend/database/schema.sql)
+- [`database/init_seguro.sql`](database/init_seguro.sql) — inicialização aditiva recomendada, com oito tabelas e sem dados fictícios.
+- [`database/migrations/001_product_reviews.sql`](database/migrations/001_product_reviews.sql) — migração aditiva de avaliações para instalações anteriores.
+- [`database/schema.sql`](database/schema.sql) e [`backend/database/schema.sql`](backend/database/schema.sql) — scripts históricos destrutivos, não indicados para bancos em uso.
 
 > [!WARNING]
-> Os scripts SQL existentes possuem diferenças de estrutura e comandos `DROP TABLE`. Antes de executá-los, confira qual versão corresponde à aplicação e utilize apenas um banco descartável ou recém-criado. Não execute esses scripts sobre um banco com dados importantes sem backup e revisão.
+> Os dois arquivos históricos `schema.sql` contêm comandos `DROP TABLE`. Não os execute sobre o banco da loja. Utilize a inicialização aditiva, faça backup de bancos existentes e revise a estrutura antes de aplicar migrações. `CREATE TABLE IF NOT EXISTS` não atualiza automaticamente colunas de tabelas antigas.
 
 ## Fluxo de um pedido
 
@@ -376,13 +378,13 @@ Crie um arquivo `.env` utilizando o arquivo `.env.example` como referência.
 No PowerShell:
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 No Linux ou macOS:
 
 ```bash
-cp .env.example .env
+test -f .env || cp .env.example .env
 ```
 
 Configure as variáveis de acordo com seu ambiente:
@@ -414,17 +416,20 @@ Nunca compartilhe ou versione o arquivo `.env`.
 
 ### 3. Configurar o MySQL
 
-Inicie o serviço MySQL.
+Inicie o serviço MySQL. Para uma instalação nova, utilize o cliente MySQL com uma conta administrativa local e senha solicitada interativamente (`mysql -u root -p`, ou o caminho completo do executável). No cliente MySQL, execute `SOURCE` com o caminho absoluto do arquivo `database/init_seguro.sql`. O script cria o banco `francisco_catalog` e as oito tabelas sem apagar registros nem cadastrar pedidos de demonstração. Em Windows, utilize barras `/` no caminho.
 
-Revise os scripts SQL disponíveis e inicialize um banco de desenvolvimento vazio com a estrutura compatível com a versão da aplicação.
+Configure no `.env` um usuário próprio da aplicação com as permissões necessárias sobre esse banco, evitando utilizar root como usuário da API. Preserve as variáveis já existentes e nunca forneça senhas como argumentos de linha de comando.
 
-Nome padrão do banco:
+No diretório `backend`, execute:
 
-```text
-francisco_catalog
+```bash
+npm run db:check
+npm run db:seed-catalog
 ```
 
-Não execute novamente scripts de inicialização sobre dados existentes sem realizar um backup.
+O diagnóstico consulta a estrutura e as contagens. A carga inicial do catálogo deve preservar os produtos existentes; revise o resultado. Para provisionar um administrador permanente, configure localmente `FRANCISCO_ADMIN_NAME`, `FRANCISCO_ADMIN_EMAIL` e `FRANCISCO_LOCAL_ADMIN_PASSWORD_HASH` (hash bcrypt com custo de 10 a 14, gerado por procedimento local seguro, sem senha em texto claro no repositório). Em seguida, execute `npm run db:bootstrap-admin`. O comando não redefine a senha de contas já existentes. Use uma senha administrativa forte e distinta da senha do MySQL.
+
+Antes de operar comercialmente, confirme a conexão em `/api/status`, teste o login, configure o WhatsApp pelo painel e valide a persistência depois de reiniciar a API. Faça backup antes de qualquer migração em um banco existente.
 
 ### 4. Executar o backend
 
@@ -585,7 +590,7 @@ GET /api/products?search=fortune
 
 ### Habilitação das avaliações no MySQL
 
-Antes de utilizar o sistema de avaliações, confirme que o banco configurado em `DB_NAME` possui as tabelas `products` e `users`, com chaves primárias compatíveis com a migração. Faça backup e execute somente o arquivo [001_product_reviews.sql](database/migrations/001_product_reviews.sql) no banco selecionado, por exemplo pelo MySQL Workbench.
+A inicialização segura já inclui a tabela `product_reviews`. Para instalações anteriores, verifique primeiro se a tabela existe. Somente se estiver ausente, confirme que `products` e `users` possuem chaves primárias compatíveis, faça backup e execute [001_product_reviews.sql](database/migrations/001_product_reviews.sql) no banco selecionado.
 
 A migração cria uma tabela adicional sem apagar registros existentes. Não execute novamente os scripts completos de inicialização para habilitar avaliações. O modo de contingência em memória não aceita avaliações, para evitar perda de registros.
 
@@ -652,7 +657,14 @@ Backend:
 ```bash
 npm run dev
 npm start
+npm test
+npm run db:check
+npm run db:seed-catalog
+npm run db:bootstrap-admin
+npm run db:import-new-products
 ```
+
+O último comando valida o manifesto de novos produtos sem inserir registros. Somente após conferir preços comerciais, fotografias autorizadas, categorias e possíveis duplicidades, execute `npm run db:import-new-products -- --apply`. A importação exige todos os cadastros válidos e imagens WebP locais, preserva os existentes e insere os novos como inativos para revisão administrativa.
 
 ### Build de produção
 
@@ -764,14 +776,14 @@ Os itens marcados indicam implementação no código, não aprovação em testes
 - [ ] Testar consultoria com as variantes de 15 ml e 100 ml.
 - [ ] Verificar carrinho, quantidades, total e mensagem do pedido por WhatsApp.
 - [ ] Confirmar conexão MySQL e persistência após reiniciar o servidor.
-- [ ] Aplicar migração de avaliações após backup; testar envio, aprovação e rejeição.
+- [ ] Confirmar tabela de avaliações; aplicar migração aditiva somente se necessário, após backup; testar envio, aprovação e rejeição.
 - [ ] Verificar CRUD administrativo, gráficos e estados de erro com dados persistentes.
 - [ ] Registrar evidências de testes e limitações para apresentação acadêmica.
 
 ### Acabamento e publicação comercial
 
 - [ ] Revisar imagens, ícones, contraste e responsividade dos dois temas.
-- [ ] Conferir embalagens e preços dos seis novos produtos em `database/pending/novos-produtos-atlantica.json` antes do cadastro.
+- [ ] Conferir embalagens e preços dos 12 cadastros candidatos em `database/pending/novos-produtos-atlantica.json` antes do cadastro.
 - [ ] Completar perfis olfativos somente com informações verificadas.
 - [ ] Configurar WhatsApp definitivo, URLs de produção, HTTPS e backups.
 - [ ] Revisar credenciais, dependências, privacidade e autorizações.
