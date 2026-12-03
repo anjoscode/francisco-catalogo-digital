@@ -11,7 +11,7 @@ import './AdminPage.css';
 
 const orderLabels = { pendente: 'Pendente', preparando: 'Em preparo', confirmado: 'Confirmado', saiu_entrega: 'Pronto para retirada', entregue: 'Retirado', cancelado: 'Cancelado' };
 const paymentLabels = { pix: 'PIX', card: 'Cartão na retirada', cash: 'Dinheiro na retirada' };
-const volumePattern = /\b(\d+(?:[.,]\d+)?)\s*(ml|g)\b/i;
+const volumePattern = /\b(\d+(?:[.,]\d+)?)\s*(ml|kg|g|l)\b/i;
 const productVolume = (name) => { const m = name.match(volumePattern); return m ? m[1] + ' ' + m[2].toLowerCase() : ''; };
 const normalizeSearch = (value) => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 const timestamp = (value) => Date.parse(value) || 0;
@@ -770,7 +770,7 @@ function AdminPage({
                   Exibindo {filteredProducts.length} de {products.length} itens
                 </span>
                 <label>Volume <select value={volumeFilter} onChange={e => setVolumeFilter(e.target.value)}><option value="">Todos</option>{availableVolumes.map(v => <option key={v}>{v}</option>)}</select></label>
-                <label>Disponibilidade <select value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas</option><option value="1">Disponíveis</option><option value="0">Indisponíveis</option></select></label>
+                <label>Situação no catálogo <select value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas</option><option value="1">Ativos</option><option value="0">Inativos</option></select></label>
               </div>
 
               {/* Tabela de Produtos */}
@@ -980,7 +980,7 @@ function AdminPage({
 
                   <div className="settings-field">
                     <label htmlFor="setting-whatsapp">
-                      WhatsApp Oficial para Recebimento de Pedidos
+                      WhatsApp do Revendedor
                     </label>
                     <input
                       id="setting-whatsapp"

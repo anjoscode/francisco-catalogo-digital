@@ -315,7 +315,7 @@ function ProductAssistantModal({
     // PASSO 2: PONTUAÇÃO (SCORE) DENTRO DO POOL ESTRITAMENTE VÁLIDO
     const scoredList = candidatePool.map((prod) => {
       let score = 10; // Base score para todos os elegíveis estritos
-      const fullText = [prod.name, prod.description, prod.category_name, prod.olfactory_family, prod.olfactory_character, prod.olfactory_description, ...(Array.isArray(prod.olfactory_notes) ? prod.olfactory_notes : [])].join(' ').toLowerCase();
+      const fullText = [prod.name, prod.catalog_description, prod.description, prod.category_name, prod.catalog_family, prod.olfactory_reference, prod.olfactory_family, prod.olfactory_character, prod.olfactory_description, ...(Array.isArray(prod.olfactory_notes) ? prod.olfactory_notes : [])].join(' ').toLowerCase();
 
       // Afinidade com o estilo escolhido dinamicamente
       styleKeywords.forEach((kw) => {

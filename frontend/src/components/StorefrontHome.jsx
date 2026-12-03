@@ -130,7 +130,7 @@ function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssi
             <h2>Atendimento</h2>
             {whatsappHref ? (
               <a className="francisco-contact" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                <StorefrontIcon name="message" /> Fale pelo WhatsApp
+                <StorefrontIcon name="message" /> WhatsApp do Revendedor
               </a>
             ) : <p>WhatsApp do revendedor ainda não configurado.</p>}
             <button type="button" onClick={onOpenAdmin}>Área administrativa</button>

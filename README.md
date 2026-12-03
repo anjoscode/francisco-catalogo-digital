@@ -88,7 +88,7 @@ Frontend React e backend Express publicados separadamente na Vercel, com persist
 - Alteração de quantidades.
 - Cálculo dos valores do pedido.
 - Persistência do carrinho no navegador.
-- Preenchimento de informações para atendimento e entrega.
+- Preenchimento de nome, forma de pagamento e observações para retirada na portaria.
 - Preparação de pedidos para envio pelo WhatsApp.
 
 A finalização prepara uma mensagem com os dados do pedido. O envio efetivo é confirmado pelo cliente no WhatsApp.
@@ -182,7 +182,7 @@ A experiência visual busca equilibrar estética, funcionalidade, acessibilidade
 | GitHub | Hospedagem do repositório |
 | Visual Studio Code | Ambiente de desenvolvimento |
 | Oxlint | Análise estática do frontend |
-| Nodemon | Reinicialização do backend durante o desenvolvimento |
+| Node.js --watch | Reinicialização do backend durante o desenvolvimento |
 
 ## Arquitetura
 
@@ -361,7 +361,7 @@ sequenceDiagram
 
 O diagrama representa o fluxo esperado quando a API e o banco estão operacionais.
 
-A aplicação também possui uma alternativa de preparação da mensagem diretamente pelo frontend. Nesse cenário, a abertura do WhatsApp não garante que o pedido tenha sido persistido no MySQL.
+O backend valida e registra o pedido antes de preparar o link. A abertura do WhatsApp não confirma o envio da mensagem, o pagamento nem a retirada.
 
 ## Instalação e execução
 
@@ -896,3 +896,12 @@ Desenvolvido com React, Node.js, Express e MySQL.
 2026
 
 </div>
+
+
+## Retirada e auditorias
+
+- Retirada na portaria do Condomínio Ipês, Av. Papa João Paulo, 5444, Vila Aeroporto. Confirme o horário pelo WhatsApp do Revendedor.
+- Estoque físico e encomendas não foram implementados: aguardam definição comercial. Ativo/inativo é uma situação de publicação, não uma quantidade em estoque.
+- Os novos produtos em `database/pending/` não devem ser publicados antes da aprovação de preço, fotografia e disponibilidade pelo revendedor.
+- As auditorias responsiva e Lighthouse utilizam um servidor local isolado (`scripts/servidor-auditoria.cjs`) com dados de teste, sem pedidos ou conexão com a base comercial. As pontuações não representam produção.
+- A auditoria de dependências e a validação do build são executadas no GitHub Actions. Antes da publicação comercial, valide as credenciais e a configuração do contato, além do plano de hospedagem.

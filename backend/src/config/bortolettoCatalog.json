@@ -799,7 +799,8 @@
     "referenceTable": {
       "family": "Aromático",
       "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
-      "edition": "Dezembro de 2024"
+      "edition": "Dezembro de 2024",
+      "reference": "Azzaro Pour Homme — Azzaro"
     }
   },
   {
@@ -824,7 +825,8 @@
     "referenceTable": {
       "family": "Aromático",
       "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
-      "edition": "Dezembro de 2024"
+      "edition": "Dezembro de 2024",
+      "reference": "Azzaro Pour Homme — Azzaro"
     }
   },
   {
@@ -2264,6 +2266,15 @@
       "reference": "CH Men — Carolina Herrera",
       "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
       "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Adocicado, amadeirado e couro",
+      "notes": [
+        "Baunilha",
+        "Madeiras",
+        "Couro"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
     }
   },
   {
@@ -2282,6 +2293,15 @@
       "reference": "CH Men — Carolina Herrera",
       "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
       "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Adocicado, amadeirado e couro",
+      "notes": [
+        "Baunilha",
+        "Madeiras",
+        "Couro"
+      ],
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
     }
   },
   {
@@ -2322,7 +2342,8 @@
     "referenceTable": {
       "family": "Oriental",
       "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
-      "edition": "Dezembro de 2024"
+      "edition": "Dezembro de 2024",
+      "reference": "Hugo Boss (conforme tabela Bortoletto)"
     },
     "olfactory": {
       "character": "Amadeirado e especiado",
@@ -2332,7 +2353,7 @@
         "Madeiras"
       ],
       "description": "A maçã e a canela acrescentam um toque frutado e especiado à base de madeiras.",
-      "source": "https://atlanticanatural.shop/produto/fragr-ncia-the-boss/"
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
     }
   },
   {
@@ -2349,7 +2370,8 @@
     "referenceTable": {
       "family": "Oriental",
       "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
-      "edition": "Dezembro de 2024"
+      "edition": "Dezembro de 2024",
+      "reference": "Hugo Boss (conforme tabela Bortoletto)"
     },
     "olfactory": {
       "character": "Amadeirado e especiado",
@@ -2359,7 +2381,7 @@
         "Madeiras"
       ],
       "description": "A maçã e a canela acrescentam um toque frutado e especiado à base de madeiras.",
-      "source": "https://atlanticanatural.shop/produto/fragr-ncia-the-boss/"
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
     }
   },
   {
@@ -2585,7 +2607,7 @@
         "Tabaco"
       ],
       "description": "A presença de notas verdes e de pinho contrasta com nuances de couro e tabaco.",
-      "source": "https://atlanticanatural.shop/produto/fragr-ncia-zeus/"
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
     }
   },
   {
@@ -2613,7 +2635,7 @@
         "Tabaco"
       ],
       "description": "A presença de notas verdes e de pinho contrasta com nuances de couro e tabaco.",
-      "source": "https://atlanticanatural.shop/produto/fragr-ncia-zeus/"
+      "source": "https://atlanticanatural.shop/nicho/perfumaria/"
     }
   }
 ]

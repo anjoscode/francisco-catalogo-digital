@@ -32,6 +32,7 @@ jobs:
           git diff -- package.json package-lock.json
           git diff -- package.json package-lock.json > audit-fix.patch
           npm ci --ignore-scripts
+          git restore -- package.json package-lock.json
           npm audit --audit-level=moderate
       - uses: actions/upload-artifact@v4
         if: always()

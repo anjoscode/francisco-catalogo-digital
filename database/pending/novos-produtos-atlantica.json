@@ -13,14 +13,18 @@
       "image_visually_verified": true,
       "reference_price": 153.78,
       "reference_price_source": "https://atlanticanaturalbr.com.br/",
-      "price_status": "Referência online localizada; confirmar preço comercial"
+      "price_status": "Referência online localizada; confirmar preço comercial",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Kit Reconstrutor Capilar",
       "category": "cuidados-pessoais",
       "description": "Kit de tratamento capilar ozonizado composto por shampoo reconstrutor de 250 ml, condicionador reconstrutor de 250 ml e máscara capilar reconstrutora de 250 g.",
       "price": 128,
-      "image": "kit-reconstrutor.webp"
+      "image": "kit-reconstrutor.webp",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Gel de Massagem Extra Forte Ozonizado (120 g)",
@@ -30,7 +34,9 @@
       "image": "gel-massagem-extra-forte.webp",
       "product_source": "https://loja.atlanticanatural.com.br/produtos/gel-extra-forte-massagem",
       "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/7378af5c-7596-4183-b9f9-c62ba65f6ae1.jpg",
-      "image_visually_verified": true
+      "image_visually_verified": true,
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Ampola Crono Power – Nutrição (10 ml)",
@@ -38,7 +44,9 @@
       "description": "Ampola de tratamento capilar Crono Power, versão Nutrição, com 10 ml. Consulte as orientações de uso no rótulo.",
       "price": 33.98,
       "image": "cronopower-nutricao.webp",
-      "price_source": "https://atlanticanaturalbr.com.br/shop/"
+      "price_source": "https://atlanticanaturalbr.com.br/shop/",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Ampola Crono Power – Reconstrução (10 ml)",
@@ -46,7 +54,9 @@
       "description": "Ampola de tratamento capilar Crono Power, versão Reconstrução, com 10 ml. Consulte as orientações de uso no rótulo.",
       "price": 33.98,
       "image": "cronopower-reconstrucao.webp",
-      "price_source": "https://atlanticanaturalbr.com.br/shop/"
+      "price_source": "https://atlanticanaturalbr.com.br/shop/",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Aloe Vita (1 litro)",
@@ -54,7 +64,9 @@
       "description": "Suplemento de vitamina C sabor aloe vera, em embalagem de 1 litro. Consulte a composição e as instruções de consumo no rótulo.",
       "price": 170,
       "image": "aloe-vita.webp",
-      "price_source": "https://atlanticanaturalbr.com.br/shop/"
+      "price_source": "https://atlanticanaturalbr.com.br/shop/",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Amargo (100 ml)",
@@ -65,7 +77,9 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "product_source": "https://loja.atlanticanatural.com.br/visualizar/355",
       "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/581569c0-3fa3-4862-a036-88a6f9c7c9cd.png",
-      "image_visually_verified": false
+      "image_visually_verified": false,
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Vitamina A – abacaxi com hortelã (30 ml)",
@@ -76,7 +90,9 @@
       "price_status": "Referência online localizada; confirmar preço comercial",
       "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
       "reference_price": 119.98,
-      "reference_price_source": "https://atlanticanaturalbr.com.br/product/vitamina-a-gotas/"
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/vitamina-a-gotas/",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Cromo CTRL – morango silvestre (30 ml)",
@@ -87,7 +103,9 @@
       "price_status": "Referência online localizada; confirmar preço comercial",
       "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
       "reference_price": 69.98,
-      "reference_price_source": "https://atlanticanaturalbr.com.br/product/spray-cromo/"
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/spray-cromo/",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Picolinato de Cromo (60 cápsulas)",
@@ -98,7 +116,10 @@
       "price_status": "Referência online localizada; confirmar preço comercial",
       "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
       "reference_price": 119.98,
-      "reference_price_source": "https://atlanticanaturalbr.com.br/product/picolinato-de-cromo/"
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/picolinato-de-cromo/",
+      "approved": false,
+      "price_confirmed": false,
+      "product_source": "https://loja.atlanticanatural.com.br/produtos/picolinato-de-cromo"
     },
     {
       "name": "Moro Treiny (60 cápsulas)",
@@ -109,7 +130,9 @@
       "price_status": "Referência online localizada; confirmar preço comercial",
       "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
       "reference_price": 153.98,
-      "reference_price_source": "https://atlanticanaturalbr.com.br/product/moro-treiny/"
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/moro-treiny/",
+      "approved": false,
+      "price_confirmed": false
     },
     {
       "name": "Like O3 Clean Foam – Espuma de Limpeza Ozonizada (150 ml)",
@@ -120,7 +143,9 @@
       "price_status": "Confirmar equivalência da embalagem e preço comercial",
       "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
       "reference_price": 142.98,
-      "reference_price_source": "https://atlanticanaturalbr.com.br/product/mousse-facial-ozonizado/"
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/mousse-facial-ozonizado/",
+      "approved": false,
+      "price_confirmed": false
     }
   ]
 }

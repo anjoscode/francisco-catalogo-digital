@@ -24,8 +24,8 @@ export const normalizeWhatsapp = (number) => (number ? String(number).replace(/\
  */
 export const buildWhatsappLink = (number, message = '') => {
   const phone = normalizeWhatsapp(number);
-  if (!phone) return null;
-  return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
+  if (!/^\d{10,15}$/.test(phone)) return null;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 };
 
 /**
@@ -33,7 +33,7 @@ export const buildWhatsappLink = (number, message = '') => {
  * tem prioridade sobre o valor padrão do ambiente.
  */
 export const resolveWhatsappNumber = (storeSettings) =>
-  normalizeWhatsapp(storeSettings?.whatsapp_number) || normalizeWhatsapp(DEFAULT_WHATSAPP_NUMBER);
+  [storeSettings?.whatsapp_number, DEFAULT_WHATSAPP_NUMBER].map(normalizeWhatsapp).find(phone => /^\d{10,15}$/.test(phone)) || '';
 
 /** Remove acentos e normaliza para comparação segura de nomes. */
 const normalizeName = (name) =>

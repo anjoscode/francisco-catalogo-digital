@@ -1,27 +1,28 @@
 import { useEffect, useState } from 'react';
 
 export default function ProductReviews({ productId, apiBase, token, currentUser, customerAccountsEnabled = false, onLogin }) {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
+  const [result, setResult] = useState(null);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
   const [revision, setRevision] = useState(0);
   const url = apiBase + '/reviews/products/' + encodeURIComponent(productId);
+  const requestKey = `${url}:${revision}`;
+  const data = result?.key === requestKey ? result.data : null;
+  const error = result?.key === requestKey ? result.error : '';
   useEffect(() => {
     const controller = new AbortController();
-    setData(null);
-    setError('');
     fetch(url, { signal: controller.signal }).then(async response => {
       if (!response.ok) throw new Error('Avaliações temporariamente indisponíveis.');
       const result = await response.json();
-      if (!controller.signal.aborted) setData(result);
+      if (!Array.isArray(result.reviews)) throw new Error('Resposta inválida da API.');
+      if (!controller.signal.aborted) setResult({key:requestKey,data:result,error:''});
     }).catch(err => {
-      if (!controller.signal.aborted) setError(err.message === 'Failed to fetch' ? 'Avaliações temporariamente indisponíveis.' : err.message);
+      if (!controller.signal.aborted) setResult({key:requestKey,data:null,error:err.message === 'Failed to fetch' ? 'Avaliações temporariamente indisponíveis.' : err.message});
     });
     return () => controller.abort();
-  }, [url, revision]);
+  }, [url, requestKey]);
 
   async function submit(event) {
     event.preventDefault();

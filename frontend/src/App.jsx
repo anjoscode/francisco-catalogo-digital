@@ -132,14 +132,6 @@ function App() {
   }, []);
 
   const [customerAccountsEnabled, setCustomerAccountsEnabled] = useState(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${API_BASE_URL}/features`, { signal: controller.signal })
-      .then(response => response.ok ? response.json() : null)
-      .then(data => { if (!controller.signal.aborted) setCustomerAccountsEnabled(data?.customerAccounts === true); })
-      .catch(() => { if (!controller.signal.aborted) setCustomerAccountsEnabled(false); });
-    return () => controller.abort();
-  }, []);
   // ── Estados de Autenticação ────────────────────────────────────────────
   const [currentUser, setCurrentUser] = useState(() => {
     try {
@@ -171,8 +163,23 @@ function App() {
   }, [clearAuthSession]);
 
   useEffect(() => {
-    if (customerAccountsEnabled === false && currentUser?.role === 'client') clearAuthSession();
-  }, [customerAccountsEnabled, currentUser, clearAuthSession]);
+    const controller = new AbortController();
+    const apply = enabled => {
+      if (controller.signal.aborted) return;
+      setCustomerAccountsEnabled(enabled);
+      if (!enabled) {
+        try {
+          const saved = JSON.parse(localStorage.getItem('francisco_auth_user') || 'null');
+          if (saved?.role === 'client') clearAuthSession();
+        } catch { /* dados locais inválidos não autorizam uma sessão */ }
+      }
+    };
+    fetch(`${API_BASE_URL}/features`, {signal:controller.signal})
+      .then(response => response.ok ? response.json() : null)
+      .then(data => apply(data?.customerAccounts === true))
+      .catch(() => apply(false));
+    return () => controller.abort();
+  }, [clearAuthSession]);
 
   const adminSession = useAdminSession(API_BASE_URL, currentUser, authToken, rejectAdminSession);
 
@@ -322,6 +329,7 @@ function App() {
 
   /* ── Handler de Sucesso na Autenticação ────────────────────────────────── */
   const handleAuthSuccess = (user, token) => {
+    if (user?.role === 'client' && customerAccountsEnabled !== true) { clearAuthSession(); return; }
     setAdminSessionNotice('');
     setCurrentUser(user);
     setAuthToken(token);

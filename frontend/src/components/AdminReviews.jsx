@@ -4,41 +4,39 @@ const labels = { pending: 'Pendentes', approved: 'Aprovadas', rejected: 'Rejeita
 
 export default function AdminReviews({ apiBase, adminFetch }) {
   const [status, setStatus] = useState('pending');
-  const [reviews, setReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [result, setResult] = useState(null);
+  const [actionError, setActionError] = useState('');
   const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
   const [revision, setRevision] = useState(0);
   const endpoint = apiBase + '/reviews/moderation';
 
+  const requestKey = `${endpoint}:${status}:${revision}`;
+  const loading = result?.key !== requestKey || result?.fetcher !== adminFetch;
+  const reviews = loading ? [] : result.rows;
+  const error = actionError || (!loading ? result.error : '');
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError('');
-    setReviews([]);
     async function load() {
       try {
         const res = await adminFetch(endpoint + '?status=' + status, { signal: controller.signal });
         if (!res.ok) throw new Error('Não foi possível carregar avaliações. Verifique a conexão e a migração do MySQL.');
         const rows = await res.json();
         if (!Array.isArray(rows)) throw new Error('Resposta inválida da API.');
-        if (!controller.signal.aborted) setReviews(rows);
+        if (!controller.signal.aborted) setResult({key:requestKey,fetcher:adminFetch,rows,error:''});
       } catch (err) {
-        if (!controller.signal.aborted) setError(err.message);
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted) setResult({key:requestKey,fetcher:adminFetch,rows:[],error:err.message});
       }
     }
     load();
     return () => controller.abort();
-  }, [endpoint, status, revision, adminFetch]);
+  }, [endpoint, status, requestKey, adminFetch]);
 
   async function moderate(id, nextStatus) {
     if (saving) return;
     setSaving(true);
     setNotice('');
-    setError('');
+    setActionError('');
     try {
       const res = await adminFetch(endpoint + '/' + encodeURIComponent(id), {
         method: 'PATCH',
@@ -46,11 +44,10 @@ export default function AdminReviews({ apiBase, adminFetch }) {
         body: JSON.stringify({ status: nextStatus })
       });
       if (!res.ok) throw new Error('Não foi possível atualizar a avaliação.');
-      setReviews(rows => rows.filter(row => row.id !== id));
       setNotice(nextStatus === 'approved' ? 'Avaliação aprovada.' : 'Avaliação rejeitada.');
       setRevision(n => n + 1);
     } catch (err) {
-      setError(err.message);
+      setActionError(err.message);
     } finally { setSaving(false); }
   }
 
@@ -58,10 +55,10 @@ export default function AdminReviews({ apiBase, adminFetch }) {
     <h1>Avaliações dos clientes</h1>
     <p>Analise comentários e notas antes de publicá-los no catálogo.</p>
     <div className="admin-review-toolbar">
-      <label>Filtrar por situação <select value={status} disabled={saving} onChange={event => { setStatus(event.target.value); setNotice(''); }}>
+      <label>Filtrar por situação <select value={status} disabled={saving} onChange={event => { setStatus(event.target.value); setNotice(''); setActionError(''); }}>
         {Object.entries(labels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
       </select></label>
-      <button type="button" disabled={loading || saving} onClick={() => setRevision(n => n + 1)}>Atualizar</button>
+      <button type="button" disabled={loading || saving} onClick={() => { setActionError(''); setRevision(n => n + 1); }}>Atualizar</button>
     </div>
     {error && <p className="admin-error-box" role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}

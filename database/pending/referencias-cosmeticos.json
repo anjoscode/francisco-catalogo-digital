@@ -12,20 +12,27 @@
         "confirmação de disponibilidade",
         "preço da revenda",
         "fotografia original"
-      ]
+      ],
+      "price_confirmed": false,
+      "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/4d4d8273-8817-48c2-8bc2-cb14b507cb08.jpg",
+      "image_visually_verified": false
     },
     {
-      "name": "Hidratante Encantada",
+      "name": "Hidratante Encantada (250 ml)",
       "category": "oleos-hidratantes",
       "product_source": "https://loja.atlanticanatural.com.br/produtos/hidratante-encantada",
       "price": null,
-      "image": null,
+      "image": "hidratante-encantada.webp",
       "approved": false,
       "requires": [
         "confirmação de disponibilidade",
         "preço da revenda",
         "fotografia original"
-      ]
+      ],
+      "price_confirmed": false,
+      "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/909301aa-b824-471e-af5d-3ae7b02b2a96.png",
+      "image_visually_verified": true,
+      "description": "Hidratante corporal Encantada, com fórmula ozonizada conforme o rótulo. Frasco de 250 ml. Consulte as instruções de aplicação."
     },
     {
       "name": "Aloe Vera 98% Hidratante 200g",
@@ -38,20 +45,27 @@
         "confirmação de disponibilidade",
         "preço da revenda",
         "fotografia original"
-      ]
+      ],
+      "price_confirmed": false,
+      "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/2ac23f5d-ebda-42da-a48c-3fef8b57fe71.jpg",
+      "image_visually_verified": false
     },
     {
-      "name": "Esfoliante Corporal",
+      "name": "Esfoliante Corporal (250 g)",
       "category": "cuidados-pessoais",
       "product_source": "https://loja.atlanticanatural.com.br/produtos/esfoliante-corporal",
       "price": null,
-      "image": null,
+      "image": "esfoliante-corporal.webp",
       "approved": false,
       "requires": [
         "confirmação de disponibilidade",
         "preço da revenda",
         "fotografia original"
-      ]
+      ],
+      "price_confirmed": false,
+      "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/6e4b77a4-d9cb-4c5b-b06a-56170b359053.jpg",
+      "image_visually_verified": true,
+      "description": "Esfoliante corporal ozonizado de 250 g, com ginseng e cafeína informados no rótulo. Siga as orientações de uso da embalagem."
     }
   ]
 }
