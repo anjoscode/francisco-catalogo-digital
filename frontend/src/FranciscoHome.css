@@ -76,8 +76,9 @@
 
 .francisco-wordmark-name {
   max-width: 100%;
-  overflow-wrap: anywhere;
-  font: 400 clamp(1.16rem, 3.1vw, 2.2rem)/1.06 var(--francisco-title);
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font: 400 clamp(1.05rem, 2.1vw, 1.85rem)/1.06 var(--francisco-title);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -822,3 +823,22 @@
 .francisco-home .francisco-editorial-tile .francisco-category-artwork img {position:static;inset:auto;width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain;z-index:auto;mix-blend-mode:multiply;}
 .francisco-home .francisco-editorial-tile .francisco-category-artwork svg {color:#345442;}
 @media(max-width:700px){.francisco-home .francisco-campaign,.francisco-home .campaign-wellness {grid-template-columns:minmax(0,1fr);min-height:0;}.francisco-home .campaign-wellness .francisco-campaign-copy,.francisco-home .campaign-wellness .francisco-campaign-scene {grid-column:auto;grid-row:auto;}.francisco-home .francisco-campaign-scene {min-height:210px;padding:2rem 1rem 1.5rem;}.francisco-home .francisco-campaign-product {max-width:120px;}.francisco-home .francisco-campaign-copy {padding:1.5rem;}}
+
+/* Acabamento da marca, navegação compacta e paridade entre temas. */
+.francisco-home .store-brand .francisco-wordmark {max-width:100%;min-width:0;}
+.francisco-home .store-brand .francisco-wordmark-name {font-size:clamp(1.15rem,2vw,1.75rem);letter-spacing:.085em;white-space:nowrap;}
+.francisco-home .store-brand .francisco-wordmark-tagline {font-size:clamp(.48rem,.7vw,.61rem);letter-spacing:.14em;white-space:nowrap;}
+.francisco-home .francisco-mega {position:relative;}
+.francisco-home .francisco-mega-panel {inset-inline:0 auto;width:min(300px,calc(100vw - 2rem));grid-template-columns:minmax(0,1fr);gap:.55rem;padding:1rem 1.15rem;max-height:min(65vh,520px);border-radius:0 0 .3rem .3rem;}
+.francisco-home .francisco-mega-panel section+section {border-top:1px solid var(--store-line);padding-top:.65rem;}
+.francisco-home .francisco-mega-panel h3 {margin-bottom:.2rem;font-size:.7rem;}
+.francisco-home .store-nav .francisco-mega-panel button {width:100%;min-height:38px;padding:.45rem 0;white-space:normal;line-height:1.35;}
+.francisco-home .category-chevron {width:.42rem;height:.42rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);}
+.francisco-home .francisco-mega-trigger[aria-expanded=true] .category-chevron {transform:rotate(225deg);}
+.francisco-home[data-theme=dark] {--store-paper:#111e18;--store-surface:#1b2c23;--store-ink:#f6eee0;--store-muted:#c2cbbd;--store-line:#405447;--store-green:#345442;--store-photo:#eae5db;--francisco-header:#10271d;--francisco-footer:#20352a;}
+.francisco-home[data-theme=dark] .catalog-masthead {background:linear-gradient(90deg,#20352a 48%,#20352a90 75%,#20352a35),#20352a url('/images/francisco-botanical-hero.jpg') right 20% / auto 190% no-repeat;}
+.francisco-home[data-theme=dark] .store-card-photo {background:var(--store-photo);}
+.francisco-home[data-theme=dark] .store-card-photo img {mix-blend-mode:multiply;}
+.francisco-home[data-theme=dark] .store-search {background:#20352a;border-color:var(--store-line);}
+.francisco-home[data-theme=dark] .store-search input::placeholder {color:var(--store-muted)!important;}
+@media(max-width:640px){.francisco-home .francisco-mega-panel {left:50%;right:auto;transform:translateX(-50%);animation:none;}}
