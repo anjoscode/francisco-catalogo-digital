@@ -6,10 +6,15 @@ const manifest = require('../../database/pending/novos-produtos-atlantica.json')
 const { normalizeName } = require('../src/config/bortolettoCatalog');
 const imagesDir = path.resolve(__dirname, '../../frontend/public/images');
 const apply = process.argv.includes('--apply');
+const selected = process.argv.filter(arg => arg.startsWith('--only=')).map(arg => arg.slice('--only='.length));
 
 async function main() {
-  const products = manifest.products;
-  if (!Array.isArray(products) || !products.length) throw new Error('Manifesto vazio.');
+  if (!Array.isArray(manifest.products) || !manifest.products.length) throw new Error('Manifesto vazio.');
+  for (const image of selected) {
+    if (manifest.products.filter(p => p.image === image).length !== 1) throw new Error('Seleção ausente ou ambígua: ' + image);
+  }
+  const products = selected.length ? manifest.products.filter(p => selected.includes(p.image)) : manifest.products;
+  if (selected.length) console.log('Importação seletiva: ' + products.length + ' de ' + manifest.products.length + ' cadastros.');
   const keys = new Set();
   const problems = [];
   for (const product of products) {
