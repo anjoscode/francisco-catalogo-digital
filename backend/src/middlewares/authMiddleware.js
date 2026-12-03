@@ -32,6 +32,7 @@ function verifyToken(req, res, next) {
         !Number.isFinite(decoded.exp)) {
       return res.status(401).json({ erro: 'Sessão inválida. Faça login novamente.' });
     }
+    if (decoded.role === 'client' && process.env.ENABLE_CUSTOMER_ACCOUNTS !== 'true') return res.status(403).json({ erro: 'Contas de clientes temporariamente desativadas.' });
     req.user = decoded;
     return next();
   } catch (err) {
