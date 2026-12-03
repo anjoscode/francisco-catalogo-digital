@@ -948,3 +948,34 @@
   .francisco-home .francisco-hero-stage {height:clamp(160px,52vw,260px); background-color:#e9e0d0; mask-image:none;}
   .francisco-home .francisco-hero-stage img {inset:0; margin:auto; width: min(78%, 280px); height:90%; max-width:100%; object-fit:contain; mix-blend-mode:multiply;}
 }
+
+/* Acabamento mobile compartilhado: Home, vitrine e detalhes. */
+@media (max-width:700px) {
+  .francisco-home .francisco-hero-inner {padding-block:1.5rem;}
+  .francisco-home .francisco-hero h1 {font-size:clamp(2rem,8vw,3rem);line-height:1.08;}
+  .francisco-home .francisco-hero-actions {display:grid;gap:.6rem;max-width:100%;}
+  .francisco-home .francisco-hero-actions button {width:100%;min-height:46px;justify-content:center;white-space:normal;}
+  .francisco-home .francisco-hero-stage {background:#e9e0d0;isolation:isolate;}
+  .francisco-home .francisco-hero-stage img {mix-blend-mode:multiply;}
+  .francisco-home .store-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+  .francisco-home .store-card {min-width:0;display:flex;flex-direction:column;overflow:hidden;}
+  .francisco-home .store-card-photo {display:grid;place-items:center;aspect-ratio:1;min-height:0;height:auto;width:100%;padding:.5rem;background:#f5f1e8;isolation:isolate;}
+  .francisco-home .store-card-photo img {display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;mix-blend-mode:multiply;}
+  .francisco-home .store-card-content {display:flex;flex:1;flex-direction:column;min-width:0;padding:.65rem;gap:.4rem;}
+  .francisco-home .store-card h3 {font-size:.9rem;line-height:1.35;overflow-wrap:anywhere;}
+  .francisco-home .store-card-actions {margin-top:auto;display:grid;gap:.45rem;}
+  .francisco-home .store-card-price {font-size:1rem;}
+  .francisco-home .store-card-actions .store-primary {min-height:44px;padding:.45rem .3rem;font-size:.78rem;white-space:normal;}
+  .francisco-home .quickview-overlay {position:fixed;inset:0;z-index:1000;padding:8px;align-items:center;justify-content:center;}
+  .francisco-home .quickview-modal {width:100%;max-width:100%;max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;border-radius:.75rem;}
+  .francisco-home .quickview-grid {padding:3.4rem 1rem 1rem;gap:1rem;grid-template-columns:minmax(0,1fr);}
+  .francisco-home .quickview-image-col,.francisco-home .quickview-info-col {min-width:0;}
+  .francisco-home .quickview-image-frame {width:100%;height:clamp(180px,60vw,300px);max-height:300px;aspect-ratio:auto;background:#f5f1e8;overflow:hidden;isolation:isolate;}
+  .francisco-home .quickview-image-frame:not(.quickview-image-zoom) .quickview-img {width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
+  .francisco-home .quickview-gallery {display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;}
+  .francisco-home .quickview-gallery button {min-height:44px;min-width:44px;}
+  .francisco-home .quickview-title {font-size:1.65rem;line-height:1.2;}
+  .francisco-home .quickview-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;}
+  .francisco-home .btn-quickview-add {width:100%;min-height:48px;white-space:normal;}
+  .francisco-home .product-reviews {padding:1rem;min-width:0;}
+}
