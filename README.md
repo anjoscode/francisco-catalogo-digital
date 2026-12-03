@@ -1,9 +1,9 @@
 
 <div align="center">
 
-# Catálogo Digital do Francisco
+# FRANCISCO
 
-### FRANCISCO - Produtos & Bem-Estar
+### Produtos & Bem-Estar
 
 **Catálogo digital de produtos da Atlântica Natural**
 
@@ -16,8 +16,10 @@ Uma experiência digital que conecta perfumaria, cuidados pessoais e bem-estar, 
 ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-C8AA73?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Demonstra%C3%A7%C3%A3o%20online-17382C?style=flat-square)
 ![Projeto](https://img.shields.io/badge/Projeto-Acadêmico-17382C?style=flat-square)
+
+[**Acessar o catálogo**](https://francisco-catalogo-digital.vercel.app) · [Painel administrativo](https://francisco-catalogo-digital.vercel.app/admin) · [Status da API](https://francisco-catalogo-digital-q4g7.vercel.app/api/status)
 
 [Sobre](#sobre-o-projeto) •
 [Funcionalidades](#funcionalidades) •
@@ -33,13 +35,25 @@ Uma experiência digital que conecta perfumaria, cuidados pessoais e bem-estar, 
 
 ## Sobre o projeto
 
-O **FRANCISCO - Produtos & Bem-Estar** é uma aplicação web full-stack desenvolvida para facilitar a divulgação e comercialização de perfumes, produtos de cuidados pessoais e bem-estar da Atlântica Natural.
+O **FRANCISCO — Produtos & Bem-Estar** é uma aplicação web full-stack desenvolvida para facilitar a divulgação e comercialização de perfumes, produtos de cuidados pessoais e bem-estar da Atlântica Natural.
 
 O projeto surgiu de uma necessidade real: oferecer uma solução digital para auxiliar um revendedor na apresentação de seus produtos, no atendimento aos clientes e na organização dos pedidos.
 
 A plataforma reúne um catálogo digital, ferramentas de pesquisa, carrinho de compras, integração com o WhatsApp e uma área administrativa para gerenciamento da loja.
 
 Além de sua finalidade comercial, o projeto foi desenvolvido como trabalho individual do 3º ano A do Ensino Médio integrado ao curso técnico em Desenvolvimento de Sistemas da E. E. Prefeito Antônio Prátici, aplicando conhecimentos de programação, desenvolvimento web, banco de dados, engenharia de software e experiência do usuário.
+
+## Demonstração online
+
+| Ambiente | Endereço |
+|---|---|
+| Catálogo | [Abrir FRANCISCO](https://francisco-catalogo-digital.vercel.app) |
+| Administração | [Painel administrativo](https://francisco-catalogo-digital.vercel.app/admin) |
+| API REST | [Status da API](https://francisco-catalogo-digital-q4g7.vercel.app/api/status) |
+
+Frontend React e backend Express publicados separadamente na Vercel, com persistência em TiDB Cloud (compatível com MySQL). A versão de demonstração utiliza a branch `melhorias-catalogo-digital`.
+
+**Verificação em 03/12/2026:** API ativa, 153 produtos, 6 categorias, consulta de avaliações e configurações da loja respondendo com HTTP 200; moderação sem token rejeitada com HTTP 401. Os fluxos completos no navegador ainda estão em validação.
 
 ## Objetivos
 
@@ -61,7 +75,10 @@ Além de sua finalidade comercial, o projeto foi desenvolvido como trabalho indi
 - Exibição de fotografias, descrições e preços.
 - Visualização de detalhes dos produtos.
 - Seleção de produtos em destaque.
-- Assistente de recomendação de produtos.
+- Consultoria de produtos e agrupamento de fragrâncias por volume.
+- Favoritos, filtros por características aromáticas e carregamento progressivo.
+- Avaliações de clientes sujeitas à moderação.
+- Atalhos de navegação móvel.
 - Interface responsiva.
 - Alternância entre temas claro e escuro.
 
@@ -95,7 +112,7 @@ A finalização prepara uma mensagem com os dados do pedido. O envio efetivo é 
 - Configurações gerais da loja.
 - Configuração do número de atendimento pelo WhatsApp.
 
-O painel administrativo encontra-se em evolução, incluindo melhorias de usabilidade e reforço das regras de autorização.
+O painel inclui gráficos de pedidos e disponibilidade, além de moderação de avaliações. Os fluxos administrativos completos ainda estão em validação.
 
 ## Categorias de produtos
 
@@ -158,7 +175,9 @@ A experiência visual busca equilibrar estética, funcionalidade, acessibilidade
 
 | Tecnologia | Finalidade |
 |---|---|
-| MySQL | Persistência relacional |
+| MySQL / TiDB Cloud | Persistência relacional local e na nuvem |
+| Vercel | Hospedagem do frontend e da API |
+| GitHub Actions | Validação automatizada |
 | Git | Controle de versão |
 | GitHub | Hospedagem do repositório |
 | Visual Studio Code | Ambiente de desenvolvimento |
@@ -359,7 +378,7 @@ Antes de executar o projeto, instale:
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/anjoscode/francisco-catalogo-digital.git
+git clone -b melhorias-catalogo-digital https://github.com/anjoscode/francisco-catalogo-digital.git
 
 cd francisco-catalogo-digital
 ```
@@ -370,7 +389,7 @@ Entre no diretório do backend:
 
 ```bash
 cd backend
-npm install
+npm ci
 ```
 
 Crie um arquivo `.env` utilizando o arquivo `.env.example` como referência.
@@ -463,7 +482,7 @@ Abra um segundo terminal na raiz do projeto:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -499,14 +518,18 @@ Caso a porta esteja ocupada, consulte o endereço informado pelo Vite no termina
 | `JWT_SECRET` | Segredo utilizado na autenticação |
 | `STORE_NAME` | Nome da loja |
 | `WHATSAPP_NUMBER` | Número de atendimento |
+| `DB_SSL` | Ativa TLS verificado para conexão remota |
+| `DB_SSL_CA` | Certificado CA opcional |
+| `CORS_ORIGINS` | Origens autorizadas, separadas por vírgula |
 
 ### Frontend
 
-O frontend possui suporte à variável `VITE_WHATSAPP_NUMBER` como alternativa ao número configurado pela loja.
+O frontend usa `VITE_API_BASE_URL` para definir a URL da API. Sem essa variável, utiliza `/api`, encaminhado pelo proxy Vite no desenvolvimento. `VITE_WHATSAPP_NUMBER` é uma alternativa ao número configurado pela loja.
 
 Exemplo de configuração em `frontend/.env`:
 
 ```env
+VITE_API_BASE_URL=/api
 VITE_WHATSAPP_NUMBER=
 ```
 
@@ -567,7 +590,8 @@ GET /api/products?search=fortune
 | Método | Endpoint | Descrição |
 |---|---|---|
 | POST | `/orders` | Registra um pedido |
-| GET | `/orders` | Lista os pedidos |
+| GET | `/orders` | Lista os pedidos (administrador) |
+| GET | `/orders/:id/items` | Consulta itens do pedido (administrador) |
 | PATCH | `/orders/:id/status` | Atualiza a situação de um pedido |
 
 ### Configurações
@@ -577,7 +601,7 @@ GET /api/products?search=fortune
 | GET | `/admin/settings` | Consulta as configurações |
 | PUT | `/admin/settings` | Atualiza as configurações |
 
-> As operações administrativas devem ser restritas a usuários autorizados. O reforço da autorização dessas rotas faz parte das melhorias previstas antes da publicação.
+> As operações administrativas exigem autorização por JWT. A rejeição de acesso anônimo à moderação foi verificada; a cobertura completa das permissões permanece em validação.
 
 ### Avaliações de produtos
 
@@ -594,7 +618,7 @@ A inicialização segura já inclui a tabela `product_reviews`. Para instalaçõ
 
 A migração cria uma tabela adicional sem apagar registros existentes. Não execute novamente os scripts completos de inicialização para habilitar avaliações. O modo de contingência em memória não aceita avaliações, para evitar perda de registros.
 
-As avaliações ficam pendentes até aprovação administrativa. O sistema não apresenta avaliações fictícias nem comprova compra realizada. A integração com MySQL e o fluxo completo ainda devem ser validados antes da publicação.
+As avaliações ficam pendentes até aprovação administrativa. O sistema não apresenta avaliações fictícias nem comprova compra realizada. A consulta pública de avaliações já foi validada no TiDB Cloud; envio e moderação autenticados ainda precisam de teste completo.
 
 ## Integração com o WhatsApp
 
@@ -700,6 +724,19 @@ No celular conectado à mesma rede Wi-Fi, abra o endereço Network informado pel
 
 Em produção, configure VITE_API_BASE_URL ou encaminhe /api ao backend por um proxy reverso HTTPS. Configure as origens permitidas no backend. Reinicie o Vite depois de alterar a configuração.
 
+## Publicação na Vercel
+
+A hospedagem utiliza dois projetos vinculados ao mesmo repositório:
+
+| Projeto | Diretório raiz | Framework |
+|---|---|---|
+| `francisco-catalogo-digital` | `frontend` | Vite |
+| `francisco-catalogo-digital-q4g7` | `backend` | Express |
+
+Configure `VITE_API_BASE_URL` no frontend com a URL HTTPS da API seguida de `/api`. No backend, configure as variáveis do banco, JWT e origens permitidas. O TiDB utiliza conexão TLS com verificação de certificado. A API exige banco conectado na Vercel; não utiliza contingência em produção. O arquivo `frontend/vercel.json` permite acesso direto à rota administrativa.
+
+Mantenha credenciais apenas nas configurações privadas do ambiente. A demonstração acadêmica não equivale a uma operação comercial homologada; revise os termos do plano de hospedagem antes de uso comercial.
+
 ## Segurança e privacidade
 
 O projeto utiliza mecanismos de autenticação por JWT e hash de senhas com bcryptjs.
@@ -719,7 +756,7 @@ Antes da disponibilização pública, devem ser concluídas e validadas as segui
 - Adequação às obrigações aplicáveis da LGPD.
 
 > [!IMPORTANT]
-> A aplicação está em desenvolvimento. A existência de autenticação não garante, por si só, a segurança de todas as rotas. Não utilize o ambiente de demonstração para armazenar dados reais de clientes antes da validação das medidas de segurança.
+> A aplicação está publicada para demonstração acadêmica e permanece em validação. A existência de autenticação não garante, por si só, a segurança de todas as rotas. Não utilize o ambiente de demonstração para armazenar dados reais de clientes antes da validação das medidas de segurança.
 
 ## Testes e desempenho
 
@@ -775,8 +812,10 @@ Os itens marcados indicam implementação no código, não aprovação em testes
 - [ ] Testar pesquisa, filtros, favoritos, carregamento progressivo e detalhes no celular.
 - [ ] Testar consultoria com as variantes de 15 ml e 100 ml.
 - [ ] Verificar carrinho, quantidades, total e mensagem do pedido por WhatsApp.
-- [ ] Confirmar conexão MySQL e persistência após reiniciar o servidor.
-- [ ] Confirmar tabela de avaliações; aplicar migração aditiva somente se necessário, após backup; testar envio, aprovação e rejeição.
+- [x] Confirmar conexão MySQL na hospedagem e consulta de produtos e categorias.
+- [ ] Validar persistência de pedidos após reinicialização.
+- [x] Confirmar consulta pública de avaliações e bloqueio da moderação anônima.
+- [ ] Testar envio, aprovação e rejeição de avaliações autenticadas.
 - [ ] Verificar CRUD administrativo, gráficos e estados de erro com dados persistentes.
 - [ ] Registrar evidências de testes e limitações para apresentação acadêmica.
 
@@ -785,7 +824,8 @@ Os itens marcados indicam implementação no código, não aprovação em testes
 - [ ] Revisar imagens, ícones, contraste e responsividade dos dois temas.
 - [ ] Conferir embalagens e preços dos 12 cadastros candidatos em `database/pending/novos-produtos-atlantica.json` antes do cadastro.
 - [ ] Completar perfis olfativos somente com informações verificadas.
-- [ ] Configurar WhatsApp definitivo, URLs de produção, HTTPS e backups.
+- [x] Configurar URLs HTTPS de produção.
+- [ ] Configurar WhatsApp comercial definitivo e backups.
 - [ ] Revisar credenciais, dependências, privacidade e autorizações.
 - [ ] Executar auditorias de desempenho e acessibilidade.
 - [ ] Validar a versão comercial com o revendedor.
