@@ -29,6 +29,9 @@ Uma experiência digital que conecta perfumaria, cuidados pessoais e bem-estar, 
 
 </div>
 
+> [!IMPORTANT]
+> A versão atualizada para a entrega acadêmica está na branch [`melhorias-catalogo-digital`](https://github.com/anjoscode/francisco-catalogo-digital/tree/melhorias-catalogo-digital). Consulte o [README atualizado](https://github.com/anjoscode/francisco-catalogo-digital/blob/melhorias-catalogo-digital/README.md) e a [demonstração online](https://francisco-catalogo-digital.vercel.app). A documentação abaixo descreve a branch `main`, que ainda não foi consolidada com a versão mais recente.
+
 ---
 
 ## Sobre o projeto
