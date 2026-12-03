@@ -225,7 +225,7 @@ function AdminPage({
   const fallbackMode = /^Fallback/i.test(system?.modo_banco || '');
   const persistentMode = /^MySQL Ativo/i.test(system?.modo_banco || '');
   const chronologicalOrders = useMemo(() => [...orders].sort((a, b) => timestamp(b.created_at) - timestamp(a.created_at) || Number(b.id) - Number(a.id)), [orders]);
-  const periodEnd = new Date(lastLoaded || Date.now());
+  const periodEnd = new Date(lastLoaded || 0);
   periodEnd.setHours(23, 59, 59, 999);
   const periodStart = new Date(periodEnd);
   periodStart.setHours(0, 0, 0, 0);
@@ -235,7 +235,7 @@ function AdminPage({
   const pendingCount = periodOrders.filter(o => o.status === 'pendente').length;
   const metrics = [
     { icon: 'bag', label: 'Produtos cadastrados', value: products.length, note: 'No catálogo' },
-    { icon: 'tag', label: 'Produtos indisponíveis', value: products.length - activeCount, note: activeCount + ' disponíveis' },
+    { icon: 'tag', label: 'Produtos inativos', value: products.length - activeCount, note: activeCount + ' ativos no catálogo' },
     { icon: 'cart', label: 'Pedidos registrados', value: periodOrders.length, note: 'No período selecionado' },
     { icon: 'shield', label: 'Pedidos pendentes', value: pendingCount, note: 'Aguardando atendimento' },
   ];

@@ -137,7 +137,7 @@ async function createProduct(req, res) {
     const idCategoria = parseInt(category_id);
     const emDestaque = is_featured ? 1 : 0;
     const ativo = is_active !== undefined ? (is_active ? 1 : 0) : 1;
-    const foto = image_url || 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&auto=format&fit=crop';
+    const foto = image_url || '';
 
     if (!db.isUsingFallback()) {
       const sql = `

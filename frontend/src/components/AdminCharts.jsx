@@ -11,10 +11,11 @@ function ChartPanel({ title, data, types, initial, currency = false }) {
   const labelEvery = Math.max(1, Math.ceil(data.length / 12));
   const x = i => 38 + (width - 68) * (i + .5) / Math.max(1,data.length);
   const y = value => 140 - value / maximum * 110;
-  let offset = 0;
-  const segments = data.filter(row => row.value > 0).map((row,i) => {
-    const start = offset; offset += row.value / total * 100;
-    return palette[i % palette.length] + ' ' + start + '% ' + offset + '%';
+  const positiveRows = data.filter(row => row.value > 0);
+  const segments = positiveRows.map((row,i) => {
+    const start = positiveRows.slice(0,i).reduce((sum,item) => sum + item.value,0) / total * 100;
+    const end = start + row.value / total * 100;
+    return palette[i % palette.length] + ' ' + start + '% ' + end + '%';
   });
   const circular = kind === 'pie' || kind === 'donut';
   return <section className="admin-surface admin-chart-panel">
@@ -48,8 +49,8 @@ export default function AdminCharts({ dates, products, activeCount, orders, orde
   const shareTypes = [['donut','Rosca'],['pie','Pizza'],['bar','Barras']];
   return <div className="admin-analytics admin-analytics-refined">
     <ChartPanel title="Pedidos por data" data={dates.map(([label,value])=>({label,value}))} types={timeTypes} initial="bar"/>
-    <ChartPanel title="Produtos por disponibilidade" data={[{label:'Disponíveis',value:activeCount},{label:'Indisponíveis',value:products.length-activeCount}]} types={shareTypes} initial="donut"/>
+    <ChartPanel title="Produtos por situação no catálogo" data={[{label:'Ativos',value:activeCount},{label:'Inativos',value:products.length-activeCount}]} types={shareTypes} initial="donut"/>
     <ChartPanel title="Pedidos por situação" data={statusData} types={shareTypes} initial="pie"/>
-    <section className="admin-surface admin-delivered-summary"><h3>Valor dos pedidos entregues</h3><strong>{money(deliveredValue)}</strong><p>{delivered.length} pedidos entregues no período selecionado. Não representa confirmação de pagamento ou lucro.</p></section>
+    <section className="admin-surface admin-delivered-summary"><h3>Valor dos pedidos retirados</h3><strong>{money(deliveredValue)}</strong><p>{delivered.length} pedidos retirados no período selecionado. Não representa confirmação de pagamento ou lucro.</p></section>
   </div>;
 }

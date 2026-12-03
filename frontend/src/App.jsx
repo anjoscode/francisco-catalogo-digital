@@ -309,7 +309,7 @@ function App() {
 
   // Persiste carrinho no LocalStorage
   useEffect(() => {
-    localStorage.setItem('francisco_cart', JSON.stringify(cartItems));
+    try { localStorage.setItem('francisco_cart', JSON.stringify(cartItems)); } catch { /* armazenamento local indisponível */ }
   }, [cartItems]);
 
   useEffect(() => {
@@ -359,7 +359,7 @@ function App() {
     const term = normalizeSearch(searchTerm.trim());
     return allProducts.filter((product) => {
       const matchesCategory = selectedFilterKey === 'all' || selectedFilterKey === `cat-${product.category_id}`;
-      const matchesSearch = !term || [product.name, product.description, product.category_name, product.olfactory_family, product.olfactory_character, product.olfactory_description, ...(Array.isArray(product.olfactory_notes) ? product.olfactory_notes : [])]
+      const matchesSearch = !term || [product.name, product.catalog_description, product.description, product.category_name, product.catalog_family, product.olfactory_reference, product.olfactory_family, product.olfactory_character, product.olfactory_description, ...(Array.isArray(product.olfactory_notes) ? product.olfactory_notes : [])]
         .some((value) => normalizeSearch(value).includes(term));
       return matchesCategory && matchesSearch && (!favoritesOnly || favoriteIds.includes(String(product.id)));
     });

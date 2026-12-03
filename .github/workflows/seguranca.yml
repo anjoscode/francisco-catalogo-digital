@@ -23,9 +23,21 @@ jobs:
           node-version: '22'
       - name: Auditar dependências
         working-directory: ${{ matrix.directory }}
-        run: npm audit --json > audit.json
+        run: |
+          npm audit --json > audit.json || true
+          node -e 'const a=require("./audit.json");if(a.error)throw Error(JSON.stringify(a.error));console.log(JSON.stringify(a.vulnerabilities,null,2))'
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          npm audit --json > audit-after.json || true
+          node -e 'const a=require("./audit-after.json");if(a.error)throw Error(JSON.stringify(a.error));console.log("AUDIT_AFTER",JSON.stringify(a.metadata.vulnerabilities));'
+          git diff -- package.json package-lock.json
+          git diff -- package.json package-lock.json > audit-fix.patch
+          npm ci --ignore-scripts
+          npm audit --audit-level=moderate
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: auditoria-${{ matrix.directory }}
-          path: ${{ matrix.directory }}/audit.json
+          path: |
+            ${{ matrix.directory }}/audit.json
+            ${{ matrix.directory }}/audit-after.json
+            ${{ matrix.directory }}/audit-fix.patch

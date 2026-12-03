@@ -19,6 +19,9 @@ async function main() {
   const problems = [];
   for (const product of products) {
     const { name, category, price, description, image } = product;
+    if (apply && (product.approved !== true || product.price_confirmed !== true || product.image_visually_verified !== true)) {
+      problems.push('Aprovação comercial, preço e foto original ainda não confirmados: ' + name);
+    }
     if (typeof name !== 'string' || !name.trim() || name.length > 150 ||
         typeof category !== 'string' || !category.trim() ||
         typeof description !== 'string' || !description.trim() ||

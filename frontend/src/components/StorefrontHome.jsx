@@ -229,16 +229,18 @@ function StorefrontHome({
   const [minimum, setMinimum] = useState('');
   const [maximum, setMaximum] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const perfumeFamilies = useMemo(() => [...new Set(products.map(product => product.olfactory_family).filter(Boolean))].sort(nameOrder.compare), [products]);
+  const perfumeFamilies = useMemo(() => [...new Set(products.map(product => (product.catalog_family || product.olfactory_family)).filter(Boolean))].sort(nameOrder.compare), [products]);
   const [sort, setSort] = useState('name');
   const sortedCategories = useMemo(() => [...categories].sort((a, b) => categoryDetails(a).order - categoryDetails(b).order), [categories]);
   const featured = useMemo(() => products.filter(product => Number(product.is_featured) === 1), [products]);
   const showingHighlights = !showFullCatalog;
-  useEffect(() => {
+  const [previousHighlights, setPreviousHighlights] = useState(showingHighlights);
+  if (previousHighlights !== showingHighlights) {
+    setPreviousHighlights(showingHighlights);
     if (showingHighlights) {
       setVolume(''); setFamily(''); setAroma(''); setMinimum(''); setMaximum(''); setSort('name');
     }
-  }, [showingHighlights]);
+  }
   const highlights = useMemo(() => {
     const highlightPool = featured.length ? featured : products;
     const mensPerfume = highlightPool.find((product) => product.name === 'Zeus (15ml)');
@@ -284,7 +286,7 @@ function StorefrontHome({
     return chosen;
   };
   const visibleProducts = useMemo(() => showingHighlights ? highlights : products
-    .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || product.olfactory_family === family)
+    .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || (product.catalog_family || product.olfactory_family) === family)
       && (!aroma || product.olfactory_character === aroma || (Array.isArray(product.olfactory_notes) && product.olfactory_notes.includes(aroma)))
       && (minimum === '' || Number(product.price) >= Number(minimum))
       && (maximum === '' || Number(product.price) <= Number(maximum)))
