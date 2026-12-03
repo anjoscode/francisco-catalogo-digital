@@ -30,7 +30,7 @@ const STEPS = [
       {
         id: 'saude',
         title: 'Energia, Saúde & Cafés',
-        description: 'Explore os cafés Marita disponíveis no catálogo',
+        description: 'Explore cafés e outros produtos de bem-estar do catálogo',
         icon: 'coffee',
         categoryMatch: ['saude-cafes', 'cafes', 'marita']
       },
@@ -178,65 +178,19 @@ const DYNAMIC_STYLE_OPTIONS = {
   ]
 };
 
-// Funções utilitárias estritas para detecção e isolamento de gênero
+// IDs podem mudar após a importação MySQL. Use a categoria retornada pela API.
+function categoryKey(product) {
+  return [product?.category_slug, product?.category_name].filter(Boolean).join(' ')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 function isProductFeminine(product) {
-  if (!product) return false;
-  const cat = (product.category_name || '').toLowerCase();
-  if (cat.includes('feminin')) return true;
-  if (cat.includes('masculin')) return false;
-  if (product.category_id === 1) return true;
-
-  const name = (product.name || '').toLowerCase();
-  const desc = (product.description || '').toLowerCase();
-  const full = `${name} ${desc}`;
-
-  return (
-    full.includes("521 sexy") ||
-    full.includes("royale") ||
-    full.includes("madeleine") ||
-    full.includes("lady million") ||
-    full.includes("amore") ||
-    full.includes("sublime velvet") ||
-    full.includes("feminina") ||
-    full.includes("mulher")
-  );
+  return /perfumes?[-\s]+feminin/.test(categoryKey(product));
 }
-
 function isProductMasculine(product) {
-  if (!product) return false;
-  const cat = (product.category_name || '').toLowerCase();
-  if (cat.includes('masculin')) return true;
-  if (cat.includes('feminin')) return false;
-  if (product.category_id === 2) return true;
-
-  const name = (product.name || '').toLowerCase();
-  const desc = (product.description || '').toLowerCase();
-  const full = `${name} ${desc}`;
-
-  return (
-    full.includes("imortal") ||
-    full.includes("zeus") ||
-    full.includes("fortune") ||
-    full.includes("phakar") ||
-    full.includes("polo club") ||
-    full.includes("vip men") ||
-    full.includes("racing car") ||
-    full.includes("club for men") ||
-    full.includes("invictus") ||
-    full.includes("sauvage") ||
-    full.includes("champion") ||
-    full.includes("masculina") ||
-    full.includes("homem") ||
-    full.includes("men's") ||
-    full.includes("men ")
-  );
+  return /perfumes?[-\s]+masculin/.test(categoryKey(product));
 }
-
 function isPerfume(product) {
-  if (!product) return false;
-  if (product.category_id === 1 || product.category_id === 2) return true;
-  const cat = (product.category_name || '').toLowerCase();
-  return cat.includes('perfume') || (product.name || '').toLowerCase().includes('15ml') || (product.name || '').toLowerCase().includes('100ml');
+  return /\bperfumes?\b/.test(categoryKey(product));
 }
 
 function RecommendationPhoto({ src }) {
@@ -341,18 +295,12 @@ function ProductAssistantModal({
         if (targetGender === 'fem' && !isFem) return false;
       } else if (focusId === 'massagem') {
         // Omite perfumes e cafés se o foco for alívio muscular/massagem
-        const full = `${prod.name} ${prod.description} ${prod.category_name}`.toLowerCase();
-        if (!full.includes('geoflex') && !full.includes('massagem') && prod.category_id !== 4) {
-          return false;
-        }
+        if (!/massagem|geoflex/.test(categoryKey(prod))) return false;
       } else if (focusId === 'saude') {
         // Omite perfumes e massagem se o foco for cafés/saúde
-        const full = `${prod.name} ${prod.description} ${prod.category_name}`.toLowerCase();
-        if (!full.includes('marita') && !full.includes('café') && prod.category_id !== 5) {
-          return false;
-        }
+        if (!/saude|cafes|marita/.test(categoryKey(prod))) return false;
       } else if (focusId === 'cuidados') {
-        if (prod.category_name !== 'Cuidados Pessoais') return false;
+        if (!/cuidados[-\s]+pessoais/.test(categoryKey(prod))) return false;
       } else if (focusId === 'presente') {
         // Presente: respeita o gênero estrito selecionado
         if (targetGender === 'masc' && isFem) return false;
