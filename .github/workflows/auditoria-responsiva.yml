@@ -2,7 +2,7 @@ name: Auditoria responsiva e checkout
 on:
   push:
     branches: [melhorias-catalogo-digital]
-    paths: ['.github/workflows/auditoria-responsiva.yml','scripts/auditoria-responsiva.cjs','scripts/servidor-auditoria.cjs']
+    paths: ['.github/workflows/auditoria-responsiva.yml','scripts/auditoria-responsiva.cjs','scripts/auditoria-admin.cjs','scripts/servidor-auditoria.cjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,7 +26,10 @@ jobs:
           node scripts/servidor-auditoria.cjs > /tmp/francisco-auditoria.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
-          node scripts/auditoria-responsiva.cjs
+          status=0
+          node scripts/auditoria-responsiva.cjs || status=1
+          node scripts/auditoria-admin.cjs || status=1
+          exit $status
       - uses: actions/upload-artifact@v4
         if: always()
         with:
