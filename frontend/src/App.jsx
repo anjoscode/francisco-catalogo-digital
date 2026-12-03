@@ -111,6 +111,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'only light';
   }, [theme]);
 
   const [currentRoute, setCurrentRoute] = useState(readStoreRoute);
