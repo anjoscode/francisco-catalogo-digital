@@ -14,7 +14,7 @@
   width: min(100%, 36rem);
   max-width: none;
   height: 100%;
-  height: var(--order-height, 100dvh);
+  height: var(--order-height, 100vh); height: var(--order-height, 100dvh);
   max-height: none;
   margin: 0;
   padding: 0;
@@ -239,7 +239,7 @@
   background: var(--order-surface);
   cursor: pointer;
 }
-.order-payment:has(:checked) { border-color: var(--order-accent); background: var(--order-summary); }
+.order-payment.is-selected { border-color: var(--order-accent); background: var(--order-summary); }
 .order-payment input { accent-color: var(--order-accent); width: 17px; height: 17px; }
 .order-payment svg { width: 1.45rem; color: var(--order-accent); }
 .order-payment strong, .order-payment small { display: block; line-height: 1.25; }
@@ -249,7 +249,8 @@
 .order-footer {
   display: grid;
   gap: .35rem;
-  padding: .65rem clamp(.85rem, 3vw, 1.45rem) max(.65rem, env(safe-area-inset-bottom));
+  padding: .65rem clamp(.85rem, 3vw, 1.45rem);
+  padding-bottom: max(.65rem, env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--order-line);
   background: var(--order-bg);
 }
@@ -332,3 +333,5 @@
 @media (prefers-reduced-motion: reduce) {
   .order-drawer[open] { animation: none; }
 }
+
+.order-drawer[open].order-dialog-fallback {display:block;z-index:2000;box-shadow:0 0 0 100vmax #09191096;}
