@@ -163,9 +163,10 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
           <ProductCard editorial isFavorite={favoriteIds?.includes(String(product.id))} onToggleFavorite={onToggleFavorite} key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
         ))}
       </div>
+      {progressively && <p className="catalog-loaded-count" role="status">Exibindo {Math.min(limit, products.length)} de {products.length} produtos</p>}
       {progressively && products.length > limit && (
         <button type="button" className="francisco-text-action catalog-more" onClick={() => setLimit((value) => value + PAGE_SIZE)}>
-          Mostrar mais produtos
+          Mostrar mais produtos ({Math.min(PAGE_SIZE, products.length - limit)})
         </button>
       )}
     </>
@@ -421,7 +422,7 @@ function StorefrontHome({
           )}
           {!isLoading && !error && (visibleProducts.length > 0 ? (
             <CatalogGrid
-              key={JSON.stringify([showFullCatalog, sort, volume, family, aroma, visibleProducts.map((product) => product.id)])}
+              key={JSON.stringify([showFullCatalog, sort, volume, family, aroma, selectedFilterKey, minimum, maximum, favoritesOnly])}
               favoriteIds={favoriteIds}
               onToggleFavorite={onToggleFavorite}
               products={visibleProducts}
