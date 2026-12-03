@@ -173,6 +173,25 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
   );
 }
 
+function EditorialCampaign({ variant, kicker, title, description, products, action, onExplore }) {
+  const [failed, setFailed] = useState([]);
+  const visible = products.filter(product => !failed.includes(String(product.id))).slice(0, 3);
+  if (!visible.length) return null;
+  return <section className={`francisco-campaign campaign-${variant}`} aria-label={title}>
+    <div className="francisco-campaign-copy">
+      <p className="francisco-shelf-kicker">{kicker}</p>
+      <h2>{title}</h2>
+      <p>{description}</p>
+      <button type="button" className="francisco-campaign-action" onClick={onExplore}>{action} <span aria-hidden="true">→</span></button>
+    </div>
+    <div className="francisco-campaign-scene" aria-hidden="true">
+      {visible.map(product => <div className="francisco-campaign-product" key={product.id}>
+        <img src={productMainPhoto(product)} alt="" loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, String(product.id)])} />
+      </div>)}
+    </div>
+  </section>;
+}
+
 function ProductShelf({ title, subtitle, products, onExplore, favoriteIds, onToggleFavorite, onAddToCart, onOpenQuickView }) {
   const track = useRef(null);
   const move = direction => {
@@ -231,6 +250,13 @@ function StorefrontHome({
       for (const group of groups) if (group[index] && selection.length < 12) selection.push(group[index]);
     }
     return selection;
+  };
+  const campaignProducts = (isPerfume) => {
+    const ids = new Set(sortedCategories.filter(category => Boolean(category.slug?.startsWith('perfumes-')) === isPerfume).map(category => String(category.id)));
+    const candidates = allProducts.filter(product => ids.has(String(product.category_id)) && Number(product.is_active ?? 1) === 1 && productMainPhoto(product) && (!isPerfume || perfumeVolume(product) === '100'));
+    const unique = [...new Map(candidates.map(product => [productMainPhoto(product), product])).values()];
+    const diverse = [...new Map(unique.map(product => [String(product.category_id), product])).values()];
+    return [...new Map([...diverse, ...unique].map(product => [product.id, product])).values()].slice(0, 6);
   };
   const visibleProducts = showingHighlights ? highlights : products
     .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || product.olfactory_family === family)
@@ -398,9 +424,11 @@ function StorefrontHome({
                 })}
               </div>
             </section>
+            <EditorialCampaign variant="perfumery" kicker="Coleção de 100 ml" title="Fragrâncias que deixam sua assinatura." description="Descubra a perfumaria Bortoletto e encontre a fragrância que expressa sua personalidade." products={campaignProducts(true)} action="Conhecer a perfumaria" onExplore={() => { setVolume('100'); setFamily(''); setAroma(''); setMinimum(''); setMaximum(''); onExplore(); }} />
             <ProductShelf title="Descubra novas fragrâncias" subtitle="Uma seleção de perfumes femininos e masculinos."
               products={shelfSelection(true)} onExplore={onExplore}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
+            <EditorialCampaign variant="wellness" kicker="Cuidado no cotidiano" title="Seu momento de bem-estar." description="Conheça os produtos de cuidados pessoais e bem-estar disponíveis no nosso catálogo." products={campaignProducts(false)} action="Explorar cuidados pessoais" onExplore={() => { const category = sortedCategories.find(item => item.slug === 'cuidados-pessoais'); setVolume(''); setFamily(''); setAroma(''); setMinimum(''); setMaximum(''); if (category) onCategory(category.id); else onExplore(); }} />
             <ProductShelf title="Bem-estar e cuidados pessoais" subtitle="Produtos para diferentes momentos do seu dia."
               products={shelfSelection(false)} onExplore={onExplore}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
