@@ -79,5 +79,20 @@ test('calcula total oficial e registra pedido fictício', async () => {
   assert.equal(result.body.total_amount, 100);
   assert.equal(db.mockData.orders[0].total_amount, 100);
   assert.equal(db.mockData.order_items[0].unit_price, 50);
-  assert.match(result.body.whatsapp_url, /^https:\/\/api\.whatsapp\.com\/send/);
+  const url = new URL(result.body.whatsapp_url);
+  assert.equal(url.origin, 'https://wa.me');
+  assert.equal(url.pathname, '/5500000000000');
+  assert.match(url.searchParams.get('text'), /Produto teste/);
+  assert.match(url.searchParams.get('text'), /100,00/);
+});
+
+ test('bloqueia pedido sem WhatsApp válido antes de gravar', async () => {
+  const { db, orders } = setup();
+  for (const number of ['', '123', 'invalido']) {
+    db.mockData.store_settings.whatsapp_number = number;
+    const result = await invoke(orders.createOrder, { body: order });
+    assert.equal(result.status, 503);
+    assert.equal(db.mockData.orders.length, 0);
+    assert.equal(db.mockData.order_items.length, 0);
+  }
 });
