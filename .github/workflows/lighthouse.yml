@@ -1,0 +1,23 @@
+name: Lighthouse - desempenho e acessibilidade
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Executar auditorias mobile e desktop
+        run: |
+          mkdir -p auditoria
+          npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/mobile
+          npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/desktop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-francisco
+          path: auditoria/
