@@ -27,7 +27,7 @@ router.get('/products/:id', persistent, safe(async (req, res) => {
 }));
 
 // Uma avaliação por cliente e produto. Qualquer alteração volta para moderação.
-router.put('/products/:id', verifyToken, persistent, safe(async (req, res) => {
+router.put('/products/:id', (req, res, next) => process.env.ENABLE_CUSTOMER_ACCOUNTS === 'true' ? next() : res.status(403).json({ erro: 'Envio de avaliações temporariamente desativado.' }), verifyToken, persistent, safe(async (req, res) => {
   if (req.user.role !== 'client' || !validId(req.user.id)) return res.status(403).json({ erro: 'Apenas clientes podem avaliar.' });
   const { rating, comment = '' } = req.body || {};
   if (!validId(req.params.id) || !Number.isInteger(rating) || rating < 1 || rating > 5 || typeof comment !== 'string' || comment.length > 500) {
