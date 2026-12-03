@@ -9,8 +9,8 @@ import AdminCharts from './AdminCharts';
 import AdminReviews from './AdminReviews';
 import './AdminPage.css';
 
-const orderLabels = { pendente: 'Pendente', preparando: 'Em preparo', confirmado: 'Confirmado', saiu_entrega: 'Saiu para entrega', entregue: 'Entregue', cancelado: 'Cancelado' };
-const paymentLabels = { pix: 'PIX', card: 'Cartão na entrega', cash: 'Dinheiro na entrega' };
+const orderLabels = { pendente: 'Pendente', preparando: 'Em preparo', confirmado: 'Confirmado', saiu_entrega: 'Pronto para retirada', entregue: 'Retirado', cancelado: 'Cancelado' };
+const paymentLabels = { pix: 'PIX', card: 'Cartão na retirada', cash: 'Dinheiro na retirada' };
 const volumePattern = /\b(\d+(?:[.,]\d+)?)\s*(ml|g)\b/i;
 const productVolume = (name) => { const m = name.match(volumePattern); return m ? m[1] + ' ' + m[2].toLowerCase() : ''; };
 const normalizeSearch = (value) => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
@@ -868,9 +868,9 @@ function AdminPage({
             <div className="admin-tab-pane">
               <div className="pane-intro-row">
                 <div>
-                  <h2 className="pane-heading">Pedidos e Logística de Entrega</h2>
+                  <h2 className="pane-heading">Pedidos e Retiradas</h2>
                   <p className="pane-subheading">
-                    Controle de entregas presenciais, formas de pagamento e status dos pedidos.
+                    Controle de retiradas na portaria, formas de pagamento e status dos pedidos.
                   </p>
                 </div>
                 <button
@@ -891,7 +891,7 @@ function AdminPage({
                       <th>ID</th>
                       <th>Data</th>
                       <th>Cliente &amp; Contato</th>
-                      <th>Endereço Completo de Entrega</th>
+                      <th>Local registrado no pedido</th>
                       <th>Pagamento / Troco</th>
                       <th>Observações</th>
                       <th>Valor Total</th>
@@ -913,7 +913,7 @@ function AdminPage({
                           </div>
                         </td>
                         <td className="cell-address">
-                          {o.delivery_address || 'Endereço a combinar'}
+                          {o.delivery_address || 'Local não registrado'}
                         </td>
                         <td>
                           <div className="table-payment-info">
@@ -937,8 +937,8 @@ function AdminPage({
                             <option value="pendente">Pendente</option>
                             <option value="preparando">Em Preparo</option>
                             <option value="confirmado">Confirmado</option>
-                            <option value="saiu_entrega">Saiu para Entrega</option>
-                            <option value="entregue">Entregue / Concluído</option>
+                            <option value="saiu_entrega">Pronto para retirada</option>
+                            <option value="entregue">Retirado / Concluído</option>
                             <option value="cancelado">Cancelado</option>
                           </select>
                         </td>
