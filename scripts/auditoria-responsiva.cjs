@@ -36,7 +36,7 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
           await page.locator('#drawer-cash').check();
           await page.locator('#drawer-change').fill('Não preciso de troco');
           await page.locator('button[form="order-delivery-form"]').click();
-          await page.getByRole('heading',{name:'Mensagem pronta para o WhatsApp'}).waitFor();
+          await page.getByText('Mensagem pronta para o WhatsApp',{exact:true}).waitFor();
           const link=await page.getByRole('link',{name:'Abrir WhatsApp'}).getAttribute('href');
           assert.equal(new URL(link).origin,'https://wa.me');
           assert.match(new URL(link).searchParams.get('text'),/portaria/);

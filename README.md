@@ -905,3 +905,7 @@ Desenvolvido com React, Node.js, Express e MySQL.
 - Os novos produtos em `database/pending/` não devem ser publicados antes da aprovação de preço, fotografia e disponibilidade pelo revendedor.
 - As auditorias responsiva e Lighthouse utilizam um servidor local isolado (`scripts/servidor-auditoria.cjs`) com dados de teste, sem pedidos ou conexão com a base comercial. As pontuações não representam produção.
 - A auditoria de dependências e a validação do build são executadas no GitHub Actions. Antes da publicação comercial, valide as credenciais e a configuração do contato, além do plano de hospedagem.
+
+### Catálogo da apresentação escolar
+
+Em 03/12/2026 foram autorizados 16 novos produtos ativos para demonstração, com preços públicos de referência e sem inventar quantidades em estoque. O manifesto rastreável está em `backend/src/config/demoCatalog.json`. No fallback local, os produtos são acrescentados automaticamente. No MySQL, a variável `FRANCISCO_IMPORT_DEMO_CATALOG=true` habilita uma migração única, transacional, sem sobrescrever produtos existentes. Fotografias não confirmadas ficam vazias, e não são substituídas por embalagens sintéticas. Não há promessa de estoque ou confirmação de compra. O kit tem preço pela soma de seus componentes.

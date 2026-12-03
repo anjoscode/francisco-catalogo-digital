@@ -2,6 +2,7 @@
 // Configuração do pool de conexões MySQL e Mock Store atualizado com a linha de produtos Francisco - Perfumes & Bem-Estar
 const mysql = require('mysql2/promise');
 const { loadBortolettoCatalog } = require('./bortolettoCatalog');
+const { addDemoToMemory, importDemoCatalog } = require('./demoCatalog');
 require('dotenv').config();
 
 const poolConfig = {
@@ -430,6 +431,7 @@ if (localAdminHash) {
 }
 
 loadBortolettoCatalog(initialMockData);
+addDemoToMemory(initialMockData);
 
 async function testConnection() {
   try {
@@ -444,6 +446,10 @@ async function testConnection() {
     const newPhone = String(process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
     if (process.env.VERCEL && /^\d{10,15}$/.test(previousPhone) && /^\d{10,15}$/.test(newPhone) && previousPhone !== newPhone) {
       await pool.query('UPDATE store_settings SET whatsapp_number = ? WHERE id = 1 AND whatsapp_number = ?', [newPhone, previousPhone]);
+    }
+    if (process.env.FRANCISCO_IMPORT_DEMO_CATALOG === 'true') {
+      const result = await importDemoCatalog(pool);
+      console.log('Migração de catálogo de demonstração:', result);
     }
     isUsingFallback = false;
     return true;
