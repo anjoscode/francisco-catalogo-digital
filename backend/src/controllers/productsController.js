@@ -80,7 +80,7 @@ async function getProductById(req, res) {
         SELECT p.*, c.name AS category_name 
         FROM products p
         JOIN categories c ON p.category_id = c.id
-        WHERE p.id = ?
+        WHERE p.id = ? AND p.is_active = 1
       `;
       const rows = await db.query(sql, [id]);
       if (rows.length === 0) {
@@ -90,7 +90,7 @@ async function getProductById(req, res) {
     }
 
     // Modo Contingência
-    const produto = db.mockData.products.find(p => p.id === parseInt(id));
+    const produto = db.mockData.products.find(p => p.id === parseInt(id) && Number(p.is_active) === 1);
     if (!produto) {
       return res.status(404).json({ erro: 'Produto não encontrado.' });
     }
@@ -108,12 +108,18 @@ async function createProduct(req, res) {
   try {
     const { category_id, name, description, price, image_url, is_featured, is_active } = req.body;
 
-    if (!name || !price || !category_id) {
+    if (!name || price == null || !category_id) {
       return res.status(400).json({ erro: 'Nome, preço e categoria são campos obrigatórios.' });
     }
 
-    const valorPreco = parseFloat(price);
-    const idCategoria = parseInt(category_id);
+    const valorPreco = Number(price);
+    const idCategoria = Number(category_id);
+    if (typeof name !== 'string' || !name.trim() || name.trim().length > 150 ||
+        !['string', 'number'].includes(typeof price) || String(price).trim() === '' ||
+        !Number.isFinite(valorPreco) || valorPreco < 0 || valorPreco > 99999999.99 ||
+        !Number.isSafeInteger(idCategoria) || idCategoria < 1) {
+      return res.status(400).json({ erro: 'Informe nome, preço e categoria válidos.' });
+    }
     const emDestaque = is_featured ? 1 : 0;
     const ativo = is_active !== undefined ? (is_active ? 1 : 0) : 1;
     const foto = image_url || 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&auto=format&fit=crop';
@@ -182,8 +188,14 @@ async function updateProduct(req, res) {
     const { id } = req.params;
     const { category_id, name, description, price, image_url, is_featured, is_active } = req.body;
 
-    const valorPreco = parseFloat(price);
-    const idCategoria = parseInt(category_id);
+    const valorPreco = Number(price);
+    const idCategoria = Number(category_id);
+    if (typeof name !== 'string' || !name.trim() || name.trim().length > 150 ||
+        !['string', 'number'].includes(typeof price) || String(price).trim() === '' ||
+        !Number.isFinite(valorPreco) || valorPreco < 0 || valorPreco > 99999999.99 ||
+        !Number.isSafeInteger(idCategoria) || idCategoria < 1) {
+      return res.status(400).json({ erro: 'Informe nome, preço e categoria válidos.' });
+    }
     const emDestaque = is_featured ? 1 : 0;
     const ativo = is_active !== undefined ? (is_active ? 1 : 0) : 1;
 
