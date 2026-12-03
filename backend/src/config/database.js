@@ -427,9 +427,33 @@ if (localAdminHash) {
 
 loadBortolettoCatalog(initialMockData);
 
+async function initializeNewCloudDatabase() {
+  const { database, ...config } = poolConfig;
+  if (database !== 'francisco_catalog') throw new Error('Unexpected database name');
+  const connection = await mysql.createConnection(config);
+  try {
+    await connection.query('CREATE DATABASE IF NOT EXISTS francisco_catalog DEFAULT CHARACTER SET utf8mb4');
+    await connection.query('USE francisco_catalog');
+    for (const statement of ["CREATE TABLE IF NOT EXISTS categories (\n  id INT AUTO_INCREMENT,\n  name VARCHAR(100) NOT NULL,\n  slug VARCHAR(100) NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT pk_categories PRIMARY KEY (id),\n  CONSTRAINT uq_categories_slug UNIQUE (slug)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;","CREATE TABLE IF NOT EXISTS products (\n  id INT AUTO_INCREMENT,\n  category_id INT NOT NULL,\n  name VARCHAR(150) NOT NULL,\n  description TEXT,\n  price DECIMAL(10, 2) NOT NULL,\n  image_url VARCHAR(255),\n  is_featured BOOLEAN DEFAULT FALSE,\n  is_active BOOLEAN DEFAULT TRUE,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT pk_products PRIMARY KEY (id),\n  CONSTRAINT fk_products_categories FOREIGN KEY (category_id)\n    REFERENCES categories (id)\n    ON UPDATE CASCADE\n    ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;","CREATE TABLE IF NOT EXISTS users (\n  id INT AUTO_INCREMENT,\n  name VARCHAR(100) NOT NULL,\n  email VARCHAR(150) NOT NULL,\n  password_hash VARCHAR(255) NOT NULL,\n  role ENUM('admin', 'client') NOT NULL DEFAULT 'client',\n  phone VARCHAR(20),\n  address TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT pk_users PRIMARY KEY (id),\n  CONSTRAINT uq_users_email UNIQUE (email)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;","CREATE TABLE IF NOT EXISTS administrators (\n  id INT AUTO_INCREMENT,\n  name VARCHAR(100) NOT NULL,\n  email VARCHAR(150) NOT NULL,\n  password_hash VARCHAR(255) NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT pk_administrators PRIMARY KEY (id),\n  CONSTRAINT uq_administrators_email UNIQUE (email)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;","CREATE TABLE IF NOT EXISTS orders (\n  id INT AUTO_INCREMENT,\n  customer_name VARCHAR(100) NOT NULL,\n  customer_phone VARCHAR(20) NOT NULL,\n  delivery_address TEXT NOT NULL,\n  payment_method VARCHAR(30) DEFAULT 'pix',\n  change_for VARCHAR(50),\n  notes TEXT,\n  total_amount DECIMAL(10, 2) NOT NULL,\n  status VARCHAR(20) DEFAULT 'pendente',\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT pk_orders PRIMARY KEY (id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;","CREATE TABLE IF NOT EXISTS order_items (\n  id INT AUTO_INCREMENT,\n  order_id INT NOT NULL,\n  product_id INT NOT NULL,\n  product_name VARCHAR(150) NOT NULL,\n  unit_price DECIMAL(10, 2) NOT NULL,\n  quantity INT NOT NULL DEFAULT 1,\n  CONSTRAINT pk_order_items PRIMARY KEY (id),\n  CONSTRAINT fk_order_items_orders FOREIGN KEY (order_id)\n    REFERENCES orders (id)\n    ON UPDATE CASCADE\n    ON DELETE CASCADE,\n  CONSTRAINT fk_order_items_products FOREIGN KEY (product_id)\n    REFERENCES products (id)\n    ON UPDATE CASCADE\n    ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;","CREATE TABLE IF NOT EXISTS store_settings (\n  id INT AUTO_INCREMENT,\n  store_name VARCHAR(100) NOT NULL,\n  whatsapp_number VARCHAR(20) NOT NULL,\n  greeting_message TEXT,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT pk_store_settings PRIMARY KEY (id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"]) await connection.query(statement);
+    await connection.beginTransaction();
+    try {
+      for (const c of initialMockData.categories) await connection.execute('INSERT IGNORE INTO categories (id,name,slug) VALUES (?,?,?)',[c.id,c.name,c.slug]);
+      for (const p of initialMockData.products) await connection.execute('INSERT IGNORE INTO products (id,category_id,name,description,price,image_url,is_featured,is_active) VALUES (?,?,?,?,?,?,?,?)',[p.id,p.category_id,p.name,p.description,p.price,p.image_url,p.is_featured,p.is_active]);
+      const s = initialMockData.store_settings;
+      await connection.execute('INSERT IGNORE INTO store_settings (id,store_name,whatsapp_number,greeting_message) VALUES (?,?,?,?)',[s.id,s.store_name,s.whatsapp_number,s.greeting_message]);
+      await connection.commit();
+    } catch (error) { await connection.rollback(); throw error; }
+  } finally { await connection.end(); }
+}
+
 async function testConnection() {
   try {
-    const connection = await pool.getConnection();
+    let connection;
+    try { connection = await pool.getConnection(); } catch (error) {
+      if (error.code !== 'ER_BAD_DB_ERROR' || !process.env.VERCEL || !process.env.DB_HOST?.endsWith('.tidbcloud.com')) throw error;
+      await initializeNewCloudDatabase();
+      connection = await pool.getConnection();
+    }
     console.log('✅ Conexão com o banco de dados MySQL realizada com sucesso!');
     connection.release();
     isUsingFallback = false;
