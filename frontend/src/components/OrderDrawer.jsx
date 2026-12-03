@@ -129,7 +129,7 @@ function OrderDrawer({
     }
 
     if (paymentMethod === 'cash') {
-      if (!changeFor.trim() || changeFor.trim().length > 50) {
+      if (!changeFor.trim() || changeFor.trim().length > 30) {
         newErrors.change = 'Indique se precisa de troco e para quanto (ex: R$ 100 ou Não preciso).';
       }
     }
@@ -165,7 +165,7 @@ function OrderDrawer({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customer_name: customerName.trim(),
-          customer_phone: currentUser?.phone || 'A confirmar no WhatsApp',
+          customer_phone: String(currentUser?.phone || '').replace(/\D/g, '').slice(0, 20) || 'Direto no WhatsApp',
           delivery_address: deliveryAddress.trim(),
           payment_method: paymentMethod,
           change_for: paymentMethod === 'cash' ? changeFor.trim() : '',
@@ -184,7 +184,9 @@ function OrderDrawer({
         return;
       }
 
-      const whatsappTargetUrl = data.whatsapp_url;
+      const target = new URL(data.whatsapp_url);
+      const phone = target.searchParams.get('phone');
+      const whatsappTargetUrl = phone && /^\d{10,15}$/.test(phone) ? `https://wa.me/${phone}?text=${encodeURIComponent(target.searchParams.get('text') || '')}` : data.whatsapp_url;
       // O link é aberto por um clique explícito, evitando bloqueios de pop-ups após o fetch.
 
       setPreparedMessage({ whatsappUrl: whatsappTargetUrl });
@@ -242,7 +244,7 @@ function OrderDrawer({
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
               <h3 role="status">Mensagem pronta para o WhatsApp</h3>
               <p>Seu pedido foi registrado. Abra o WhatsApp, confira a conversa e envie a mensagem para combinar a entrega com a loja.</p>
-              <a className="order-primary" href={preparedMessage.whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <a className="order-primary" href={preparedMessage.whatsappUrl}>
                 <StorefrontIcon name="message" /> Abrir WhatsApp
               </a>
               <button type="button" className="order-text-button" onClick={explore}>Voltar ao catálogo</button>
@@ -323,7 +325,7 @@ function OrderDrawer({
                 </fieldset>
                 {paymentMethod === 'cash' && (
                   <OrderField id="drawer-change" label="Precisa de troco para quanto?" icon="cash" error={errors.change}>
-                    <input id="drawer-change" name="change" maxLength={50} required value={changeFor}
+                    <input id="drawer-change" name="change" maxLength={30} required value={changeFor}
                       placeholder="Ex.: R$ 100,00 ou Não preciso de troco" {...errorAttributes('drawer-change', errors.change)}
                       onChange={(event) => updateField(setChangeFor, 'change', event.target.value)} />
                   </OrderField>
