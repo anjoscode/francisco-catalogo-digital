@@ -268,6 +268,7 @@ function OrderDrawer({
             <>
               <section aria-labelledby="order-items-title">
                 <h3 className="order-section-title" id="order-items-title"><StorefrontIcon name="bag" /> Itens do pedido</h3>
+                {selectedCount >= 100 && <p role="status">Quantidade máxima atingida: 100 unidades por pedido.</p>}
                 <ul className="order-items">
                   {pricedItems.map((item) => (
                     <li className="order-item" key={item.id}>
@@ -282,7 +283,7 @@ function OrderDrawer({
                         <div className="order-qty">
                           <button type="button" disabled={isSubmitting} onClick={() => onUpdateQuantity(item.id, item.quantity - 1)} aria-label={`Diminuir quantidade de ${item.name}`}>−</button>
                           <output aria-label={`Quantidade de ${item.name}`}>{item.quantity}</output>
-                          <button type="button" disabled={isSubmitting} onClick={() => onUpdateQuantity(item.id, item.quantity + 1)} aria-label={`Aumentar quantidade de ${item.name}`}>+</button>
+                          <button type="button" disabled={isSubmitting || selectedCount >= 100} onClick={() => onUpdateQuantity(item.id, item.quantity + 1)} aria-label={`Aumentar quantidade de ${item.name}`}>+</button>
                         </div>
                       </div>
                       <strong className="order-line-total">{formatPrice(item.unitPrice * item.quantity)}</strong>
