@@ -66,14 +66,17 @@ function OrderDrawer({
     };
 
     document.body.style.overflow = 'hidden';
-    dialog.showModal();
+    const nativeDialog = typeof dialog.showModal === 'function';
+    if (nativeDialog) dialog.showModal();
+    else { dialog.setAttribute('open', ''); dialog.classList.add('order-dialog-fallback'); }
     closeRef.current?.focus({ preventScroll: true });
     updateViewport();
     viewport?.addEventListener('resize', updateViewport);
 
     return () => {
       viewport?.removeEventListener('resize', updateViewport);
-      dialog.close();
+      if (nativeDialog) dialog.close();
+      else { dialog.removeAttribute('open'); dialog.classList.remove('order-dialog-fallback'); }
       document.body.style.overflow = priorOverflow;
       opener?.focus({ preventScroll: true });
     };
@@ -216,6 +219,8 @@ function OrderDrawer({
       ref={dialogRef}
       className="order-drawer"
       aria-labelledby="order-drawer-title"
+      aria-modal="true"
+      onKeyDown={(event) => { if (event.key === "Escape" && !submitting.current) { event.preventDefault(); onClose(); } }}
       onCancel={(event) => { event.preventDefault(); if (!submitting.current) onClose(); }}
       onClick={(event) => { if (event.target === event.currentTarget && !submitting.current) onClose(); }}
     >
@@ -314,7 +319,7 @@ function OrderDrawer({
                 <fieldset className="order-payments" aria-describedby={errors.payment ? 'order-payment-error' : undefined}>
                   <legend><StorefrontIcon name="card" /> Forma de pagamento <span className="order-required" aria-hidden="true">*</span></legend>
                   {paymentOptions.map(({ value, icon, title, description }) => (
-                    <label className="order-payment" key={value}>
+                    <label className={`order-payment${paymentMethod === value ? " is-selected" : ""}`} key={value}>
                       <input type="radio" id={`drawer-${value}`} name="paymentMethod" value={value} required
                         checked={paymentMethod === value} onChange={() => updateField(setPaymentMethod, 'payment', value)} />
                       <StorefrontIcon name={icon} />
