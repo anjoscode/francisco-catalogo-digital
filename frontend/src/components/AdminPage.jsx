@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 // src/components/AdminPage.jsx
 // Página Dedicada e Rota Protegida de Gestão Administrativa (/admin)
 // Inclui Dashboard Analítico com Gráficos Interativos, CRUD Completo de Produtos e Gestão de Pedidos
@@ -15,7 +16,7 @@ const normalizeSearch = (value) => String(value ?? '').normalize('NFD').replace(
 const timestamp = (value) => Date.parse(value) || 0;
 const dateLabel = (value) => timestamp(value) ? new Date(value).toLocaleString('pt-BR', {dateStyle:'short',timeStyle:'short'}) : '—';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+
 
 function AdminPage({
   currentUser,
