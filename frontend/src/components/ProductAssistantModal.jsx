@@ -1,8 +1,9 @@
 // src/components/ProductAssistantModal.jsx
-// Assistente Interativo "✨ Consultoria Rápida" — FRANCISCO — Produtos & Bem-Estar
+// Assistente Interativo "Consultoria de produtos" — FRANCISCO — Produtos & Bem-Estar
 // Etapa 3 dinâmica por objetivo e filtro ESTRITO de gênero sem falsos positivos
 import React, { useState, useEffect, useRef } from 'react';
 
+import { StorefrontIcon } from './StorefrontIcon';
 import useModalFocus from '../useModalFocus';
 import { productMainPhoto } from '../config/productMedia';
 
@@ -16,34 +17,34 @@ const STEPS = [
         id: 'perfumaria',
         title: 'Perfumaria Fina',
         description: 'Perfumes e fragrâncias em diferentes tamanhos',
-        icon: '🌸',
+        icon: 'perfume',
         categoryMatch: ['perfumes-femininos', 'perfumes-masculinos', 'perfumes']
       },
       {
         id: 'massagem',
         title: 'Alívio Muscular & Massagem',
         description: 'Explore os produtos da categoria Massagem e Alívio',
-        icon: '💪',
+        icon: 'wellness',
         categoryMatch: ['massagem-alivio', 'massagem', 'geoflex']
       },
       {
         id: 'saude',
         title: 'Energia, Saúde & Cafés',
         description: 'Explore os cafés Marita disponíveis no catálogo',
-        icon: '☕',
+        icon: 'coffee',
         categoryMatch: ['saude-cafes', 'cafes', 'marita']
       },
       {
         id: 'cuidados',
         title: 'Cuidados Pessoais',
         description: 'Explore os produtos da categoria Cuidados Pessoais',
-        icon: '🌿'
+        icon: 'leaf'
       },
       {
         id: 'presente',
         title: 'Presente Especial',
         description: 'Itens refinados e sofisticados para surpreender alguém com carinho',
-        icon: '🎁',
+        icon: 'bag',
         categoryMatch: ['all']
       }
     ]
@@ -56,22 +57,22 @@ const STEPS = [
       {
         id: 'feminino',
         title: 'Para Ela / Feminino',
-        description: 'Notas florais, refinadas ou sedutoras (estritamente feminino ou unissex)',
-        icon: '👗',
+        description: 'Fragrâncias da coleção feminina',
+        icon: 'user',
         gender: 'fem'
       },
       {
         id: 'masculino',
         title: 'Para Ele / Masculino',
-        description: 'Notas amadeiradas, marcantes ou vigorosas (estritamente masculino ou unissex)',
-        icon: '👔',
+        description: 'Fragrâncias da coleção masculina',
+        icon: 'user',
         gender: 'masc'
       },
       {
         id: 'proprio',
         title: 'Para Mim / Uso Próprio',
         description: 'Cuidado pessoal, bem-estar diário e praticidade',
-        icon: '✨',
+        icon: 'user',
         gender: 'all'
       }
     ]
@@ -87,30 +88,30 @@ const STEPS = [
 // ── OPÇÕES DINÂMICAS DA ETAPA 3 CONFORME OBJETIVO DA ETAPA 1 ─────────────────
 const DYNAMIC_STYLE_OPTIONS = {
   cuidados: [
-    { id: 'facial', title: 'Limpeza facial', description: 'Sabonetes e produtos de limpeza facial', icon: '🌿', keywords: ['facial', 'sabonete'] },
-    { id: 'geral', title: 'Ver cuidados pessoais', description: 'Consulte os itens da categoria', icon: '🌿', keywords: [] },
+    { id: 'facial', title: 'Limpeza facial', description: 'Sabonetes e produtos de limpeza facial', icon: 'leaf', keywords: ['facial', 'sabonete'] },
+    { id: 'geral', title: 'Ver cuidados pessoais', description: 'Consulte os itens da categoria', icon: 'leaf', keywords: [] },
   ],
   // 1. Perfumaria: opções puramente olfativas
   perfumaria: [
     {
       id: 'marcante',
       title: 'Marcante & Sofisticado',
-      description: 'Presença notável, acordes amadeirados ou orientais de alta fixação e elegância',
-      icon: '🔥',
+      description: 'Perfis intensos, amadeirados ou orientais',
+      icon: 'perfume',
       keywords: ['marcante', 'sedutora', 'potente', 'especiarias', 'presença', 'clássicos', 'amadeirado', 'oriental']
     },
     {
       id: 'refrescante',
       title: 'Fresco, Leve & Diário',
       description: 'Sensação de vitalidade e frescor aromático/cítrico para o dia a dia e trabalho',
-      icon: '🍃',
+      icon: 'leaf',
       keywords: ['refrescante', 'revigorante', 'dia a dia', 'toque refrescante', 'leve', 'fresh', 'fresco', 'cítrico']
     },
     {
       id: 'adocicado',
       title: 'Adocicado & Envolvente',
       description: 'Acordes florais refinados, toques sedutores e baunilha delicada e envolvente',
-      icon: '🌸',
+      icon: 'perfume',
       keywords: ['adocicado', 'envolvente', 'floral', 'sedutora', 'delicada', 'baunilha', 'gourmand', 'suave']
     }
   ],
@@ -120,15 +121,15 @@ const DYNAMIC_STYLE_OPTIONS = {
     {
       id: 'alivio',
       title: 'Alívio Muscular & Pós-Treino',
-      description: 'Alívio rápido de fadiga muscular, tensões físicas e recuperação pós-exercício',
-      icon: '💪',
+      description: 'Produtos de massagem para conhecer e comparar',
+      icon: 'wellness',
       keywords: ['alivia', 'tensões musculares', 'cansaço', 'massagem', 'geoflex', 'pós-treino', 'muscular']
     },
     {
       id: 'relaxamento',
       title: 'Relaxamento & Conforto Articular',
       description: 'Ação refrescante prolongada, sensação revigorante e relaxamento diário',
-      icon: '🌿',
+      icon: 'leaf',
       keywords: ['relaxamento', 'conforto', 'revigorante', 'refrescante', 'massagem', 'articular', 'alívio']
     }
   ],
@@ -138,15 +139,15 @@ const DYNAMIC_STYLE_OPTIONS = {
     {
       id: 'disposicao',
       title: 'Energia, Disposição & Foco',
-      description: 'Ação termogênica potente, energia diária e reforço de disposição e foco mental',
-      icon: '⚡',
+      description: 'Conheça as opções de cafés do catálogo',
+      icon: 'coffee',
       keywords: ['termogênico', 'antioxidante', 'disposição', 'energia', 'café verde', 'verde', '6.0', 'foco']
     },
     {
       id: 'detox',
-      title: 'Detox & Controle de Apetite',
-      description: 'Laranja Moro, Psyllium e Colágeno para saciedade e equilíbrio de medidas',
-      icon: '🥗',
+      title: 'Cafés com ingredientes especiais',
+      description: 'Explore as opções e confira os ingredientes no rótulo.',
+      icon: 'coffee',
       keywords: ['moro', 'psyllium', 'saciedade', '3.0', 'apetite', 'detox', 'medidas', 'metabolismo', 'queima']
     }
   ],
@@ -157,21 +158,21 @@ const DYNAMIC_STYLE_OPTIONS = {
       id: 'marcante',
       title: 'Sofisticação Marcante (100ml)',
       description: 'Eau de Parfum exuberante em frasco grande de 100ml com presença marcante',
-      icon: '🎁',
+      icon: 'bag',
       keywords: ['100ml', 'eau de parfum', 'sofisticado', 'marcante', 'luxo', 'frasco grande']
     },
     {
       id: 'pocket',
       title: 'Praticidade Pocket (15ml)',
       description: 'Frasco de bolsa prático com alta concentração de essência para levar sempre',
-      icon: '✨',
+      icon: 'user',
       keywords: ['15ml', 'pocket', 'prático', 'colônia', 'dia a dia', 'bolsa']
     },
     {
       id: 'cuidado',
       title: 'Kit Saúde & Cuidado Corporal',
       description: 'Presente funcional que alia bem-estar diário, alívio e vitalidade',
-      icon: '🌿',
+      icon: 'leaf',
       keywords: ['geoflex', 'marita', 'café', 'bem-estar', 'cuidado', 'saúde']
     }
   ]
@@ -260,12 +261,13 @@ function ProductAssistantModal({
     style: null
   });
   const [recommendedProducts, setRecommendedProducts] = useState([]);
+  const windowRef = useRef(null);
 
   const modalFocus = useModalFocus(isOpen, onClose);
   const stepHeading = useRef(null);
 
   useEffect(() => {
-    if (isOpen && currentStepIndex > 0) stepHeading.current?.focus({ preventScroll: true });
+    if (isOpen) { windowRef.current?.scrollTo(0, 0); if (currentStepIndex > 0) stepHeading.current?.focus({ preventScroll: true }); }
   }, [currentStepIndex, isOpen]);
 
   if (!isOpen) return null;
@@ -314,6 +316,7 @@ function ProductAssistantModal({
 
     // PASSO 1: FILTRAGEM ESTRITA DE CANDIDATOS
     const strictlyEligibleProducts = products.filter((prod) => {
+      if (Number(prod.is_active ?? 1) !== 1) return false;
       const isFem = isProductFeminine(prod);
       const isMasc = isProductMasculine(prod);
       const isPerf = isPerfume(prod);
@@ -359,20 +362,12 @@ function ProductAssistantModal({
       return true;
     });
 
-    // Se o filtro estrito não encontrou nenhum produto (cenário raro), faz fallback mantendo ESTRITAMENTE o gênero
-    let candidatePool = strictlyEligibleProducts;
-    if (candidatePool.length === 0 && focusId !== 'cuidados') {
-      candidatePool = products.filter((prod) => {
-        if (targetGender === 'masc') return !isProductFeminine(prod);
-        if (targetGender === 'fem') return !isProductMasculine(prod);
-        return true;
-      });
-    }
+    const candidatePool = strictlyEligibleProducts;
 
     // PASSO 2: PONTUAÇÃO (SCORE) DENTRO DO POOL ESTRITAMENTE VÁLIDO
     const scoredList = candidatePool.map((prod) => {
       let score = 10; // Base score para todos os elegíveis estritos
-      const fullText = [prod.name, prod.description, prod.category_name, prod.olfactory_family, ...(prod.olfactory_notes || [])].join(' ').toLowerCase();
+      const fullText = [prod.name, prod.description, prod.category_name, prod.olfactory_family, prod.olfactory_character, prod.olfactory_description, ...(Array.isArray(prod.olfactory_notes) ? prod.olfactory_notes : [])].join(' ').toLowerCase();
 
       // Afinidade com o estilo escolhido dinamicamente
       styleKeywords.forEach((kw) => {
@@ -382,7 +377,7 @@ function ProductAssistantModal({
       });
 
       // Bônus se o produto for destaque oficial
-      if (prod.is_featured) {
+      if (Number(prod.is_featured) === 1) {
         score += 3;
       }
 
@@ -400,7 +395,19 @@ function ProductAssistantModal({
     // Ordena pelo maior score
     scoredList.sort((a, b) => b.score - a.score);
 
-    const finalRecommendations = scoredList.slice(0, 3).map((item) => item.product);
+    const groups = new Map();
+    for (const { product } of scoredList) {
+      const name = product.name || '';
+      const volume = /\(?\b(15|100)\s*ml\)?\s*$/i.exec(name);
+      const baseName = volume ? name.slice(0, volume.index).trim() : name;
+      const key = isPerfume(product) && volume ? String(product.category_id) + ':' + baseName.toLowerCase().normalize('NFC') : 'product:' + product.id;
+      if (!groups.has(key)) groups.set(key, { key, name: baseName, variants: [] });
+      groups.get(key).variants.push(product);
+    }
+    const finalRecommendations = [...groups.values()].slice(0, 3).map(group => ({
+      ...group,
+      variants: group.variants.sort((a,b) => (Number(/(15|100)\s*ml/i.exec(a.name)?.[1]) || 0) - (Number(/(15|100)\s*ml/i.exec(b.name)?.[1]) || 0))
+    }));
     setRecommendedProducts(finalRecommendations);
   };
 
@@ -435,7 +442,7 @@ function ProductAssistantModal({
       aria-modal="true"
       aria-label="Assistente Inteligente: Encontre o Produto Ideal"
     >
-      <div className="assistant-modal-window" onClick={(e) => e.stopPropagation()}>
+      <div className="assistant-modal-window" ref={windowRef} onClick={(e) => e.stopPropagation()}>
         
         {/* Cabeçalho do Assistente */}
         <header className="assistant-modal-header">
@@ -468,7 +475,7 @@ function ProductAssistantModal({
                       : 'upcoming'
                   }`}
                 >
-                  <span className="step-circle">{idx < currentStepIndex ? '✓' : idx + 1}</span>
+                  <span className="step-circle">{String(idx + 1).padStart(2, '0')}</span>
                   <span className="step-label">{s.title}</span>
                 </div>
               ))}
@@ -493,7 +500,7 @@ function ProductAssistantModal({
                   className="assistant-option-card"
                   onClick={() => handleSelectOption(option)}
                 >
-                  <span className="option-icon" aria-hidden="true">{option.icon}</span>
+                  <span className="option-icon" aria-hidden="true"><StorefrontIcon name={option.icon} /></span>
                   <div className="option-info">
                     <h4 className="option-title">{option.title}</h4>
                     <p className="option-desc">{option.description}</p>
@@ -506,7 +513,7 @@ function ProductAssistantModal({
             {currentStepIndex > 0 && (
               <div className="assistant-step-footer">
                 <button type="button" className="btn-assistant-prev" onClick={handlePrevStep}>
-                  ← Voltar etapa
+                  ← Voltar
                 </button>
               </div>
             )}
@@ -526,47 +533,35 @@ function ProductAssistantModal({
 
             {recommendedProducts.length === 0 && <p role="status">Nenhum produto encontrado. Experimente outras opções.</p>}
             <div className="assistant-recommendations-list">
-              {recommendedProducts.map((prod) => (
-                <div key={prod.id} className="assistant-rec-card">
-                  <div className="rec-card-img-box">
-                    <RecommendationPhoto src={productMainPhoto(prod)} />
+              {recommendedProducts.map(group => (
+                <article key={group.key} className="assistant-result-group">
+                  <header className="assistant-result-heading">
+                    <span className="rec-card-category">{group.variants[0].category_name}</span>
+                    <h4>{group.name}</h4>
+                    {group.variants[0].olfactory_character && <p>{group.variants[0].olfactory_character}</p>}
+                  </header>
+                  <div className="assistant-variant-grid">
+                    {group.variants.map(prod => (
+                      <div key={prod.id} className="assistant-variant">
+                        <div className="rec-card-img-box"><RecommendationPhoto src={productMainPhoto(prod)} /></div>
+                        <div className="rec-card-details">
+                          <h5>{/\b(15|100)\s*ml\b/i.exec(prod.name)?.[1] ? /\b(15|100)\s*ml\b/i.exec(prod.name)[1] + ' ml' : prod.name}</h5>
+                          <span className="rec-card-price">{formatPrice(prod.price)}</span>
+                        </div>
+                        <div className="rec-card-actions">
+                          <button type="button" className="btn-rec-add" onClick={() => onAddToCart(prod)} aria-label={'Adicionar '+prod.name+' ao pedido'}>Adicionar ao pedido</button>
+                          {onSelectProductDetails && <button type="button" className="btn-rec-details" onClick={() => { onClose(); onSelectProductDetails(prod); }}>Ver detalhes</button>}
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <div className="rec-card-details">
-                    <span className="rec-card-category">{prod.category_name}</span>
-                    <h4 className="rec-card-title">{prod.name}</h4>
-                    {prod.description && <p className="rec-card-desc">{prod.description.length > 90
-                      ? `${prod.description.slice(0, 90)}…` : prod.description}</p>}
-                    <span className="rec-card-price">{formatPrice(prod.price)}</span>
-                  </div>
-                  <div className="rec-card-actions">
-                    <button
-                      type="button"
-                      className="btn-rec-add"
-                      onClick={() => onAddToCart(prod)}
-                      title="Adicionar ao Meu Pedido"
-                    >
-                      + Adicionar ao Pedido
-                    </button>
-                    {onSelectProductDetails && (
-                      <button
-                        type="button"
-                        className="btn-rec-details"
-                        onClick={() => {
-                          onClose();
-                          onSelectProductDetails(prod);
-                        }}
-                      >
-                        Ver Detalhes
-                      </button>
-                    )}
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
 
             <div className="assistant-results-actions">
               <button type="button" className="btn-assistant-restart" onClick={handleRestart}>
-                🔄 Refazer Consultoria
+                Refazer consultoria
               </button>
               <button type="button" className="btn-assistant-finish" onClick={handleExplore}>
                 Ver catálogo completo
