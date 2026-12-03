@@ -2,7 +2,7 @@
 // Controlador de Pedidos e Geração de Mensagem para o WhatsApp
 const db = require('../config/database');
 
-const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês';
+const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria';
 const MAX_TOTAL_CENTS = 9999999999;
 const MAX_ORDER_QUANTITY = 100;
 const optionalText = (value, max) => value == null || (typeof value === 'string' && value.length <= max);
@@ -105,7 +105,7 @@ async function createOrder(req, res) {
     const configuredPhone = String(settings?.whatsapp_number || process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
     if (!/^\d{10,15}$/.test(configuredPhone)) {
       if (inTransaction) { await connection.rollback(); inTransaction = false; }
-      return res.status(503).json({ erro: 'WhatsApp da loja indisponível. Tente novamente mais tarde.' });
+      return res.status(503).json({ erro: 'WhatsApp do revendedor indisponível. Tente novamente mais tarde.' });
     }
     const quote = priceOrder(lines, products);
     if (quote.error) {
@@ -228,7 +228,7 @@ function formatWhatsAppLink(
   if (clientPhone && clientPhone !== 'Direto no WhatsApp') {
     texto += `📱 *Telefone:* ${clientPhone}\n`;
   }
-  texto += `📍 *Local de retirada:* ${address}\n`;
+  texto += `📍 *Local de retirada na portaria:* ${address}\n`;
   texto += `💳 *Forma de Pagamento:* ${paymentText}\n`;
   if (notes) {
     texto += `📝 *Observações:* ${notes}\n`;
