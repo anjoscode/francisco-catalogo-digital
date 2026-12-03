@@ -97,6 +97,12 @@ async function createOrder(req, res) {
       [[settings]] = await connection.query('SELECT whatsapp_number FROM store_settings LIMIT 1');
     }
 
+    const configuredPhone = String(settings?.whatsapp_number || process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+    if (!configuredPhone) {
+      if (inTransaction) { await connection.rollback(); inTransaction = false; }
+      return res.status(503).json({ erro: 'O WhatsApp da loja ainda não foi configurado.' });
+    }
+
     const quote = priceOrder(lines, products);
     if (quote.error) {
       if (inTransaction) { await connection.rollback(); inTransaction = false; }
@@ -119,7 +125,6 @@ async function createOrder(req, res) {
       inTransaction = false;
     }
 
-    const configuredPhone = settings?.whatsapp_number || process.env.WHATSAPP_NUMBER || '';
     const whatsappUrl = formatWhatsAppLink(
       configuredPhone, orderId, order.customer_name, order.customer_phone, order.delivery_address,
       order.payment_method, order.change_for, order.notes, quote.items, quote.total
