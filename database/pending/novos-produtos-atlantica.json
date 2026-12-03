@@ -1,12 +1,13 @@
 {
-  "status": "aguardando conferência de imagens, disponibilidade e preços; não é carga automática",
+  "status": "preços de referência preenchidos; aguardando conferência de imagens e disponibilidade; não é carga automática",
   "products": [
     {
       "name": "Creatina em pastilhas mastigáveis – maçã verde (90 g)",
       "category": "saude-cafes",
       "description": "Suplemento alimentar em pastilhas mastigáveis, sabor maçã verde. Peso líquido de 90 g. Consulte a composição e as orientações de consumo no rótulo.",
-      "price": null,
-      "image": "creatina-maca-verde.webp"
+      "price": 149.9,
+      "image": "creatina-maca-verde.webp",
+      "price_source": "https://www.drogariasaopaulo.com.br/creatina-mastigavel-maca-verde-179p20x83714z628/p"
     },
     {
       "name": "Kit Reconstrutor Capilar",
@@ -23,25 +24,36 @@
       "image": "gel-massagem-extra-forte.webp"
     },
     {
-      "name": "Ampolas Crono Power – Nutrição e Reconstrução",
+      "name": "Ampola Crono Power – Nutrição (10 ml)",
       "category": "cuidados-pessoais",
-      "description": "Ampolas de tratamento capilar Crono Power nas versões Nutrição e Reconstrução, com 10 ml cada. Confirmar se a venda será individual ou em conjunto.",
-      "price": null,
-      "image": "cronopower.webp"
+      "description": "Ampola de tratamento capilar Crono Power, versão Nutrição, com 10 ml. Consulte as orientações de uso no rótulo.",
+      "price": 33.98,
+      "image": "cronopower-nutricao.webp",
+      "price_source": "https://atlanticanaturalbr.com.br/shop/"
+    },
+    {
+      "name": "Ampola Crono Power – Reconstrução (10 ml)",
+      "category": "cuidados-pessoais",
+      "description": "Ampola de tratamento capilar Crono Power, versão Reconstrução, com 10 ml. Consulte as orientações de uso no rótulo.",
+      "price": 33.98,
+      "image": "cronopower-reconstrucao.webp",
+      "price_source": "https://atlanticanaturalbr.com.br/shop/"
     },
     {
       "name": "Aloe Vita (1 litro)",
       "category": "saude-cafes",
       "description": "Suplemento de vitamina C sabor aloe vera, em embalagem de 1 litro. Consulte a composição e as instruções de consumo no rótulo.",
-      "price": null,
-      "image": "aloe-vita.webp"
+      "price": 170,
+      "image": "aloe-vita.webp",
+      "price_source": "https://atlanticanaturalbr.com.br/shop/"
     },
     {
       "name": "Amargo (100 ml)",
       "category": "saude-cafes",
       "description": "Composto líquido à base de gluconolactona, com colina, vitaminas B1 e B6 e extratos vegetais, conforme material fornecido. Conteúdo líquido de 100 ml. Consulte o rótulo.",
-      "price": null,
-      "image": "amargo.webp"
+      "price": 69.98,
+      "image": "amargo.webp",
+      "price_source": "https://atlanticanaturalbr.com.br/shop/"
     }
   ]
 }
