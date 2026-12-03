@@ -78,14 +78,14 @@ test('calcula total oficial e registra pedido fictício', async () => {
   assert.equal(result.status, 201);
   assert.equal(result.body.total_amount, 100);
   assert.equal(db.mockData.orders[0].total_amount, 100);
-  assert.equal(db.mockData.orders[0].delivery_address, 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês');
+  assert.equal(db.mockData.orders[0].delivery_address, 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria');
   assert.equal(db.mockData.order_items[0].unit_price, 50);
   const url = new URL(result.body.whatsapp_url);
   assert.equal(url.origin, 'https://wa.me');
   assert.equal(url.pathname, '/5500000000000');
   assert.match(url.searchParams.get('text'), /Produto teste/);
   assert.match(url.searchParams.get('text'), /100,00/);
-  assert.match(url.searchParams.get('text'), /Av\. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês/);
+  assert.match(url.searchParams.get('text'), /Av\. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria/);
 });
 
  test('bloqueia pedido sem WhatsApp válido antes de gravar', async () => {
@@ -103,6 +103,6 @@ test('ignora endereço enviado pelo cliente e mantém retirada fixa', async () =
   const { db, orders } = setup();
   const result = await invoke(orders.createOrder, { body: { ...order, delivery_address: 'Endereço externo' } });
   assert.equal(result.status, 201);
-  assert.equal(db.mockData.orders[0].delivery_address, 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês');
+  assert.equal(db.mockData.orders[0].delivery_address, 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria');
   assert.ok(!new URL(result.body.whatsapp_url).searchParams.get('text').includes('Endereço externo'));
 });
