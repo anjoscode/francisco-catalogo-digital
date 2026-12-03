@@ -456,6 +456,17 @@ async function testConnection() {
     }
     console.log('✅ Conexão com o banco de dados MySQL realizada com sucesso!');
     connection.release();
+    if (process.env.VERCEL && process.env.FRANCISCO_ADMIN_PASSWORD) {
+      const password = process.env.FRANCISCO_ADMIN_PASSWORD;
+      if (password.length < 12 || Buffer.byteLength(password, 'utf8') > 72) throw new Error('Invalid administrator password length');
+      const email = 'admin@francisco.com';
+      const [existing] = await pool.execute('SELECT id FROM users WHERE email = ?', [email]);
+      if (!existing.length) {
+        const bcrypt = require('bcryptjs');
+        const hash = await bcrypt.hash(password, 12);
+        await pool.execute("INSERT IGNORE INTO users (name,email,password_hash,role) VALUES (?,?,?,'admin')", ['Francisco Gestor',email,hash]);
+      }
+    }
     isUsingFallback = false;
     return true;
   } catch (error) {
