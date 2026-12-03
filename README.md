@@ -340,7 +340,7 @@ sequenceDiagram
 
 O diagrama representa o fluxo esperado quando a API e o banco estão operacionais.
 
-A aplicação também possui uma alternativa de preparação da mensagem diretamente pelo frontend. Nesse cenário, a abertura do WhatsApp não garante que o pedido tenha sido persistido no MySQL.
+O checkout exige uma resposta de sucesso da API antes de disponibilizar a mensagem do WhatsApp. No modo de contingência em memória, o pedido não é persistido no MySQL.
 
 ## Instalação e execução
 
@@ -497,11 +497,12 @@ Caso a porta esteja ocupada, consulte o endereço informado pelo Vite no termina
 
 ### Frontend
 
-O frontend possui suporte à variável `VITE_WHATSAPP_NUMBER` como alternativa ao número configurado pela loja.
+O frontend utiliza `VITE_API_BASE_URL` para configurar o endereço da API e `VITE_WHATSAPP_NUMBER` como alternativa ao número configurado pela loja. Sem configuração da API, utiliza `http://localhost:5000/api`.
 
 Exemplo de configuração em `frontend/.env`:
 
 ```env
+VITE_API_BASE_URL=http://localhost:5000/api
 VITE_WHATSAPP_NUMBER=
 ```
 
@@ -562,7 +563,8 @@ GET /api/products?search=fortune
 | Método | Endpoint | Descrição |
 |---|---|---|
 | POST | `/orders` | Registra um pedido |
-| GET | `/orders` | Lista os pedidos |
+| GET | `/orders` | Lista os pedidos (administrador) |
+| GET | `/orders/:id/items` | Consulta os itens do pedido (administrador) |
 | PATCH | `/orders/:id/status` | Atualiza a situação de um pedido |
 
 ### Configurações
@@ -572,7 +574,7 @@ GET /api/products?search=fortune
 | GET | `/admin/settings` | Consulta as configurações |
 | PUT | `/admin/settings` | Atualiza as configurações |
 
-> As operações administrativas devem ser restritas a usuários autorizados. O reforço da autorização dessas rotas faz parte das melhorias previstas antes da publicação.
+> As rotas de alteração de produtos, categorias e configurações, bem como a consulta e alteração administrativa de pedidos, exigem token JWT de administrador. A listagem de produtos com `all=true` também exige autorização administrativa.
 
 ## Integração com o WhatsApp
 
