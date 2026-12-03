@@ -36,7 +36,7 @@ async function invoke(handler, req) {
 }
 
 const product = { name: 'Produto teste', category_id: 1, price: 50, image_url: '/images/teste.webp' };
-const order = { customer_name: 'Cliente fictício', delivery_address: 'Endereço de teste',
+const order = { customer_name: 'Cliente fictício', 
   payment_method: 'pix', items: [{ product_id: 1, quantity: 2, price: 50 }] };
 
 test('rejeita dados inválidos de produtos sem gravar', async () => {
@@ -78,12 +78,14 @@ test('calcula total oficial e registra pedido fictício', async () => {
   assert.equal(result.status, 201);
   assert.equal(result.body.total_amount, 100);
   assert.equal(db.mockData.orders[0].total_amount, 100);
+  assert.equal(db.mockData.orders[0].delivery_address, 'Av. Papa João Paulo, 5444');
   assert.equal(db.mockData.order_items[0].unit_price, 50);
   const url = new URL(result.body.whatsapp_url);
   assert.equal(url.origin, 'https://wa.me');
   assert.equal(url.pathname, '/5500000000000');
   assert.match(url.searchParams.get('text'), /Produto teste/);
   assert.match(url.searchParams.get('text'), /100,00/);
+  assert.match(url.searchParams.get('text'), /Av\. Papa João Paulo, 5444/);
 });
 
  test('bloqueia pedido sem WhatsApp válido antes de gravar', async () => {
@@ -95,4 +97,12 @@ test('calcula total oficial e registra pedido fictício', async () => {
     assert.equal(db.mockData.orders.length, 0);
     assert.equal(db.mockData.order_items.length, 0);
   }
+});
+
+test('ignora endereço enviado pelo cliente e mantém retirada fixa', async () => {
+  const { db, orders } = setup();
+  const result = await invoke(orders.createOrder, { body: { ...order, delivery_address: 'Endereço externo' } });
+  assert.equal(result.status, 201);
+  assert.equal(db.mockData.orders[0].delivery_address, 'Av. Papa João Paulo, 5444');
+  assert.ok(!new URL(result.body.whatsapp_url).searchParams.get('text').includes('Endereço externo'));
 });
