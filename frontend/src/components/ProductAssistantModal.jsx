@@ -447,7 +447,7 @@ function ProductAssistantModal({
         {/* Cabeçalho do Assistente */}
         <header className="assistant-modal-header">
           <div className="assistant-header-titles">
-            <span className="assistant-badge-pill">✨ Consultoria Rápida</span>
+            <span className="assistant-badge-pill">Consultoria de produtos</span>
             <h2>Encontre o Produto Ideal</h2>
           </div>
           <button
@@ -505,7 +505,7 @@ function ProductAssistantModal({
                     <h4 className="option-title">{option.title}</h4>
                     <p className="option-desc">{option.description}</p>
                   </div>
-                  <span className="option-arrow">→</span>
+                  <span className="option-arrow" aria-hidden="true">›</span>
                 </button>
               ))}
             </div>
