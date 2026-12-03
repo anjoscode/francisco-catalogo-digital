@@ -11,6 +11,7 @@ function ProductQuickView({
   isOpen,
   onClose,
   onAddToCart,
+  remainingQuantity = 100,
   isFavorite = false,
   onToggleFavorite,
   apiBase,
@@ -69,11 +70,7 @@ function ProductQuickView({
     });
 
   const handleAdd = () => {
-    // Adiciona o produto com a quantidade selecionada
-    for (let i = 0; i < quantity; i++) {
-      onAddToCart(product);
-    }
-    onClose();
+    if (quantity <= remainingQuantity && onAddToCart(product, quantity) === true) onClose();
   };
 
   // Extrai informações reais disponíveis na descrição (sem inventar nada)
@@ -185,6 +182,7 @@ function ProductQuickView({
               </p>
             </div>
 
+            {quantity >= remainingQuantity && <p role="status" className="quickview-category">{remainingQuantity === 0 ? 'Quantidade máxima do pedido atingida.' : `Você pode adicionar até ${remainingQuantity} unidade(s) neste pedido.`}</p>}
             {/* Ações: Quantidade e Botão de Adicionar */}
             <div className="quickview-actions">
               <div className="quickview-qty-selector" aria-label="Seletor de quantidade">
@@ -199,8 +197,8 @@ function ProductQuickView({
                 <span className="qty-number" aria-live="polite">{quantity}</span>
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => Math.min(100, q + 1))}
-                  disabled={quantity >= 100}
+                  onClick={() => setQuantity((q) => Math.min(remainingQuantity, q + 1))}
+                  disabled={quantity >= remainingQuantity}
                   aria-label="Aumentar quantidade"
                 >
                   +
@@ -210,6 +208,7 @@ function ProductQuickView({
               <button
                 className="btn-quickview-add"
                 onClick={handleAdd}
+                disabled={quantity > remainingQuantity || !Number.isFinite(Number(product.price)) || Number(product.price) <= 0 || Number(product.is_active ?? 1) !== 1}
                 aria-label={`Adicionar ${quantity} ${quantity === 1 ? 'unidade' : 'unidades'} ao pedido`}
               >
                 Adicionar ao Pedido · {formatPrice(product.price * quantity)}
