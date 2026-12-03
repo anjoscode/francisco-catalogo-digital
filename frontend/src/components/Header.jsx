@@ -13,6 +13,7 @@ function Header({
   onOpenAdmin,
   storeName,
   currentUser,
+  customerAccountsEnabled = false,
   canOpenAdmin = false,
   onOpenAuth,
   onLogout,
@@ -68,7 +69,7 @@ function Header({
           >
             <StorefrontIcon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
-          {currentUser ? (
+          {(customerAccountsEnabled || currentUser?.role === 'admin') && (currentUser ? (
             <details className="store-account">
               <summary>
                 {storefrontNavigation && <StorefrontIcon name="user" />}
@@ -84,7 +85,7 @@ function Header({
               {storefrontNavigation && <StorefrontIcon name="user" />}
               Conta
             </button>
-          )}
+          ))}
           {onOpenFavorites && <button type="button" onClick={onOpenFavorites} aria-label={`Meus favoritos (${favoriteCount})`}><StorefrontIcon name="heart" /><span>Favoritos ({favoriteCount})</span></button>}
           <button
             type="button"
