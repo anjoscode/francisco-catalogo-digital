@@ -356,7 +356,7 @@ function App() {
       return [...prev, { ...product, quantity: 1 }];
     });
 
-    showToast(`"${product.name}" adicionado ao seu pedido! 🛍️`, 'success');
+    showToast(`"${product.name}" adicionado ao seu pedido.`, 'success');
   };
 
   const handleUpdateQuantity = (productId, newQuantity) => {
@@ -570,7 +570,7 @@ function App() {
 
         {!isPreview && <MobileCatalogNav
           onHome={() => { navigateHome(); window.scrollTo(0,0); }}
-          onCatalog={() => { if (!(showFullCatalog || selectedFilterKey !== 'all' || searchTerm.trim()) || favoritesOnly) openCatalog(); else { const toggle = document.querySelector('.catalog-filter-toggle'); if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click(); toggle?.scrollIntoView({block:'center'}); toggle?.focus({preventScroll:true}); } }}
+          onCatalog={() => { if (!(showFullCatalog || selectedFilterKey !== 'all' || searchTerm.trim()) || favoritesOnly) openCatalog(); else scrollToCatalog(); }}
           onFavorites={openFavorites}
           onOrder={() => setIsOrderDrawerOpen(true)}
           onSearch={() => { window.scrollTo(0,0); document.getElementById('store-search-input')?.focus({preventScroll:true}); }}
