@@ -5,10 +5,11 @@ import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 import './OrderDrawer.css';
 
+const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444';
 const paymentOptions = [
-  { value: 'pix', icon: 'pix', title: 'PIX', description: 'Pagamento na entrega ou chave direta' },
-  { value: 'card', icon: 'card', title: 'Cartão na entrega', description: 'Entregador levará a maquininha' },
-  { value: 'cash', icon: 'cash', title: 'Dinheiro na entrega', description: 'Pagamento presencial em espécie' },
+  { value: 'pix', icon: 'pix', title: 'PIX', description: 'Pagamento na retirada ou chave direta' },
+  { value: 'card', icon: 'card', title: 'Cartão na retirada', description: 'Pagamento presencial com cartão' },
+  { value: 'cash', icon: 'cash', title: 'Dinheiro na retirada', description: 'Pagamento presencial em espécie' },
 ];
 
 function errorAttributes(id, error) {
@@ -37,9 +38,7 @@ function OrderDrawer({
   storeSettings, currentUser = null, onShowToast, catalogProducts = [],
 }) {
   const [draftName, setCustomerName] = useState(null);
-  const [draftAddress, setDeliveryAddress] = useState(null);
   const customerName = draftName ?? currentUser?.name ?? '';
-  const deliveryAddress = draftAddress ?? currentUser?.address ?? '';
   const [paymentMethod, setPaymentMethod] = useState('pix');
   const [changeFor, setChangeFor] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
@@ -121,11 +120,6 @@ function OrderDrawer({
       newErrors.name = 'Informe seu nome completo (até 100 caracteres).';
     }
 
-    if (!deliveryAddress.trim()) {
-      newErrors.address = 'Informe o endereço completo (Rua, Número, Bairro e Ponto de Referência).';
-    } else if (deliveryAddress.trim().length < 10 || deliveryAddress.trim().length > 1000) {
-      newErrors.address = 'Informe um endereço entre 10 e 1000 caracteres.';
-    }
 
     if (!paymentOptions.some(option => option.value === paymentMethod)) {
       newErrors.payment = 'Selecione uma forma de pagamento obrigatória.';
@@ -155,7 +149,7 @@ function OrderDrawer({
 
     if (!validateForm()) {
       if (onShowToast) {
-        onShowToast('Preencha os campos obrigatórios destacados para entrega e pagamento.', 'error');
+        onShowToast('Preencha os campos obrigatórios destacados para retirada e pagamento.', 'error');
       }
       return;
     }
@@ -170,7 +164,6 @@ function OrderDrawer({
         body: JSON.stringify({
           customer_name: customerName.trim(),
           customer_phone: String(currentUser?.phone || '').replace(/\D/g, '').slice(0, 20) || 'Direto no WhatsApp',
-          delivery_address: deliveryAddress.trim(),
           payment_method: paymentMethod,
           change_for: paymentMethod === 'cash' ? changeFor.trim() : '',
           notes: orderNotes.trim(),
@@ -264,7 +257,7 @@ function OrderDrawer({
             <div className="order-empty">
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
               <h3 role="status">Mensagem pronta para o WhatsApp</h3>
-              <p>Seu pedido foi registrado. Abra o WhatsApp, confira a conversa e envie a mensagem para combinar a entrega com a loja.</p>
+              <p>Seu pedido foi registrado. Abra o WhatsApp, confira a conversa e envie a mensagem para confirmar o horário de retirada com a loja.</p>
               <a className="order-primary" href={preparedMessage.whatsappUrl}>
                 <StorefrontIcon name="message" /> Abrir WhatsApp
               </a>
@@ -314,25 +307,25 @@ function OrderDrawer({
                 <h3 className="order-section-title" id="order-summary-title"><StorefrontIcon name="tag" /> Resumo do pedido</h3>
                 <dl>
                   <div><dt>Subtotal</dt><dd>{totalLabel}</dd></div>
-                  <div><dt>Entrega</dt><dd>A combinar</dd></div>
+                  <div><dt>Modalidade</dt><dd>Retirada no local</dd></div>
                   <div><dt>Total estimado dos produtos</dt><dd>{totalLabel}</dd></div>
                 </dl>
               </section>
 
               <form id="order-delivery-form" className="order-form" onSubmit={handleCheckout} noValidate>
                 <div className="order-form-heading">
-                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Dados para entrega presencial</h3>
+                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Dados para retirada</h3>
                   <p>Campos obrigatórios marcados com *</p>
                 </div>
                 <OrderField id="drawer-name" label="Seu nome" icon="user" error={errors.name}>
                   <input id="drawer-name" name="name" autoComplete="name" maxLength={100} required value={customerName} placeholder="Nome e sobrenome"
                     {...errorAttributes('drawer-name', errors.name)} onChange={(event) => updateField(setCustomerName, 'name', event.target.value)} />
                 </OrderField>
-                <OrderField id="drawer-address" label="Endereço completo para entrega" icon="pin" error={errors.address}>
-                  <textarea id="drawer-address" name="street-address" maxLength={1000} autoComplete="street-address" required rows={2}
-                    value={deliveryAddress} placeholder="Rua, número, bairro, complemento e referência"
-                    {...errorAttributes('drawer-address', errors.address)} onChange={(event) => updateField(setDeliveryAddress, 'address', event.target.value)} />
-                </OrderField>
+                <section className="order-summary" aria-label="Local de retirada">
+                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Retirada no local</h3>
+                  <p><strong>{PICKUP_ADDRESS}</strong></p>
+                  <p>Confirme o horário de retirada pelo WhatsApp.</p>
+                </section>
                 <fieldset className="order-payments" aria-describedby={errors.payment ? 'order-payment-error' : undefined}>
                   <legend><StorefrontIcon name="card" /> Forma de pagamento <span className="order-required" aria-hidden="true">*</span></legend>
                   {paymentOptions.map(({ value, icon, title, description }) => (
