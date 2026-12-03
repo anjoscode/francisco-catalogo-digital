@@ -9,7 +9,13 @@
     "description": "521 Hera VIP é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/6782a270-c6f3-4b73-bdcc-c4514fc50282.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-hera-vip-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/6782a270-c6f3-4b73-bdcc-c4514fc50282.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/6782a270-c6f3-4b73-bdcc-c4514fc50282.jpeg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 VIP Woman — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "521-hera-vip:100",
@@ -21,7 +27,13 @@
     "description": "521 Hera VIP é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8395f721-9014-459d-a834-bffb23ad1708.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-hera-vip-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8395f721-9014-459d-a834-bffb23ad1708.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8395f721-9014-459d-a834-bffb23ad1708.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 VIP Woman — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "521-number-men:15",
@@ -42,6 +54,12 @@
       ],
       "description": "Fragrância de perfil verde e refrescante, com nuances de lavanda e gengibre.",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 Men — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -63,6 +81,12 @@
       ],
       "description": "Fragrância de perfil verde e refrescante, com nuances de lavanda e gengibre.",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 Men — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -78,7 +102,13 @@
     "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1cb19ab6-45ae-478a-ad65-beb1a11876d9.jpeg",
     "aliases": [
       "Deo Colônia 521 Sexy's - 15ml"
-    ]
+    ],
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 Sexy — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "521-sexys:100",
@@ -90,7 +120,13 @@
     "description": "521 Sexy's é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ae55a321-6c1f-4feb-a509-bcf58457010d.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-sexys-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ae55a321-6c1f-4feb-a509-bcf58457010d.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ae55a321-6c1f-4feb-a509-bcf58457010d.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 Sexy — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "521-vip-black:15",
@@ -112,6 +148,12 @@
       ],
       "description": "Perfil aromático com contraste entre absinto, lavanda e doçura de baunilha.",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "212 VIP Black — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -134,6 +176,12 @@
       ],
       "description": "Perfil aromático com contraste entre absinto, lavanda e doçura de baunilha.",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "212 VIP Black — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -157,6 +205,12 @@
       ],
       "description": "Combinação de nuances frutadas de maracujá com gengibre e frescor de hortelã.",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 VIP Men — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -179,6 +233,12 @@
       ],
       "description": "Combinação de nuances frutadas de maracujá com gengibre e frescor de hortelã.",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "212 VIP Men — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -191,7 +251,13 @@
     "description": "521 VIP Rose é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "/images/521-vip-rose-15ml.webp",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-rose-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/cbd1f7e5-9c6e-4228-bca9-3e127d520bf7.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/cbd1f7e5-9c6e-4228-bca9-3e127d520bf7.jpeg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "212 VIP Rosé — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "521-vip-rose:100",
@@ -203,7 +269,13 @@
     "description": "521 VIP Rose é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/e0518de3-368f-4800-9b87-fc4cbe0a4ce6.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-521-vip-rose-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e0518de3-368f-4800-9b87-fc4cbe0a4ce6.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e0518de3-368f-4800-9b87-fc4cbe0a4ce6.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "212 VIP Rosé — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "521-vip-rose-elixir:15",
@@ -263,7 +335,12 @@
     "description": "Al-Asad é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/62b1d4a2-5980-4f1e-a40a-a12e4eff1c29.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-al-asad-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/62b1d4a2-5980-4f1e-a40a-a12e4eff1c29.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/62b1d4a2-5980-4f1e-a40a-a12e4eff1c29.jpg",
+    "olfactory": {
+      "character": "Quente e especiado",
+      "description": "Com caráter intenso, remete aos acordes quentes e especiados da perfumaria árabe.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-al-asad/"
+    }
   },
   {
     "key": "al-asad:100",
@@ -275,7 +352,12 @@
     "description": "Al-Asad é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/487524d7-6edd-4d33-a9f6-9c30db6e7e3e.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-al-asad-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/487524d7-6edd-4d33-a9f6-9c30db6e7e3e.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/487524d7-6edd-4d33-a9f6-9c30db6e7e3e.jpg",
+    "olfactory": {
+      "character": "Quente e especiado",
+      "description": "Com caráter intenso, remete aos acordes quentes e especiados da perfumaria árabe.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-al-asad/"
+    }
   },
   {
     "key": "alpha-intense:15",
@@ -338,7 +420,13 @@
     "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e1e0ce2a-a0ef-4614-8ebb-bd9d430d4a97.jpeg",
     "aliases": [
       "Amore (Inspirado em J'adore) - 15ml"
-    ]
+    ],
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "J'adore — Dior",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "amore-mio:100",
@@ -350,7 +438,13 @@
     "description": "Amore Mio é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ef7022b3-8abf-467b-a0b0-20ec2c63e9c8.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-amore-mio-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ef7022b3-8abf-467b-a0b0-20ec2c63e9c8.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ef7022b3-8abf-467b-a0b0-20ec2c63e9c8.jpg",
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "J'adore — Dior",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "angel-elixir:15",
@@ -392,7 +486,13 @@
     "description": "Angeli é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/322844e4-cc1a-490f-86ae-70fb4ded39e9.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-angeli-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/322844e4-cc1a-490f-86ae-70fb4ded39e9.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/322844e4-cc1a-490f-86ae-70fb4ded39e9.jpeg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Angel — Thierry Mugler",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "angeli:100",
@@ -404,7 +504,13 @@
     "description": "Angeli é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/f0914291-8454-4774-a58f-b0d255f0b065.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-angeli-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/f0914291-8454-4774-a58f-b0d255f0b065.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/f0914291-8454-4774-a58f-b0d255f0b065.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Angel — Thierry Mugler",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "aqua-for-men:15",
@@ -423,6 +529,12 @@
         "Notas cítricas"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Aromático",
+      "reference": "Acqua Di Giò — Armani",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -442,6 +554,12 @@
         "Notas cítricas"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Aromático",
+      "reference": "Acqua Di Giò — Armani",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -484,7 +602,13 @@
     "description": "Athenna é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a9e372ec-d10c-4ccc-877a-c9248ff32a00.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-athenna-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a9e372ec-d10c-4ccc-877a-c9248ff32a00.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a9e372ec-d10c-4ccc-877a-c9248ff32a00.jpeg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Olympéa — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "athenna:100",
@@ -496,7 +620,13 @@
     "description": "Athenna é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/44cc1ddb-8367-469c-a87e-eb7686edca48.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-athenna-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/44cc1ddb-8367-469c-a87e-eb7686edca48.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/44cc1ddb-8367-469c-a87e-eb7686edca48.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Olympéa — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "bali:15",
@@ -560,6 +690,12 @@
     "olfactory": {
       "family": "Cítrica aromática",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Armani Code — Armani",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -576,6 +712,12 @@
     "olfactory": {
       "family": "Cítrica aromática",
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Armani Code — Armani",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -597,6 +739,12 @@
         "Fava tonka"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Silver Scent — Jacques Bogart",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -618,6 +766,12 @@
         "Fava tonka"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Silver Scent — Jacques Bogart",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -641,7 +795,12 @@
     },
     "aliases": [
       "Champion Men's - 15ml"
-    ]
+    ],
+    "referenceTable": {
+      "family": "Aromático",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "champion:100",
@@ -661,6 +820,11 @@
         "Madeira de guaiaco"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Aromático",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -673,7 +837,13 @@
     "description": "Cloes é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/15e49b3c-8688-4d90-b9c1-48c117fd7e93.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-cloes-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/15e49b3c-8688-4d90-b9c1-48c117fd7e93.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/15e49b3c-8688-4d90-b9c1-48c117fd7e93.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Chloé",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "cloes:100",
@@ -685,7 +855,13 @@
     "description": "Cloes é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d4067733-e026-4507-ad6e-94b3646848ed.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-cloes-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d4067733-e026-4507-ad6e-94b3646848ed.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d4067733-e026-4507-ad6e-94b3646848ed.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Chloé",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "club-for-men:15",
@@ -697,7 +873,12 @@
     "description": "Club For Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/b52f3c27-bf57-4477-a8ff-899aa85e5018.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-club-for-men-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b52f3c27-bf57-4477-a8ff-899aa85e5018.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b52f3c27-bf57-4477-a8ff-899aa85e5018.jpg",
+    "olfactory": {
+      "character": "Amadeirado intenso",
+      "description": "A característica amadeirada é o destaque desta fragrância de presença marcante.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-club-for-men/"
+    }
   },
   {
     "key": "club-for-men:100",
@@ -709,7 +890,12 @@
     "description": "Club For Men é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/4f79d13b-41a3-48d4-adaa-bc091a256c5d.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-club-for-men-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4f79d13b-41a3-48d4-adaa-bc091a256c5d.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4f79d13b-41a3-48d4-adaa-bc091a256c5d.jpg",
+    "olfactory": {
+      "character": "Amadeirado intenso",
+      "description": "A característica amadeirada é o destaque desta fragrância de presença marcante.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-club-for-men/"
+    }
   },
   {
     "key": "crazy-love:15",
@@ -721,7 +907,13 @@
     "description": "Crazy Love é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8fa4bc85-2ee1-457e-a958-3c0b35f89137.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-crazy-love-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8fa4bc85-2ee1-457e-a958-3c0b35f89137.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8fa4bc85-2ee1-457e-a958-3c0b35f89137.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Chanel N°5",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "crazy-love:100",
@@ -733,7 +925,13 @@
     "description": "Crazy Love é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/358cb54f-14a5-48b0-9d74-2d3d0811e6e2.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-crazy-love-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/358cb54f-14a5-48b0-9d74-2d3d0811e6e2.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/358cb54f-14a5-48b0-9d74-2d3d0811e6e2.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Chanel N°5",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "dark-bloom:15",
@@ -753,6 +951,11 @@
         "Cedro"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "reference": "Bleu de Chanel — Chanel",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -773,6 +976,11 @@
         "Cedro"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "reference": "Bleu de Chanel — Chanel",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -785,7 +993,13 @@
     "description": "Esplêndida é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/fec9eacb-2762-420f-beb1-df8506354094.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-esplendida-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/fec9eacb-2762-420f-beb1-df8506354094.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/fec9eacb-2762-420f-beb1-df8506354094.jpg",
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "Scandal — Jean Paul Gaultier",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "esplendida:100",
@@ -797,7 +1011,13 @@
     "description": "Esplêndida é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/34de1ea7-ebf2-4089-8954-18f7bffd1fc5.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-esplendida-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/34de1ea7-ebf2-4089-8954-18f7bffd1fc5.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/34de1ea7-ebf2-4089-8954-18f7bffd1fc5.jpg",
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "Scandal — Jean Paul Gaultier",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "euphorica:15",
@@ -809,7 +1029,13 @@
     "description": "Euphorica é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/4ebc54cb-9826-4c23-83e8-2e457b6d9068.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-euphorica-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4ebc54cb-9826-4c23-83e8-2e457b6d9068.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/4ebc54cb-9826-4c23-83e8-2e457b6d9068.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Euphoria — Calvin Klein",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "euphorica:100",
@@ -821,7 +1047,13 @@
     "description": "Euphorica é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/16466576-70e8-448c-ad01-d032872c19b9.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-euphorica-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/16466576-70e8-448c-ad01-d032872c19b9.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/16466576-70e8-448c-ad01-d032872c19b9.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Euphoria — Calvin Klein",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "f-lavina:15",
@@ -881,7 +1113,13 @@
     "description": "Fama é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/eb198f5a-b0c8-4e2e-8218-f55fea86913b.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fama-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/eb198f5a-b0c8-4e2e-8218-f55fea86913b.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/eb198f5a-b0c8-4e2e-8218-f55fea86913b.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Fame — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "fama:100",
@@ -893,7 +1131,13 @@
     "description": "Fama é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ad586592-d8e0-44c0-9e76-7d27ca538078.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fama-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ad586592-d8e0-44c0-9e76-7d27ca538078.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ad586592-d8e0-44c0-9e76-7d27ca538078.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Fame — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "fantastic:15",
@@ -905,7 +1149,13 @@
     "description": "Fantastic é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/40f9d18e-aeaf-4d22-8aac-585ebed6be67.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fantastic-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/40f9d18e-aeaf-4d22-8aac-585ebed6be67.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/40f9d18e-aeaf-4d22-8aac-585ebed6be67.jpg",
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "Fantasy — Britney Spears",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "fantastic:100",
@@ -917,7 +1167,13 @@
     "description": "Fantastic é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/88f80b98-7fb3-4417-bed1-cde869689ba4.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-fantastic-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/88f80b98-7fb3-4417-bed1-cde869689ba4.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/88f80b98-7fb3-4417-bed1-cde869689ba4.jpg",
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "Fantasy — Britney Spears",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "for-you:15",
@@ -961,6 +1217,12 @@
         "Acordes ambarados"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "One Million — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -981,6 +1243,12 @@
         "Acordes ambarados"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "One Million — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1017,7 +1285,13 @@
     "description": "Gabby é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/9430fa91-8054-4285-bfbd-e1ae9857cacf.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-gabby-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9430fa91-8054-4285-bfbd-e1ae9857cacf.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9430fa91-8054-4285-bfbd-e1ae9857cacf.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Gabriela Sabatini",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "gabby:100",
@@ -1029,7 +1303,13 @@
     "description": "Gabby é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/17d1dbaa-2ce3-4b28-9aec-da2d725ad141.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-gabby-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/17d1dbaa-2ce3-4b28-9aec-da2d725ad141.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/17d1dbaa-2ce3-4b28-9aec-da2d725ad141.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Gabriela Sabatini",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "good-woman:15",
@@ -1041,7 +1321,13 @@
     "description": "Good Woman é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ed9e05f5-617e-4445-8c9b-71e8572c21e9.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-good-woman-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ed9e05f5-617e-4445-8c9b-71e8572c21e9.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ed9e05f5-617e-4445-8c9b-71e8572c21e9.jpg",
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "Good Girl — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "good-woman:100",
@@ -1053,7 +1339,13 @@
     "description": "Good Woman é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3d9e8cdd-47cc-40f4-b61c-22338a70ba2e.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-good-woman-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3d9e8cdd-47cc-40f4-b61c-22338a70ba2e.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3d9e8cdd-47cc-40f4-b61c-22338a70ba2e.jpg",
+    "referenceTable": {
+      "family": "Frutal",
+      "reference": "Good Girl — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "idoll:15",
@@ -1065,7 +1357,13 @@
     "description": "Idoll é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8a171b3e-8b1c-43b6-bbd1-db1d7b053d40.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-idoll-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8a171b3e-8b1c-43b6-bbd1-db1d7b053d40.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8a171b3e-8b1c-43b6-bbd1-db1d7b053d40.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Idôle — Lancôme",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "idoll:100",
@@ -1077,7 +1375,13 @@
     "description": "Idoll é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/19523038-f853-40b7-804a-fa21439b9daa.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-idoll-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/19523038-f853-40b7-804a-fa21439b9daa.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/19523038-f853-40b7-804a-fa21439b9daa.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Idôle — Lancôme",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "imortal:15",
@@ -1089,7 +1393,13 @@
     "description": "Imortal é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/39bf9755-8129-4e3b-ac2a-ea8b99011c14.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/39bf9755-8129-4e3b-ac2a-ea8b99011c14.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/39bf9755-8129-4e3b-ac2a-ea8b99011c14.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Invictus — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "imortal:100",
@@ -1101,7 +1411,13 @@
     "description": "Imortal é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/07845ddc-87a7-4d06-bc86-47b7d30350a0.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-imortal-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/07845ddc-87a7-4d06-bc86-47b7d30350a0.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/07845ddc-87a7-4d06-bc86-47b7d30350a0.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Invictus — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "imortal-black:15",
@@ -1137,7 +1453,22 @@
     "description": "Indomável é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ef0e207d-0581-454c-b18e-92ec93fd2b4b.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ef0e207d-0581-454c-b18e-92ec93fd2b4b.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ef0e207d-0581-454c-b18e-92ec93fd2b4b.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Sauvage — Dior",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Fresco e amadeirado",
+      "notes": [
+        "Bergamota",
+        "Ambroxan"
+      ],
+      "description": "O contraste entre o frescor da bergamota e as nuances amadeiradas define o perfil.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-indom-vel/"
+    }
   },
   {
     "key": "indomavel:100",
@@ -1149,7 +1480,22 @@
     "description": "Indomável é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/7d321bf7-a804-4112-b76b-5fa354d5a3a2.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-indomavel-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7d321bf7-a804-4112-b76b-5fa354d5a3a2.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/7d321bf7-a804-4112-b76b-5fa354d5a3a2.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Sauvage — Dior",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Fresco e amadeirado",
+      "notes": [
+        "Bergamota",
+        "Ambroxan"
+      ],
+      "description": "O contraste entre o frescor da bergamota e as nuances amadeiradas define o perfil.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-indom-vel/"
+    }
   },
   {
     "key": "indomavel-elixir:15",
@@ -1185,7 +1531,12 @@
     "description": "J Alphaa é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/316263f3-9c78-4833-ac1d-872b98ef866a.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-j-alphaa-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/316263f3-9c78-4833-ac1d-872b98ef866a.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/316263f3-9c78-4833-ac1d-872b98ef866a.jpg",
+    "olfactory": {
+      "character": "Amadeirado com frescor oriental",
+      "description": "Une caráter amadeirado e nuances orientais frescas.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-j-alphaa/"
+    }
   },
   {
     "key": "j-alphaa:100",
@@ -1197,7 +1548,12 @@
     "description": "J Alphaa é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/9e9a4ce2-9d6e-4798-803a-8ab2d3b1a275.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-j-alphaa-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9e9a4ce2-9d6e-4798-803a-8ab2d3b1a275.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/9e9a4ce2-9d6e-4798-803a-8ab2d3b1a275.jpg",
+    "olfactory": {
+      "character": "Amadeirado com frescor oriental",
+      "description": "Une caráter amadeirado e nuances orientais frescas.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-j-alphaa/"
+    }
   },
   {
     "key": "khalifa:15",
@@ -1217,6 +1573,12 @@
         "Lavanda"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Animale For Men",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1237,6 +1599,12 @@
         "Lavanda"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Animale For Men",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1249,7 +1617,13 @@
     "description": "La Bella é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/80b4db8a-2136-424a-9038-d96883706ab8.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-la-bella-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/80b4db8a-2136-424a-9038-d96883706ab8.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/80b4db8a-2136-424a-9038-d96883706ab8.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "La Vie Est Belle — Lancôme",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "la-bella:100",
@@ -1261,7 +1635,13 @@
     "description": "La Bella é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/bfd433cf-14fb-4fe6-92c8-4407b4ed86a6.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-la-bella-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/bfd433cf-14fb-4fe6-92c8-4407b4ed86a6.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/bfd433cf-14fb-4fe6-92c8-4407b4ed86a6.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "La Vie Est Belle — Lancôme",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "libert:15",
@@ -1345,7 +1725,13 @@
     "description": "Luxuria é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/b557a6a4-126e-4d3a-9a6e-68b6f3cb5381.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/saluspopuli/fragrancia-luxuria-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b557a6a4-126e-4d3a-9a6e-68b6f3cb5381.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/b557a6a4-126e-4d3a-9a6e-68b6f3cb5381.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "La Nuit Trésor — Lancôme",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "luxuria:100",
@@ -1357,7 +1743,13 @@
     "description": "Luxuria é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/430eacdd-e09b-46a5-a989-0e1e1563ce72.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-luxuria-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/430eacdd-e09b-46a5-a989-0e1e1563ce72.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/430eacdd-e09b-46a5-a989-0e1e1563ce72.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "La Nuit Trésor — Lancôme",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "madeleine:15",
@@ -1369,7 +1761,13 @@
     "description": "Madeleine é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d94597e2-6af6-4f42-97bc-1777b0d7910a.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-madeleine-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d94597e2-6af6-4f42-97bc-1777b0d7910a.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d94597e2-6af6-4f42-97bc-1777b0d7910a.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Coco Mademoiselle — Chanel",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "madeleine:100",
@@ -1381,7 +1779,13 @@
     "description": "Madeleine é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a1360614-0cb7-4099-834c-b2c281816c92.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-madeleine-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a1360614-0cb7-4099-834c-b2c281816c92.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a1360614-0cb7-4099-834c-b2c281816c92.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Coco Mademoiselle — Chanel",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "many:15",
@@ -1417,7 +1821,12 @@
     "description": "Match é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a7074cde-312d-403a-809a-d96700d69dd8.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-match-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a7074cde-312d-403a-809a-d96700d69dd8.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a7074cde-312d-403a-809a-d96700d69dd8.jpg",
+    "olfactory": {
+      "character": "Adocicado e envolvente",
+      "description": "Uma fragrância de perfil doce, indicada para quem prefere aromas envolventes.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-match/"
+    }
   },
   {
     "key": "match:100",
@@ -1429,7 +1838,12 @@
     "description": "Match é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/f4a58fc8-b422-4182-96be-a4b373cb300b.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-match-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/f4a58fc8-b422-4182-96be-a4b373cb300b.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/f4a58fc8-b422-4182-96be-a4b373cb300b.jpg",
+    "olfactory": {
+      "character": "Adocicado e envolvente",
+      "description": "Uma fragrância de perfil doce, indicada para quem prefere aromas envolventes.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-match/"
+    }
   },
   {
     "key": "miss-charm:15",
@@ -1441,7 +1855,13 @@
     "description": "Miss Charm é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a9ccc62c-a650-4c8a-a6d4-ef41755587e8.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-miss-charm-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a9ccc62c-a650-4c8a-a6d4-ef41755587e8.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a9ccc62c-a650-4c8a-a6d4-ef41755587e8.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Miss Dior — Dior",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "miss-charm:100",
@@ -1453,7 +1873,13 @@
     "description": "Miss Charm é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/ca8190e0-65d6-4967-9557-50be683bbfe4.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-miss-charm-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ca8190e0-65d6-4967-9557-50be683bbfe4.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/ca8190e0-65d6-4967-9557-50be683bbfe4.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "Miss Dior — Dior",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "ocean-elixir:15",
@@ -1570,6 +1996,12 @@
         "Baunilha"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Phantom — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1591,6 +2023,12 @@
         "Baunilha"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Phantom — Paco Rabanne",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1612,6 +2050,12 @@
         "Cacau"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Bad Boy — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1633,6 +2077,12 @@
         "Cacau"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Bad Boy — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1656,7 +2106,13 @@
     },
     "aliases": [
       "Polo Club Men's - 15ml"
-    ]
+    ],
+    "referenceTable": {
+      "family": "Aromático",
+      "reference": "Polo Blue — Ralph Lauren",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "polo-club:100",
@@ -1676,6 +2132,12 @@
         "Manjericão"
       ],
       "source": "https://atlanticanatural.shop/nicho/perfumaria/"
+    },
+    "referenceTable": {
+      "family": "Aromático",
+      "reference": "Polo Blue — Ralph Lauren",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
     }
   },
   {
@@ -1688,7 +2150,23 @@
     "description": "Racing Car é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/a7986451-53a1-409a-bd66-b2bdf52c6457.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-racing-car-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a7986451-53a1-409a-bd66-b2bdf52c6457.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/a7986451-53a1-409a-bd66-b2bdf52c6457.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Ferrari Black — Ferrari",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Cítrico e amadeirado",
+      "notes": [
+        "Maçã-vermelha",
+        "Ameixa",
+        "Baunilha"
+      ],
+      "description": "Uma composição de caráter fresco, com nuances frutadas e um toque de baunilha.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-racing-car/"
+    }
   },
   {
     "key": "racing-car:100",
@@ -1700,7 +2178,23 @@
     "description": "Racing Car é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/8465cfcf-4a6b-4693-b9ab-80fd1b52cacb.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-racing-car-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8465cfcf-4a6b-4693-b9ab-80fd1b52cacb.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/8465cfcf-4a6b-4693-b9ab-80fd1b52cacb.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Ferrari Black — Ferrari",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Cítrico e amadeirado",
+      "notes": [
+        "Maçã-vermelha",
+        "Ameixa",
+        "Baunilha"
+      ],
+      "description": "Uma composição de caráter fresco, com nuances frutadas e um toque de baunilha.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-racing-car/"
+    }
   },
   {
     "key": "rouge:15",
@@ -1764,7 +2258,13 @@
     "description": "Scent é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/d110d733-f4dc-483c-91ff-8ed96312d363.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-scent-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d110d733-f4dc-483c-91ff-8ed96312d363.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/d110d733-f4dc-483c-91ff-8ed96312d363.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "CH Men — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "scent:100",
@@ -1776,7 +2276,13 @@
     "description": "Scent é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/43be4180-2cc0-4a5a-ad9e-5b232ab82c18.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-scent-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/43be4180-2cc0-4a5a-ad9e-5b232ab82c18.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/43be4180-2cc0-4a5a-ad9e-5b232ab82c18.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "CH Men — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "ser:15",
@@ -1812,7 +2318,22 @@
     "description": "The Boss é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/e51efcee-2b67-4de4-a31f-b641c11761f2.jpeg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-the-boss-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e51efcee-2b67-4de4-a31f-b641c11761f2.jpeg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/e51efcee-2b67-4de4-a31f-b641c11761f2.jpeg",
+    "referenceTable": {
+      "family": "Oriental",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Amadeirado e especiado",
+      "notes": [
+        "Maçã",
+        "Canela",
+        "Madeiras"
+      ],
+      "description": "A maçã e a canela acrescentam um toque frutado e especiado à base de madeiras.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-the-boss/"
+    }
   },
   {
     "key": "the-boss:100",
@@ -1824,7 +2345,22 @@
     "description": "The Boss é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/08f25bdd-7c25-4bd3-b473-eda8e0bd75e2.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-the-boss-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/08f25bdd-7c25-4bd3-b473-eda8e0bd75e2.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/08f25bdd-7c25-4bd3-b473-eda8e0bd75e2.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Amadeirado e especiado",
+      "notes": [
+        "Maçã",
+        "Canela",
+        "Madeiras"
+      ],
+      "description": "A maçã e a canela acrescentam um toque frutado e especiado à base de madeiras.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-the-boss/"
+    }
   },
   {
     "key": "the-boss-elixir:15",
@@ -1884,7 +2420,13 @@
     "description": "Vênus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/3dcc60ab-cca0-41e3-abb0-193294778c69.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-venus-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3dcc60ab-cca0-41e3-abb0-193294778c69.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/3dcc60ab-cca0-41e3-abb0-193294778c69.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "CH Women — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "venus:100",
@@ -1896,7 +2438,13 @@
     "description": "Vênus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/1ece3ba6-cd73-466d-9e96-7fbd598f78d6.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-venus-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1ece3ba6-cd73-466d-9e96-7fbd598f78d6.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/1ece3ba6-cd73-466d-9e96-7fbd598f78d6.jpg",
+    "referenceTable": {
+      "family": "Floral",
+      "reference": "CH Women — Carolina Herrera",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "very-summer:15",
@@ -1908,7 +2456,13 @@
     "description": "Very Summer é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/2f41841d-5d69-4424-ac2d-86f2f408eb2d.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-very-summer-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/2f41841d-5d69-4424-ac2d-86f2f408eb2d.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/2f41841d-5d69-4424-ac2d-86f2f408eb2d.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Light Blue — Dolce & Gabbana",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "very-summer:100",
@@ -1920,7 +2474,13 @@
     "description": "Very Summer é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/74dcc301-4841-47cc-a198-24483880cb2e.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-very-summer-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/74dcc301-4841-47cc-a198-24483880cb2e.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/74dcc301-4841-47cc-a198-24483880cb2e.jpg",
+    "referenceTable": {
+      "family": "Oriental",
+      "reference": "Light Blue — Dolce & Gabbana",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    }
   },
   {
     "key": "wolf:15",
@@ -2010,7 +2570,23 @@
     "description": "Zeus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 15 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/dadd1172-cafb-4217-a68c-0c057eecadd0.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-zeus-15ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/dadd1172-cafb-4217-a68c-0c057eecadd0.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/dadd1172-cafb-4217-a68c-0c057eecadd0.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Polo Green — Ralph Lauren",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Verde e amadeirado",
+      "notes": [
+        "Pinho",
+        "Couro",
+        "Tabaco"
+      ],
+      "description": "A presença de notas verdes e de pinho contrasta com nuances de couro e tabaco.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-zeus/"
+    }
   },
   {
     "key": "zeus:100",
@@ -2022,6 +2598,22 @@
     "description": "Zeus é uma fragrância da linha Bortoletto, da Atlântica Natural, em frasco de 100 ml.",
     "image": "https://s3.amazonaws.com/atlanticafiles/produtos/586b301c-c729-496a-a283-a06dab6b9f6b.jpg",
     "source": "https://loja.atlanticanatural.com.br/produtos/fragrancia-zeus-100ml",
-    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/586b301c-c729-496a-a283-a06dab6b9f6b.jpg"
+    "imageSource": "https://s3.amazonaws.com/atlanticafiles/produtos/586b301c-c729-496a-a283-a06dab6b9f6b.jpg",
+    "referenceTable": {
+      "family": "Amadeirado",
+      "reference": "Polo Green — Ralph Lauren",
+      "source": "https://bortolettoperfumesbrasil.com.br/wp-content/uploads/2025/01/5.-Tabela-Olfativa-Dezembro-2024.pdf",
+      "edition": "Dezembro de 2024"
+    },
+    "olfactory": {
+      "character": "Verde e amadeirado",
+      "notes": [
+        "Pinho",
+        "Couro",
+        "Tabaco"
+      ],
+      "description": "A presença de notas verdes e de pinho contrasta com nuances de couro e tabaco.",
+      "source": "https://atlanticanatural.shop/produto/fragr-ncia-zeus/"
+    }
   }
 ]
