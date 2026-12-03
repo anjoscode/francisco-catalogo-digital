@@ -81,8 +81,8 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/581569c0-3fa3-4862-a036-88a6f9c7c9cd.png",
+      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
       "is_active": 1
     },
     {
@@ -93,8 +93,8 @@
       "price_source": "https://atlanticanaturalbr.com.br/marca/atlantica-natural/page/15/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/e50d83fa-8258-48ac-867b-fadc2adac8b4.png",
+      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
       "is_active": 1
     },
     {
@@ -117,8 +117,8 @@
       "price_source": "https://atlanticanaturalbr.com.br/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/c0466269-814a-4e8f-9734-30d759e8c625.jpg",
+      "image_status": "foto da página do produto verificada visualmente",
       "is_active": 1
     },
     {
@@ -129,8 +129,8 @@
       "price_source": "https://atlanticanaturalbr.com.br/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/a15e47ff-a83e-476e-a347-f6499d493c8e.jpg",
+      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
       "is_active": 1
     },
     {
@@ -153,8 +153,8 @@
       "price_source": "https://atlanticanaturalbr.com.br/product-category/cosmetico-ozonizado/page/3/?view_mode=list",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/4d4d8273-8817-48c2-8bc2-cb14b507cb08.jpg",
+      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
       "is_active": 1
     },
     {
@@ -177,20 +177,20 @@
       "price_source": "https://profitcosmeticos.com.br/produto/aloe-vera-98-hidratante-200g/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
+      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/2ac23f5d-ebda-42da-a48c-3fef8b57fe71.jpg",
+      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
       "is_active": 1
     },
     {
-      "name": "Esfoliante Corporal Ozonizado (250 ml)",
+      "name": "Esfoliante Corporal Ozonizado (250 g)",
       "category": "cuidados-pessoais",
-      "description": "Esfoliante corporal ozonizado, em embalagem de 250 ml. Consulte as orientações de uso na embalagem.",
+      "description": "Esfoliante corporal ozonizado, em embalagem de 250 g conforme o rótulo original. Consulte as orientações de uso na embalagem.",
       "price": 109.98,
       "price_source": "https://atlantica.lojah.app/br",
-      "price_type": "preço ao cliente divulgado em catálogo de revenda",
+      "price_type": "preço ao cliente divulgado em catálogo de revenda; catálogo textual usa 250 ml, rótulo original indica 250 g",
       "price_checked_at": "2026-12-03",
       "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/6e4b77a4-d9cb-4c5b-b06a-56170b359053.jpg",
-      "image_status": "referência fotográfica previamente registrada no projeto",
+      "image_status": "foto da página do produto verificada visualmente",
       "is_active": 1
     }
   ]
