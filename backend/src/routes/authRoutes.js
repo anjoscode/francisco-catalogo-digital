@@ -7,7 +7,7 @@ const authController = require('../controllers/authController');
 const { verifyToken } = require('../middlewares/authMiddleware');
 
 // POST /api/auth/register -> Cadastro de novos clientes
-router.post('/register', limitRegistration, validateCredentials, validateRegistration, authController.register);
+router.post('/register', (req, res, next) => process.env.ENABLE_CUSTOMER_ACCOUNTS === 'true' ? next() : res.status(403).json({ erro: 'Cadastro de clientes temporariamente desativado.' }), limitRegistration, validateCredentials, validateRegistration, authController.register);
 
 // POST /api/auth/login -> Login unificado (clientes e administradores)
 router.post('/login', limitLogin, validateCredentials, authController.login);
