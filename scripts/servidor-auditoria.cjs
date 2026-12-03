@@ -13,7 +13,7 @@ const categories = [
 ];
 const products = categories.flatMap(c=>Array.from({length:4},(_,i)=>({
   id:c.id*10+i, name:'Produto de teste '+c.id+' '+i+' (100 ml)', category_id:c.id,category_name:c.name,
-  description:'Exemplo exclusivo para auditoria automatizada.',price:50,image_url:'/images/atlantica-1.jpg',is_active:1,is_featured:i===0?1:0
+  description:'Exemplo exclusivo para auditoria automatizada.',price:50,image_url:'/images/atlantica-1.webp',is_active:1,is_featured:i===0?1:0
 })));
 const address = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria';
 const phone = '5500000000000';

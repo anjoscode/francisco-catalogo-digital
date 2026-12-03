@@ -20,7 +20,7 @@ function HeroSection({ onOpenAssistant, onExploreClick }) {
       </div>
       <div className="francisco-hero-stage">
         <img
-          src="/images/atlantica-1.jpg"
+          src="/images/atlantica-1.webp"
           alt="Frasco e caixa do perfume Rouge da linha Bortoletto"
           width="1080"
           height="1080"
