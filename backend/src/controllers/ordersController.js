@@ -2,6 +2,7 @@
 // Controlador de Pedidos e Geração de Mensagem para o WhatsApp
 const db = require('../config/database');
 
+const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444';
 const MAX_TOTAL_CENTS = 9999999999;
 const MAX_ORDER_QUANTITY = 100;
 const optionalText = (value, max) => value == null || (typeof value === 'string' && value.length <= max);
@@ -65,22 +66,21 @@ async function insertMysqlOrder(connection, order, items) {
 }
 
 async function createOrder(req, res) {
-  const { customer_name, customer_phone, delivery_address, payment_method, change_for, notes, items: requested } = req.body || {};
+  const { customer_name, customer_phone, payment_method, change_for, notes, items: requested } = req.body || {};
   const lines = requestedLines(requested);
   if (typeof customer_name !== 'string' || !customer_name.trim() ||
       customer_name.trim().length > 100 ||
-      typeof delivery_address !== 'string' || !delivery_address.trim() || delivery_address.length > 1000 ||
       !optionalText(customer_phone, 20) || !optionalText(notes, 1000) ||
       !optionalText(change_for, 30) ||
       (payment_method != null && !['pix', 'card', 'cash'].includes(payment_method)) || !lines) {
-    return res.status(400).json({ erro: 'Informe nome, endereço e produtos com quantidades válidas.' });
+    return res.status(400).json({ erro: 'Informe nome e produtos com quantidades válidas.' });
   }
 
   const phone = typeof customer_phone === 'string' ? customer_phone.trim() : '';
   const order = {
     customer_name: customer_name.trim(),
     customer_phone: phone || 'Direto no WhatsApp',
-    delivery_address: delivery_address.trim(),
+    delivery_address: PICKUP_ADDRESS,
     payment_method: payment_method || 'pix',
     change_for: typeof change_for === 'string' ? change_for.trim() : '',
     notes: typeof notes === 'string' ? notes.trim() : '',
@@ -210,11 +210,11 @@ function formatWhatsAppLink(
   const phoneClean = storePhone ? storePhone.replace(/\D/g, '') : '';
 
   // Descrição amigável do método de pagamento
-  let paymentText = '🟢 PIX (Pagamento na entrega ou chave direta)';
+  let paymentText = '🟢 PIX (Pagamento na retirada ou chave direta)';
   if (paymentMethod === 'card') {
-    paymentText = '💳 Cartão de Crédito / Débito na Entrega (Levar maquininha)';
+    paymentText = '💳 Cartão de Crédito / Débito na retirada';
   } else if (paymentMethod === 'cash') {
-    paymentText = '💵 Dinheiro na Entrega';
+    paymentText = '💵 Dinheiro na retirada';
     if (changeFor) {
       paymentText += ` — Precisa de troco para: ${changeFor}`;
     } else {
@@ -228,7 +228,7 @@ function formatWhatsAppLink(
   if (clientPhone && clientPhone !== 'Direto no WhatsApp') {
     texto += `📱 *Telefone:* ${clientPhone}\n`;
   }
-  texto += `📍 *Endereço para Entrega:* ${address}\n`;
+  texto += `📍 *Local de retirada:* ${address}\n`;
   texto += `💳 *Forma de Pagamento:* ${paymentText}\n`;
   if (notes) {
     texto += `📝 *Observações:* ${notes}\n`;
@@ -244,7 +244,7 @@ function formatWhatsAppLink(
   });
 
   texto += `\n💰 *VALOR TOTAL: R$ ${total.toFixed(2).replace('.', ',')}*\n\n`;
-  texto += `Aguardando confirmação de entrega e atendimento! ✨`;
+  texto += `Aguardando confirmação do pedido e do horário de retirada! ✨`;
 
   return `https://wa.me/${phoneClean}?text=${encodeURIComponent(texto)}`;
 }
