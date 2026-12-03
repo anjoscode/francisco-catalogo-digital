@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 import { useEffect, useRef, useState } from 'react';
 import { resolvePrice, resolveWhatsappNumber, formatPrice } from '../config/storeConfig';
 import { productMainPhoto } from '../config/productMedia';
@@ -159,7 +160,7 @@ function OrderDrawer({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch(API_BASE_URL + '/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
