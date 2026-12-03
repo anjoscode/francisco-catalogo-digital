@@ -22,7 +22,7 @@ import './FranciscoHome.css';
 
 const AdminPage = lazy(() => import('./components/AdminPage'));
 
-const API_BASE_URL = 'http://localhost:5000/api';
+import { API_BASE_URL } from './config/api';
 
 /* ── ErrorBoundary para prevenção de telas em branco ─────────────────────── */
 class ErrorBoundary extends React.Component {
