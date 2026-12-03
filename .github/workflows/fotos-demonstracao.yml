@@ -1,0 +1,23 @@
+name: Auditoria de fotos do catálogo de demonstração
+on:
+  push:
+    branches: [melhorias-catalogo-digital]
+    paths: ['.github/workflows/fotos-demonstracao.yml','scripts/preparar-fotos-demonstracao.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/preparar-fotos-demonstracao.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fotos-demonstracao
+          path: /tmp/fotos-francisco/
