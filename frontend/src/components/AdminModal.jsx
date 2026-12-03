@@ -472,7 +472,7 @@ function AdminModal({
                               >
                                 <option value="pendente">Pendente</option>
                                 <option value="confirmado">Confirmado</option>
-                                <option value="entregue">Entregue</option>
+                                <option value="entregue">Retirado</option>
                                 <option value="cancelado">Cancelado</option>
                               </select>
                             </td>
