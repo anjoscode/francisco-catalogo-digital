@@ -7,7 +7,7 @@ import useModalFocus from '../useModalFocus';
 import { StorefrontWordmark } from './StorefrontHome';
 import './AuthModal.css';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+import { API_BASE_URL } from '../config/api';
 
 function AuthModal({
   isOpen,
