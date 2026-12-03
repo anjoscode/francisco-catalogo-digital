@@ -1,5 +1,5 @@
 {
-  "status": "Preços de referência preenchidos; fotografias em conferência; não é carga automática.",
+  "status": "12 cadastros candidatos; preços e imagens pendentes de confirmação; importação bloqueada até validação.",
   "products": [
     {
       "name": "Creatina em pastilhas mastigáveis – maçã verde (90 g)",
@@ -63,6 +63,51 @@
       "product_source": "https://loja.atlanticanatural.com.br/visualizar/355",
       "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/581569c0-3fa3-4862-a036-88a6f9c7c9cd.png",
       "image_visually_verified": false
+    },
+    {
+      "name": "Vitamina A – abacaxi com hortelã (30 ml)",
+      "category": "saude-cafes",
+      "description": "Suplemento alimentar líquido de vitamina A, sabor abacaxi com hortelã, apresentado em conta-gotas. A embalagem informa 5000 UI/ml e conteúdo de 30 ml. Consulte o rótulo original.",
+      "image": "vitamina-a.webp",
+      "price": null,
+      "price_status": "Pendente de confirmação comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+    },
+    {
+      "name": "Cromo CTRL – morango silvestre (30 ml)",
+      "category": "saude-cafes",
+      "description": "Suplemento alimentar líquido de cromo, sabor morango silvestre. A embalagem informa 70 mcg e conteúdo de 30 ml. Consulte o rótulo original.",
+      "image": "cromo-ctrl.webp",
+      "price": null,
+      "price_status": "Pendente de confirmação comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+    },
+    {
+      "name": "Picolinato de Cromo (60 cápsulas)",
+      "category": "saude-cafes",
+      "description": "Suplemento alimentar em cápsulas. Embalagem com 60 cápsulas de 350 mg; o material apresentado informa teor máximo de cromo de 35 microgramas por cápsula. Consulte o rótulo original.",
+      "image": "picolinato-de-cromo.webp",
+      "price": null,
+      "price_status": "Pendente de confirmação comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+    },
+    {
+      "name": "Moro Treiny (60 cápsulas)",
+      "category": "saude-cafes",
+      "description": "Suplemento alimentar em cápsulas com laranja moro, café verde, cromo e cafeína, conforme embalagem apresentada. Contém 60 cápsulas de 550 mg. Consulte o rótulo original.",
+      "image": "moro-treiny.webp",
+      "price": null,
+      "price_status": "Pendente de confirmação comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+    },
+    {
+      "name": "Like O3 Clean Foam – Espuma de Limpeza Ozonizada (150 ml)",
+      "category": "cuidados-pessoais",
+      "description": "Espuma de limpeza facial ozonizada da linha Like Skincare, em frasco de 150 ml com dispensador de espuma. Consulte as instruções de uso do fabricante.",
+      "image": "like-o3-clean-foam.webp",
+      "price": null,
+      "price_status": "Pendente de confirmação comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
     }
   ]
 }
