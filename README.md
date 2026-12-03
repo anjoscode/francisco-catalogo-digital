@@ -676,6 +676,18 @@ npm run preview
 
 A publicação exige também a configuração da API, do banco de dados e das URLs utilizadas pelo frontend.
 
+### Teste em celular na rede local
+
+Com o backend em execução na porta 5000, execute no diretório frontend:
+
+```bash
+npm run dev -- --host 0.0.0.0
+```
+
+No celular conectado à mesma rede Wi-Fi, abra o endereço Network informado pelo Vite. O proxy encaminha as chamadas /api ao backend do computador. Se necessário, permita o acesso ao Vite no firewall apenas em redes privadas confiáveis. Não exponha o servidor de desenvolvimento à internet.
+
+Em produção, configure VITE_API_BASE_URL ou encaminhe /api ao backend por um proxy reverso HTTPS. Configure as origens permitidas no backend. Reinicie o Vite depois de alterar a configuração.
+
 ## Segurança e privacidade
 
 O projeto utiliza mecanismos de autenticação por JWT e hash de senhas com bcryptjs.
