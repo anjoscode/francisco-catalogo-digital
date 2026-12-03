@@ -940,25 +940,25 @@
 
 
 /* Mobile editorial — mesmas cores e linguagem da vitrine desktop. */
-@media(max-width:700px){
+@media(max-width:699px){
  .francisco-home {background:var(--store-paper);}
  .francisco-home .francisco-hero-inner {padding-block:1.65rem 1.3rem;}
  .francisco-home .francisco-hero h1 {font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.04;}
  .francisco-home .francisco-hero-actions {display:grid;gap:.65rem;}
  .francisco-home .francisco-hero-actions button {width:100%;min-height:46px;justify-content:center;}
- .francisco-home .francisco-hero-stage {height:clamp(190px,60vw,300px);background:#fff;mask-image:none;isolation:isolate;}
- .francisco-home[data-theme=dark] .francisco-hero-stage {mask-image:none;}
- .francisco-home .francisco-hero-stage img {inset:0;margin:auto;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;}
+ .francisco-home .francisco-hero-stage {height:clamp(205px,67vw,320px);background: #ede5d8 url('/images/francisco-botanical-hero.jpg') 68% bottom / auto 118% no-repeat;mask-image:none;isolation:isolate;}
+ .francisco-home[data-theme=dark] .francisco-hero-stage {mask-image:linear-gradient(to bottom,transparent 0%,black 25%);}
+ .francisco-home .francisco-hero-stage img {inset:auto 0 0;margin:auto;width:100%;height:110%;object-fit:contain;mix-blend-mode:multiply;}
  .francisco-home .francisco-category-tiles {gap:1rem .75rem;}
- .francisco-home .francisco-category-tiles button {grid-template-rows:minmax(0,1fr) auto;min-height:0;padding:0 0 .7rem;gap:.65rem;background:transparent;border:0;border-bottom:1px solid var(--store-line);border-radius:0;box-shadow:none;}
+ .francisco-home .francisco-category-tiles button {grid-template-rows: minmax(0,112px) minmax(2.6em,auto);min-height:0;padding:.7rem .45rem;gap:.55rem;background:var(--francisco-footer);border:1px solid var(--store-line);border-radius:.55rem;box-shadow:none;}
  .francisco-home .francisco-category-tiles button[aria-pressed=true] {border-bottom:2px solid var(--store-gold);}
- .francisco-home .francisco-category-tiles .francisco-category-artwork {aspect-ratio:1.15;height:auto;min-height:0;background:#fff;padding:.35rem;box-sizing:border-box;overflow:hidden;border-radius:.2rem;}
- .francisco-home .francisco-category-tiles .francisco-category-artwork img {position:static;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:normal;border-radius:0;}
+ .francisco-home .francisco-category-tiles .francisco-category-artwork {height:112px;min-height:0;background:transparent;padding:0;box-sizing:border-box;overflow:hidden;border-radius:0;}
+ .francisco-home .francisco-category-tiles .francisco-category-artwork img {position:static;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;border-radius:0;}
  .francisco-home .francisco-category-artwork svg {color:#345442;}
  .francisco-home .francisco-category-label {padding:0;width:100%;min-height:2.5em;font-size:.85rem;line-height:1.25;align-content:center;}
  .francisco-home .store-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .75rem;}
- .francisco-home .store-card {min-width:0;display:flex;flex-direction:column;overflow:hidden;background:var(--store-surface);border:1px solid var(--store-line);border-radius:.3rem;box-shadow:none;}
- .francisco-home .store-card-photo {display:grid;place-items:center;aspect-ratio:1;min-height:0;height:auto;width:100%;padding:.4rem;background:#fff;border-radius:0;}
+ .francisco-home .store-card {min-width:0;display:flex;flex-direction:column;overflow:hidden;background:var(--store-surface);border:1px solid var(--store-line);border-radius:.55rem;box-shadow:none;}
+ .francisco-home .store-card-photo {display:grid;place-items:center;aspect-ratio:1;min-height:0;height:auto;width:100%;padding:.5rem;background:var(--store-photo);border-radius:0;}
  .francisco-home .store-card-photo img {display:block;width:100%;height:100%;max-height:100%;object-fit:contain;mix-blend-mode:normal;}
  .francisco-home .store-card-content {display:flex;flex:1;flex-direction:column;min-width:0;padding:.75rem .6rem;gap:.45rem;}
  .francisco-home .store-card h3 {font-size:.92rem;line-height:1.35;overflow-wrap:anywhere;}
@@ -969,7 +969,7 @@
  .francisco-home .quickview-modal {width:100%;max-width:100%;max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;border-radius:.65rem;}
  .francisco-home .quickview-grid {padding:3.4rem 1rem 1rem;gap:1rem;grid-template-columns:minmax(0,1fr);}
  .francisco-home .quickview-image-col,.francisco-home .quickview-info-col {min-width:0;}
- .francisco-home .quickview-image-frame {width:100%;height:clamp(180px,65vw,320px);max-height:320px;aspect-ratio:auto;background:#fff;overflow:hidden;}
+ .francisco-home .quickview-image-frame {width:100%;height:clamp(180px,65vw,320px);max-height:320px;aspect-ratio:auto;background:var(--store-photo);overflow:hidden;}
  .francisco-home .quickview-image-frame:not(.quickview-image-zoom) .quickview-img {width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;}
  .francisco-home .quickview-gallery {display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;}
  .francisco-home .quickview-gallery button {min-height:44px;min-width:44px;}
@@ -978,5 +978,17 @@
  .francisco-home .btn-quickview-add {width:100%;min-height:48px;white-space:normal;}
  .francisco-home .product-reviews {padding:1rem;min-width:0;}
  .francisco-home :is(.francisco-category-artwork,.francisco-hero-stage,.store-card-photo,.quickview-image-frame) {color-scheme:only light;}
- .francisco-home :is(.francisco-category-artwork,.francisco-hero-stage,.store-card-photo,.quickview-image-frame) img {filter:none;opacity:1;mix-blend-mode:normal!important;}
+ .francisco-home :is(.francisco-category-artwork,.francisco-hero-stage,.store-card-photo,.quickview-image-frame) img {filter:none;opacity:1;}
+ .francisco-home[data-theme=dark] .francisco-category-tiles .francisco-category-artwork img {mix-blend-mode:normal;border-radius:.25rem;}
+ .francisco-home .store-card-photo img,.francisco-home .quickview-img {mix-blend-mode:multiply;}
+ .francisco-home .francisco-category-artwork svg {color:var(--store-muted);}
+ .francisco-home .francisco-hero-stage {color-scheme:only light;}
+ .francisco-home .francisco-institutional {border-radius:.55rem;}
+ .francisco-home .francisco-institutional .francisco-shell {width:calc(100% - 1.4rem);gap:.9rem .65rem;}
+ .francisco-home .francisco-institutional .francisco-shell > div {min-width:0;}
+ .francisco-home .francisco-institutional p {font-size:.75rem;}
+ .francisco-home .francisco-campaign-product {background:var(--store-photo);box-shadow:none;}
+ .francisco-home .francisco-editorial-tile {min-height:170px;}
+ .francisco-home .francisco-editorial-tile .francisco-category-artwork {background:var(--store-photo);}
+ .francisco-home .mobile-catalog-nav {background:var(--francisco-header);}
 }
