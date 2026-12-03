@@ -64,9 +64,9 @@ async function scenario(browser,width,height) {
    await page.locator('.btn-modal-save').click();
    await page.getByRole('button',{name:'Confirmar novo preço'}).click();
    await row.getByText(/30,00/).waitFor();
-   await row.locator('input[type=checkbox]').uncheck();
+   await row.locator('.switch-toggle').click();
    await row.getByText('Pausado',{exact:true}).waitFor();
-   await row.locator('input[type=checkbox]').check();
+   await row.locator('.switch-toggle').click();
    await row.getByText('Ativo',{exact:true}).waitFor();
    await row.locator('.btn-toggle-featured').click();
    await row.getByText('★ Destaque',{exact:true}).waitFor();
