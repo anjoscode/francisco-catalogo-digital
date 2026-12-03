@@ -4,7 +4,8 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { formatPrice } from '../config/storeConfig';
 import { productMainPhoto } from '../config/productMedia';
-import { StorefrontIcon } from './StorefrontIcon';
+import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
+import AdminCharts from './AdminCharts';
 import AdminReviews from './AdminReviews';
 import './AdminPage.css';
 
@@ -234,7 +235,6 @@ function AdminPage({
     result[date] = (result[date] || 0) + 1;
     return result;
   }, {})).reverse();
-  const maxDailyOrders = Math.max(1, ...dates.map(([,count]) => count));
   const navigate = (tab) => { setActiveTab(tab); setMenuOpen(false); };
   const createCategory = async (event) => {
     event.preventDefault();
@@ -526,7 +526,7 @@ function AdminPage({
               </div>
             )}
 
-            <form onSubmit={handleAdminLogin}>
+            <form onSubmit={handleAdminLogin} autoComplete="off">
               <div className="admin-input-group">
                 <label htmlFor="admin-email">E-mail do Administrador</label>
                 <input
@@ -536,7 +536,7 @@ function AdminPage({
                   placeholder="Digite seu e-mail"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  autoComplete="email"
+                  autoComplete="off" name="admin-access-email"
                 />
               </div>
 
@@ -549,7 +549,7 @@ function AdminPage({
                   placeholder="Digite sua senha de administrador"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  autoComplete="current-password"
+                  autoComplete="off" name="admin-access-password"
                 />
               </div>
 
@@ -595,7 +595,7 @@ function AdminPage({
 
       <aside className="admin-sidebar">
         <button className="admin-sidebar-toggle" type="button" aria-controls="admin-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>Menu do painel <span aria-hidden="true">⌄</span></button>
-        <div className="admin-sidebar-brand"><span className="brand-logo-mark" aria-hidden="true">F</span><strong>FRANCISCO</strong><small>Produtos &amp; Bem-Estar</small></div>
+        <div className="admin-sidebar-brand"><StorefrontMark /><strong>FRANCISCO</strong><small>Produtos &amp; Bem-Estar</small></div>
         <nav id="admin-navigation" className={menuOpen ? 'is-open' : ''} aria-label="Navegação administrativa">
           {[
             ['dashboard', 'shield', 'Painel'], ['products', 'bag', 'Produtos'], ['categories', 'tag', 'Categorias'],
@@ -631,21 +631,7 @@ function AdminPage({
                       </section>
                     ))}
                   </div>
-                  <div className="admin-analytics">
-                    <section className="admin-surface">
-                      <h3>Pedidos no período</h3>
-                      {!isLoading && !dataError && (dates.length ? <ol className="admin-order-chart" aria-label="Pedidos por data">
-                        {dates.map(([date, count]) => <li key={date}><span>{count}</span><meter min="0" max={maxDailyOrders} value={count} aria-label={date} /><small>{date.slice(0, 5)}</small></li>)}
-                      </ol> : <p>Nenhum pedido no período.</p>)}
-                    </section>
-                    <section className="admin-surface">
-                      <h3>Produtos por status</h3>
-                      {!isLoading && !dataError && <div className="admin-stock">
-                        <div className="admin-donut" aria-hidden="true" style={{ '--share': (products.length ? 100 * activeCount / products.length : 0) + '%' }}><strong>{products.length}</strong></div>
-                        <dl><div><dt>Disponíveis</dt><dd>{activeCount}</dd></div><div><dt>Indisponíveis</dt><dd>{products.length - activeCount}</dd></div></dl>
-                      </div>}
-                    </section>
-                  </div>
+                  {!isLoading && !dataError && <AdminCharts dates={dates} products={products} activeCount={activeCount} orders={periodOrders} orderLabels={orderLabels} />}
                   <section className="admin-surface">
                     <div className="recent-orders-header"><h3>Últimos pedidos recebidos</h3><button className="btn-view-all-orders" type="button" onClick={() => navigate('orders')}>Ver todos os pedidos →</button></div>
                     <div className="admin-table-responsive">
@@ -656,7 +642,7 @@ function AdminPage({
                           {!isLoading && !dataError && chronologicalOrders.slice(0,5).map(o => <tr key={o.id}>
                             <td><strong>#{o.id}</strong></td><td>{o.customer_name}</td><td>{formatPrice(o.total_amount)}</td>
                             <td>{paymentLabels[o.payment_method] || 'Não informado'}</td>
-                            <td><span className={'status-pill status-' + o.status}>{orderLabels[o.status] || o.status || '—'}</span></td>
+                            <td><span className={'admin-order-status status-' + o.status}>{orderLabels[o.status] || o.status || '—'}</span></td>
                             <td>{dateLabel(o.created_at)}</td><td><button type="button" onClick={() => showItems(o.id)} aria-label={'Ver itens do pedido ' + o.id}>Ver itens</button></td>
                           </tr>)}
                         </tbody>
