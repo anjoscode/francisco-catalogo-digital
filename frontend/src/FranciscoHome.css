@@ -842,3 +842,22 @@
 .francisco-home[data-theme=dark] .store-search {background:#20352a;border-color:var(--store-line);}
 .francisco-home[data-theme=dark] .store-search input::placeholder {color:var(--store-muted)!important;}
 @media(max-width:640px){.francisco-home .francisco-mega-panel {left:50%;right:auto;transform:translateX(-50%);animation:none;}}
+
+/* Navegação móvel: atalhos persistentes sem ocupar a área de leitura. */
+.francisco-home .mobile-catalog-nav,.francisco-home .mobile-catalog-tools {display:none;}
+.francisco-home .catalog-loaded-count {text-align:center;color:var(--store-muted);font-size:.8rem;margin:1.3rem 0 .3rem;}
+@media(max-width:700px){
+  .francisco-home {padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));}
+  .francisco-home .mobile-catalog-nav {position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--francisco-header);color:var(--francisco-cream);border-top:1px solid #ffffff25;}
+  .francisco-home .mobile-catalog-nav button {position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;min-height:52px;padding:4px 0;border:0;border-radius:0;background:none;color:inherit;font-size:clamp(.57rem,2.35vw,.72rem);line-height:1.2;white-space:nowrap;}
+  .francisco-home .mobile-catalog-nav button svg {width:22px;height:22px;}
+  .francisco-home .mobile-catalog-nav button[aria-current=page] {color:var(--francisco-gold);}
+  .francisco-home .mobile-catalog-nav button[aria-current=page]::before {content:"";position:absolute;top:0;width:18px;height:2px;background:currentColor;}
+  .francisco-home .mobile-catalog-nav small {position:absolute;top:2px;left:calc(50% + 8px);background:var(--francisco-gold);color:#142f23;padding:1px 4px;font-size:.61rem;font-weight:700;border-radius:2px;}
+  .francisco-home .mobile-catalog-tools {position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;align-items:center;gap:6px;}
+  .francisco-home .mobile-catalog-tools button {min-height:44px;min-width:44px;padding:.5rem .75rem;background:var(--store-surface);color:var(--store-ink);border:1px solid var(--store-line);border-radius:4px;box-shadow:0 2px 8px #0002;font-size:.8rem;font-weight:650;}
+  .francisco-home .mobile-catalog-tools button:last-child {font-size:1.25rem;}
+  .francisco-home .catalog-filter-toggle {scroll-margin-top:16px;}
+  .francisco-home .catalog-more {min-height:48px;max-width:100%;padding:.55rem 1rem;border:1px solid var(--store-line);border-radius:4px;text-decoration:none;}
+  .francisco-home .store-header-inner {padding-top:.6rem;}
+}
