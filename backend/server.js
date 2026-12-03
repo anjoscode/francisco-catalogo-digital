@@ -22,7 +22,7 @@ const PORT = process.env.PORT || 5000;
 // Middlewares essenciais
 app.disable('x-powered-by');
 const allowedOrigins = new Set(
-  (process.env.CORS_ORIGINS || (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174'))
+  (process.env.CORS_ORIGINS || (process.env.VERCEL ? 'https://francisco-catalogo-digital.vercel.app' : (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174')))
     .split(',').map(value => value.trim()).filter(Boolean)
 );
 app.use((req, res, next) => {
@@ -38,6 +38,17 @@ app.use((req, res, next) => {
 app.use(cors({ origin: (origin, callback) => callback(null, !origin || allowedOrigins.has(origin)) }));
 app.use(express.json({ limit: '100kb' }));
 
+let databaseReady;
+if (process.env.VERCEL) {
+  app.use(async (req,res,next) => {
+    if (!databaseReady) databaseReady = db.testConnection();
+    if (!(await databaseReady)) {
+      databaseReady = undefined;
+      return res.status(503).json({erro:'Banco de dados indisponível.'});
+    }
+    next();
+  });
+}
 // Rotas da API REST
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoriesRoutes);
@@ -52,7 +63,7 @@ app.get('/api/status', (req, res) => {
     status: 'ok',
     projeto: 'FRANCISCO — Produtos & Bem-Estar',
     mensagem: 'API Express rodando com sucesso!',
-    modo_banco: db.isUsingFallback() ? 'Fallback (Armazenamento Integrado)' : 'MySQL Ativo na porta 3306'
+    modo_banco: db.isUsingFallback() ? 'Fallback (Armazenamento Integrado)' : 'MySQL Ativo'
   });
 });
 
@@ -67,8 +78,10 @@ async function startServer() {
   });
 }
 
-startServer().catch(async () => {
+if (!process.env.VERCEL) startServer().catch(async () => {
   console.error('Não foi possível iniciar a API com segurança.');
   try { await db.pool.end(); } catch {}
   process.exitCode = 1;
 });
+
+module.exports = app;
