@@ -1,7 +1,7 @@
 // src/components/AdminPage.jsx
 // Página Dedicada e Rota Protegida de Gestão Administrativa (/admin)
 // Inclui Dashboard Analítico com Gráficos Interativos, CRUD Completo de Produtos e Gestão de Pedidos
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { formatPrice } from '../config/storeConfig';
 import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
@@ -63,6 +63,18 @@ function AdminPage({
   const [orderDetails, setOrderDetails] = useState(null);
   const [priceReview, setPriceReview] = useState(null);
   const [saving, setSaving] = useState(false);
+  const mutationLocks = useRef(new Set());
+  const [busyKeys, setBusyKeys] = useState([]);
+  const beginMutation = key => {
+    if (mutationLocks.current.has(key)) return false;
+    mutationLocks.current.add(key);
+    setBusyKeys([...mutationLocks.current]);
+    return true;
+  };
+  const endMutation = key => {
+    mutationLocks.current.delete(key);
+    setBusyKeys([...mutationLocks.current]);
+  };
   const [formError, setFormError] = useState('');
 
   // Login form se não estiver autenticado como admin
@@ -278,6 +290,8 @@ function AdminPage({
   const handleToggleProductActive = async (product) => {
     const newActiveState = Number(product.is_active) !== 1;
     if (!newActiveState && !window.confirm('Pausar este produto no catálogo público?')) return;
+    const mutationKey = 'product:' + product.id;
+    if (!beginMutation(mutationKey)) return;
     try {
       const res = await adminFetch(`${API_BASE_URL}/products/${product.id}`, {
         method: 'PUT',
@@ -304,12 +318,14 @@ function AdminPage({
       }
     } catch (err) {
       if (onShowToast) onShowToast(err.message, 'error');
-    }
+    } finally { endMutation(mutationKey); }
   };
 
   // Alternar Destaque
   const handleToggleProductFeatured = async (product) => {
     const newFeaturedState = !(product.is_featured === 1 || product.is_featured === true);
+    const mutationKey = 'product:' + product.id;
+    if (!beginMutation(mutationKey)) return;
     try {
       const res = await adminFetch(`${API_BASE_URL}/products/${product.id}`, {
         method: 'PUT',
@@ -336,7 +352,7 @@ function AdminPage({
       }
     } catch (err) {
       if (onShowToast) onShowToast(err.message, 'error');
-    }
+    } finally { endMutation(mutationKey); }
   };
 
   // Abrir modal para novo produto
@@ -384,8 +400,8 @@ function AdminPage({
     e.preventDefault();
     if (saving) return;
     const price = Number(productForm.price);
-    if (!productForm.name.trim() || String(productForm.price).trim() === '' || !Number.isFinite(price) || price < 0 || price > 99999999.99) {
-      setFormError('Informe um nome e um preço válido.'); return;
+    if (!productForm.name.trim() || String(productForm.price).trim() === '' || !Number.isFinite(price) || price <= 0 || price > 99999999.99 || Math.abs(price * 100 - Math.round(price * 100)) > 0.000001 || productForm.name.trim().length > 150) {
+      setFormError('Informe um nome de até 150 caracteres e um preço positivo com até duas casas decimais.'); return;
     }
     const previous = products.find(p => p.id === productForm.id);
     if (previous && Number(previous.price) !== price && priceReview !== price) { setPriceReview(price); return; }
@@ -429,6 +445,8 @@ function AdminPage({
   const handleDeleteProduct = async (id, name) => {
     if (!window.confirm(`Tem certeza que deseja excluir o produto "${name}" do catálogo?`)) return;
 
+    const mutationKey = 'product:' + id;
+    if (!beginMutation(mutationKey)) return;
     try {
       const res = await adminFetch(`${API_BASE_URL}/products/${id}`, {
         method: 'DELETE'
@@ -443,11 +461,13 @@ function AdminPage({
       }
     } catch (err) {
       if (onShowToast) onShowToast(err.message, 'error');
-    }
+    } finally { endMutation(mutationKey); }
   };
 
   // Atualizar Status do Pedido
   const handleUpdateOrderStatus = async (orderId, newStatus) => {
+    const mutationKey = 'order:' + orderId;
+    if (!beginMutation(mutationKey)) return;
     try {
       const res = await adminFetch(`${API_BASE_URL}/orders/${orderId}/status`, {
         method: 'PATCH',
@@ -468,12 +488,14 @@ function AdminPage({
       }
     } catch (err) {
       if (onShowToast) onShowToast(err.message, 'error');
-    }
+    } finally { endMutation(mutationKey); }
   };
 
   // Salvar Configurações da Loja
   const handleSaveSettings = async (e) => {
     e.preventDefault();
+    const mutationKey = 'settings';
+    if (!beginMutation(mutationKey)) return;
     try {
       const res = await adminFetch(`${API_BASE_URL}/admin/settings`, {
         method: 'PUT',
@@ -490,7 +512,7 @@ function AdminPage({
       }
     } catch (err) {
       if (onShowToast) onShowToast(err.message, 'error');
-    }
+    } finally { endMutation(mutationKey); }
   };
 
   /* ── Se não for Admin: Tela de Login Exclusiva e Segura ──────────────────── */
@@ -641,7 +663,7 @@ function AdminPage({
                       <section className="metric-card" key={label}>
                         <span className="metric-label"><StorefrontIcon name={icon} /> {label}</span>
                         <strong className="metric-value">{isLoading || dataError ? '—' : value}</strong>
-                        <small className="metric-note">{note}</small>
+                        <small className="metric-footer-note">{note}</small>
                         {!isLoading && !dataError && <small className="metric-footer-note">{note}</small>}
                       </section>
                     ))}
@@ -789,6 +811,7 @@ function AdminPage({
                             <button
                               type="button"
                               className={`btn-toggle-featured ${isFeatured ? 'featured' : ''}`}
+                              disabled={busyKeys.includes('product:' + prod.id)}
                               onClick={() => handleToggleProductFeatured(prod)}
                               title={isFeatured ? 'Remover dos destaques' : 'Destacar produto'}
                             >
@@ -801,6 +824,7 @@ function AdminPage({
                               <input
                                 type="checkbox"
                                 checked={isActive}
+                                disabled={busyKeys.includes('product:' + prod.id)}
                                 onChange={() => handleToggleProductActive(prod)}
                               />
                               <span className="slider round"></span>
@@ -813,6 +837,7 @@ function AdminPage({
                             <button
                               type="button"
                               className="btn-action-edit"
+                              disabled={busyKeys.includes('product:' + prod.id)}
                               onClick={() => handleOpenEditProduct(prod)}
                               title="Editar Produto"
                             >
@@ -821,6 +846,7 @@ function AdminPage({
                             <button
                               type="button"
                               className="btn-action-delete"
+                              disabled={busyKeys.includes('product:' + prod.id)}
                               onClick={() => handleDeleteProduct(prod.id, prod.name)}
                               title="Excluir Produto"
                             >
@@ -904,6 +930,7 @@ function AdminPage({
                           <select
                             className={`select-status status-${o.status}`}
                             value={o.status || 'pendente'}
+                            disabled={busyKeys.includes('order:' + o.id)}
                             onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
                           >
                             <option value="pendente">Pendente</option>
