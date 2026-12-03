@@ -10,7 +10,10 @@
       "price_source": "https://www.drogariasaopaulo.com.br/creatina-mastigavel-maca-verde-179p20x83714z628/p",
       "product_source": "https://loja.atlanticanatural.com.br/produtos/mastigavel-creatina-maca-verde",
       "image_source": "https://s3.amazonaws.com/atlanticafiles/produtos/5fd11b80-bd99-41f4-9017-9365962ce998.png",
-      "image_visually_verified": true
+      "image_visually_verified": true,
+      "reference_price": 153.78,
+      "reference_price_source": "https://atlanticanaturalbr.com.br/",
+      "price_status": "Referência online localizada; confirmar preço comercial"
     },
     {
       "name": "Kit Reconstrutor Capilar",
@@ -70,8 +73,10 @@
       "description": "Suplemento alimentar líquido de vitamina A, sabor abacaxi com hortelã, apresentado em conta-gotas. A embalagem informa 5000 UI/ml e conteúdo de 30 ml. Consulte o rótulo original.",
       "image": "vitamina-a.webp",
       "price": null,
-      "price_status": "Pendente de confirmação comercial",
-      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+      "price_status": "Referência online localizada; confirmar preço comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
+      "reference_price": 119.98,
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/vitamina-a-gotas/"
     },
     {
       "name": "Cromo CTRL – morango silvestre (30 ml)",
@@ -79,8 +84,10 @@
       "description": "Suplemento alimentar líquido de cromo, sabor morango silvestre. A embalagem informa 70 mcg e conteúdo de 30 ml. Consulte o rótulo original.",
       "image": "cromo-ctrl.webp",
       "price": null,
-      "price_status": "Pendente de confirmação comercial",
-      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+      "price_status": "Referência online localizada; confirmar preço comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
+      "reference_price": 69.98,
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/spray-cromo/"
     },
     {
       "name": "Picolinato de Cromo (60 cápsulas)",
@@ -88,8 +95,10 @@
       "description": "Suplemento alimentar em cápsulas. Embalagem com 60 cápsulas de 350 mg; o material apresentado informa teor máximo de cromo de 35 microgramas por cápsula. Consulte o rótulo original.",
       "image": "picolinato-de-cromo.webp",
       "price": null,
-      "price_status": "Pendente de confirmação comercial",
-      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+      "price_status": "Referência online localizada; confirmar preço comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
+      "reference_price": 119.98,
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/picolinato-de-cromo/"
     },
     {
       "name": "Moro Treiny (60 cápsulas)",
@@ -97,8 +106,10 @@
       "description": "Suplemento alimentar em cápsulas com laranja moro, café verde, cromo e cafeína, conforme embalagem apresentada. Contém 60 cápsulas de 550 mg. Consulte o rótulo original.",
       "image": "moro-treiny.webp",
       "price": null,
-      "price_status": "Pendente de confirmação comercial",
-      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+      "price_status": "Referência online localizada; confirmar preço comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
+      "reference_price": 153.98,
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/moro-treiny/"
     },
     {
       "name": "Like O3 Clean Foam – Espuma de Limpeza Ozonizada (150 ml)",
@@ -106,8 +117,10 @@
       "description": "Espuma de limpeza facial ozonizada da linha Like Skincare, em frasco de 150 ml com dispensador de espuma. Consulte as instruções de uso do fabricante.",
       "image": "like-o3-clean-foam.webp",
       "price": null,
-      "price_status": "Pendente de confirmação comercial",
-      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar"
+      "price_status": "Confirmar equivalência da embalagem e preço comercial",
+      "image_status": "Prévia gerada a partir do material enviado; validar com embalagem real antes de publicar",
+      "reference_price": 142.98,
+      "reference_price_source": "https://atlanticanaturalbr.com.br/product/mousse-facial-ozonizado/"
     }
   ]
 }
