@@ -114,8 +114,8 @@ function OrderDrawer({
   const validateForm = () => {
     const newErrors = {};
 
-    if (!customerName.trim()) {
-      newErrors.name = 'Informe seu nome completo para identificação.';
+    if (!customerName.trim() || customerName.trim().length > 100) {
+      newErrors.name = 'Informe seu nome completo (até 100 caracteres).';
     }
 
     if (!deliveryAddress.trim()) {
@@ -124,12 +124,12 @@ function OrderDrawer({
       newErrors.address = 'Por favor, detalhe melhor o endereço de entrega presencial.';
     }
 
-    if (!paymentMethod) {
+    if (!paymentOptions.some(option => option.value === paymentMethod)) {
       newErrors.payment = 'Selecione uma forma de pagamento obrigatória.';
     }
 
     if (paymentMethod === 'cash') {
-      if (!changeFor.trim()) {
+      if (!changeFor.trim() || changeFor.trim().length > 50) {
         newErrors.change = 'Indique se precisa de troco e para quanto (ex: R$ 100 ou Não preciso).';
       }
     }
@@ -185,7 +185,7 @@ function OrderDrawer({
       }
 
       const whatsappTargetUrl = data.whatsapp_url;
-      window.open(whatsappTargetUrl, '_blank');
+      // O link é aberto por um clique explícito, evitando bloqueios de pop-ups após o fetch.
 
       setPreparedMessage({ whatsappUrl: whatsappTargetUrl });
       onShowToast?.('Mensagem preparada para o WhatsApp. Confira a conversa antes de enviar.', 'info');
@@ -214,8 +214,8 @@ function OrderDrawer({
       ref={dialogRef}
       className="order-drawer"
       aria-labelledby="order-drawer-title"
-      onCancel={(event) => { event.preventDefault(); onClose(); }}
-      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      onCancel={(event) => { event.preventDefault(); if (!submitting.current) onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget && !submitting.current) onClose(); }}
     >
       <div className="order-panel">
         <header className="order-header">
@@ -231,7 +231,7 @@ function OrderDrawer({
               <p aria-live="polite">{selectedCount} {selectedCount === 1 ? 'item selecionado' : 'itens selecionados'}</p>
             </div>
           </div>
-          <button ref={closeRef} type="button" className="order-icon-button order-close" onClick={onClose} aria-label="Fechar painel do pedido">
+          <button ref={closeRef} type="button" className="order-icon-button order-close" disabled={isSubmitting} onClick={onClose} aria-label="Fechar painel do pedido">
             <StorefrontIcon name="close" />
           </button>
         </header>
@@ -241,7 +241,7 @@ function OrderDrawer({
             <div className="order-empty">
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
               <h3 role="status">Mensagem pronta para o WhatsApp</h3>
-              <p>Confira a conversa e envie a mensagem para combinar a entrega com a loja.</p>
+              <p>Seu pedido foi registrado. Abra o WhatsApp, confira a conversa e envie a mensagem para combinar a entrega com a loja.</p>
               <a className="order-primary" href={preparedMessage.whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <StorefrontIcon name="message" /> Abrir WhatsApp
               </a>
@@ -272,13 +272,13 @@ function OrderDrawer({
                         {item.category_name && <p>{item.category_name}</p>}
                         <p>{formatPrice(item.unitPrice)} cada</p>
                         <div className="order-qty">
-                          <button type="button" onClick={() => onUpdateQuantity(item.id, item.quantity - 1)} aria-label={`Diminuir quantidade de ${item.name}`}>−</button>
+                          <button type="button" disabled={isSubmitting} onClick={() => onUpdateQuantity(item.id, item.quantity - 1)} aria-label={`Diminuir quantidade de ${item.name}`}>−</button>
                           <output aria-label={`Quantidade de ${item.name}`}>{item.quantity}</output>
-                          <button type="button" onClick={() => onUpdateQuantity(item.id, item.quantity + 1)} aria-label={`Aumentar quantidade de ${item.name}`}>+</button>
+                          <button type="button" disabled={isSubmitting} onClick={() => onUpdateQuantity(item.id, item.quantity + 1)} aria-label={`Aumentar quantidade de ${item.name}`}>+</button>
                         </div>
                       </div>
                       <strong className="order-line-total">{formatPrice(item.unitPrice * item.quantity)}</strong>
-                      <button type="button" className="order-icon-button order-remove" onClick={() => onRemoveItem(item.id)} aria-label={`Remover ${item.name}`} title="Remover do pedido">
+                      <button type="button" className="order-icon-button order-remove" disabled={isSubmitting} onClick={() => onRemoveItem(item.id)} aria-label={`Remover ${item.name}`} title="Remover do pedido">
                         <StorefrontIcon name="trash" />
                       </button>
                     </li>
@@ -290,7 +290,8 @@ function OrderDrawer({
                 <h3 className="order-section-title" id="order-summary-title"><StorefrontIcon name="tag" /> Resumo do pedido</h3>
                 <dl>
                   <div><dt>Subtotal</dt><dd>{totalLabel}</dd></div>
-                  <div><dt>Total estimado</dt><dd>{totalLabel}</dd></div>
+                  <div><dt>Entrega</dt><dd>A combinar</dd></div>
+                  <div><dt>Total estimado dos produtos</dt><dd>{totalLabel}</dd></div>
                 </dl>
               </section>
 
@@ -300,7 +301,7 @@ function OrderDrawer({
                   <p>Campos obrigatórios marcados com *</p>
                 </div>
                 <OrderField id="drawer-name" label="Seu nome" icon="user" error={errors.name}>
-                  <input id="drawer-name" name="name" autoComplete="name" required value={customerName} placeholder="Nome e sobrenome"
+                  <input id="drawer-name" name="name" autoComplete="name" maxLength={100} required value={customerName} placeholder="Nome e sobrenome"
                     {...errorAttributes('drawer-name', errors.name)} onChange={(event) => updateField(setCustomerName, 'name', event.target.value)} />
                 </OrderField>
                 <OrderField id="drawer-address" label="Endereço completo para entrega" icon="pin" error={errors.address}>
@@ -322,7 +323,7 @@ function OrderDrawer({
                 </fieldset>
                 {paymentMethod === 'cash' && (
                   <OrderField id="drawer-change" label="Precisa de troco para quanto?" icon="cash" error={errors.change}>
-                    <input id="drawer-change" name="change" required value={changeFor}
+                    <input id="drawer-change" name="change" maxLength={50} required value={changeFor}
                       placeholder="Ex.: R$ 100,00 ou Não preciso de troco" {...errorAttributes('drawer-change', errors.change)}
                       onChange={(event) => updateField(setChangeFor, 'change', event.target.value)} />
                   </OrderField>
