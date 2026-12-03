@@ -1,0 +1,47 @@
+{
+  "status": "aguardando conferência de imagens, disponibilidade e preços; não é carga automática",
+  "products": [
+    {
+      "name": "Creatina em pastilhas mastigáveis – maçã verde (90 g)",
+      "category": "saude-cafes",
+      "description": "Suplemento alimentar em pastilhas mastigáveis, sabor maçã verde. Peso líquido de 90 g. Consulte a composição e as orientações de consumo no rótulo.",
+      "price": null,
+      "image": "creatina-maca-verde.webp"
+    },
+    {
+      "name": "Kit Reconstrutor Capilar",
+      "category": "cuidados-pessoais",
+      "description": "Kit de tratamento capilar ozonizado composto por shampoo reconstrutor de 250 ml, condicionador reconstrutor de 250 ml e máscara capilar reconstrutora de 250 g.",
+      "price": 128,
+      "image": "kit-reconstrutor.webp"
+    },
+    {
+      "name": "Gel de Massagem Extra Forte Ozonizado (120 g)",
+      "category": "massagem-alivio",
+      "description": "Gel de massagem corporal com mentol, cânfora e salicilato de metila. Uso externo. Não aplicar sobre pele irritada ou lesionada. Consulte as orientações do rótulo.",
+      "price": 69.98,
+      "image": "gel-massagem-extra-forte.webp"
+    },
+    {
+      "name": "Ampolas Crono Power – Nutrição e Reconstrução",
+      "category": "cuidados-pessoais",
+      "description": "Ampolas de tratamento capilar Crono Power nas versões Nutrição e Reconstrução, com 10 ml cada. Confirmar se a venda será individual ou em conjunto.",
+      "price": null,
+      "image": "cronopower.webp"
+    },
+    {
+      "name": "Aloe Vita (1 litro)",
+      "category": "saude-cafes",
+      "description": "Suplemento de vitamina C sabor aloe vera, em embalagem de 1 litro. Consulte a composição e as instruções de consumo no rótulo.",
+      "price": null,
+      "image": "aloe-vita.webp"
+    },
+    {
+      "name": "Amargo (100 ml)",
+      "category": "saude-cafes",
+      "description": "Composto líquido à base de gluconolactona, com colina, vitaminas B1 e B6 e extratos vegetais, conforme material fornecido. Conteúdo líquido de 100 ml. Consulte o rótulo.",
+      "price": null,
+      "image": "amargo.webp"
+    }
+  ]
+}
