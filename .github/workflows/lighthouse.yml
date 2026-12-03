@@ -1,21 +1,31 @@
 name: Lighthouse - desempenho e acessibilidade
 on:
+  push:
+    branches: [melhorias-catalogo-digital]
+    paths: ['.github/workflows/lighthouse.yml','scripts/servidor-auditoria.cjs']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Executar auditorias mobile e desktop
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - name: Executar auditorias no build local com fixture
         run: |
           mkdir -p auditoria
-          npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/mobile
-          npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/desktop
+          node scripts/servidor-auditoria.cjs > /tmp/francisco-lighthouse.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
+          npx --yes lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/mobile
+          npx --yes lighthouse http://127.0.0.1:4173/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/desktop
+          node -e 'const fs=require("node:fs");for(const name of fs.readdirSync("auditoria").filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync("auditoria/"+name)); console.log(name,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]))));}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

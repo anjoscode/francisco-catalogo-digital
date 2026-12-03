@@ -1,25 +1,32 @@
-name: Auditoria responsiva
-
+name: Auditoria responsiva e checkout
 on:
+  push:
+    branches: [melhorias-catalogo-digital]
+    paths: ['.github/workflows/auditoria-responsiva.yml','scripts/auditoria-responsiva.cjs','scripts/servidor-auditoria.cjs']
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   responsive:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Instalar navegador de testes
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - name: Instalar navegadores
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium firefox webkit
-      - name: Verificar loja publicada
-        run: node scripts/auditoria-responsiva.cjs
+      - name: Testar build local isolado
+        run: |
+          node scripts/servidor-auditoria.cjs > /tmp/francisco-auditoria.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
+          node scripts/auditoria-responsiva.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
