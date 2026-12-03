@@ -7,7 +7,7 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
   const [failedImage, setFailedImage] = useState(null);
   const { name, category_name: category, price } = product;
   const imageUrl = productMainPhoto(product);
-  const size = !editorial && name?.match(/\d+(?:[.,]\d+)?\s*(ml|g)\b/i)?.[0];
+  const canOrder = price != null && String(price).trim() !== '' && Number.isFinite(Number(price)) && Number(price) > 0 && Number(product.is_active ?? 1) === 1;
 
   return (
     <article className="store-card">
@@ -25,22 +25,23 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
         )}
       </button>
       <div className="store-card-content">
-        {(category || size) && (
+        {category && (
           <p className="store-card-meta">
-            {[category, size && size.replace(/\s*(ml|g)$/i, ' $1')].filter(Boolean).join(' · ')}
+            {category}
           </p>
         )}
         <h3>{name}</h3>
         <div className="store-card-actions">
-          <p className="store-card-price">{price != null ? formatPrice(price) : 'Preço indisponível'}</p>
+          <p className="store-card-price">{canOrder ? formatPrice(price) : 'Indisponível'}</p>
           <button
             type="button"
             className="store-primary"
             aria-label={`Adicionar ${name} ao pedido`}
-            onClick={() => onAddToCart(product)}
+            disabled={!canOrder}
+            onClick={() => { if (canOrder) onAddToCart(product); }}
           >
             {editorial && <StorefrontIcon name="cart" />}
-            Adicionar
+            {canOrder ? 'Adicionar' : 'Indisponível'}
           </button>
         </div>
       </div>
