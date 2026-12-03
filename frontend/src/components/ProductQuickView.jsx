@@ -74,11 +74,12 @@ function ProductQuickView({
   };
 
   // Extrai informações reais disponíveis na descrição (sem inventar nada)
-  const desc = product.description || '';
+  const desc = product.catalog_description || product.description || '';
+  const hasOlfactory = Boolean(product.catalog_family || product.olfactory_family || product.olfactory_character || product.olfactory_description || product.olfactory_reference || product.olfactory_notes?.length);
 
   // Detecta se há menção real de volume/tamanho (ex: 15ml, 120g)
   let volumeInfo = null;
-  const volMatch = (product.name + ' ' + desc).match(/(\d+\s*(ml|g))/i);
+  const volMatch = product.name.match(/(\d+(?:[.,]\d+)?\s*(ml|g|kg|l))\b/i);
   if (volMatch) {
     volumeInfo = volMatch[0].trim();
   }
@@ -158,26 +159,30 @@ function ProductQuickView({
             </div>
 
             <section className="quickview-desc-section" aria-label="Descrição do produto">
-              <h3>Sobre o produto</h3>
+              <h3>{product.fragrance_key ? 'Sobre a fragrância' : 'Sobre o produto'}</h3>
               <p>{desc || 'Descrição detalhada ainda não cadastrada. Consulte nosso atendimento para saber mais.'}</p>
             </section>
-            {(product.olfactory_character || product.olfactory_description || product.olfactory_family || (Array.isArray(product.olfactory_notes) && product.olfactory_notes.length > 0)) && (
+            {hasOlfactory && (
               <section className="quickview-olfactory" aria-label="Características olfativas">
                 <h3>Características olfativas</h3>
                 {product.olfactory_character && <p><strong>Perfil aromático:</strong> {product.olfactory_character}</p>}
-                {product.olfactory_family && <p><strong>Família olfativa:</strong> {product.olfactory_family}</p>}
+                {(product.catalog_family || product.olfactory_family) && <p><strong>Família olfativa{product.catalog_family ? ' (tabela Bortoletto)' : ''}:</strong> {product.catalog_family || product.olfactory_family}</p>}
+                {product.olfactory_reference && <p><strong>Referência olfativa:</strong> {product.olfactory_reference}. Produto da linha Bortoletto, não da marca de referência.</p>}
                 {product.olfactory_description && <p>{product.olfactory_description}</p>}
                 {Array.isArray(product.olfactory_notes) && product.olfactory_notes.length > 0 && (
-                  <div><h4>Notas olfativas</h4><ul className="quickview-note-list">{product.olfactory_notes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>
+                  <div><h4>Notas olfativas de referência</h4><ul className="quickview-note-list">{product.olfactory_notes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>
                 )}
+                {product.olfactory_reference_edition && <small>Classificação e referência: tabela Bortoletto ({product.olfactory_reference_edition}).</small>}
+                {product.olfactory_source && <small> Perfil e notas conforme material comercial de referência; não representam uma fórmula completa.</small>}
               </section>
             )}
+            {product.fragrance_key && !hasOlfactory && <p className="quickview-category">Consulte o revendedor para informações adicionais sobre o aroma.</p>}
 
             {/* Garantia de Revenda e Autenticidade */}
             <div className="quickview-guarantee">
               <span className="guarantee-icon" aria-hidden="true">🛡️</span>
               <p>
-                <strong>Revenda Confiável:</strong> Produto original e lacrado.
+                <strong>Atendimento do revendedor:</strong>
                 Atendimento direto pelo WhatsApp para tirar dúvidas e confirmar o horário de retirada.
               </p>
             </div>
