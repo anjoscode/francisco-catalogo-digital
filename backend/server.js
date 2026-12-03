@@ -57,6 +57,8 @@ app.use('/api/orders', ordersRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/reviews', reviewsRoutes);
 
+app.get('/api/features', (req, res) => res.json({ customerAccounts: process.env.ENABLE_CUSTOMER_ACCOUNTS === 'true' }));
+
 // Rota de saúde e status do sistema
 app.get('/api/status', (req, res) => {
   res.json({
