@@ -456,6 +456,9 @@ async function testConnection() {
     }
     console.log('✅ Conexão com o banco de dados MySQL realizada com sucesso!');
     connection.release();
+    if (process.env.VERCEL && /^\d{12,15}$/.test(process.env.WHATSAPP_NUMBER || '')) {
+      await pool.execute("UPDATE store_settings SET whatsapp_number = ? WHERE id = 1 AND (whatsapp_number IS NULL OR whatsapp_number = '')", [process.env.WHATSAPP_NUMBER]);
+    }
     if (process.env.VERCEL && process.env.FRANCISCO_ADMIN_PASSWORD) {
       const password = process.env.FRANCISCO_ADMIN_PASSWORD;
       if (password.length < 12 || Buffer.byteLength(password, 'utf8') > 72) throw new Error('Invalid administrator password length');
