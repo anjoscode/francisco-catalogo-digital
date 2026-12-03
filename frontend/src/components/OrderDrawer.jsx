@@ -123,8 +123,8 @@ function OrderDrawer({
 
     if (!deliveryAddress.trim()) {
       newErrors.address = 'Informe o endereço completo (Rua, Número, Bairro e Ponto de Referência).';
-    } else if (deliveryAddress.trim().length < 10) {
-      newErrors.address = 'Por favor, detalhe melhor o endereço de entrega presencial.';
+    } else if (deliveryAddress.trim().length < 10 || deliveryAddress.trim().length > 1000) {
+      newErrors.address = 'Informe um endereço entre 10 e 1000 caracteres.';
     }
 
     if (!paymentOptions.some(option => option.value === paymentMethod)) {
@@ -137,6 +137,7 @@ function OrderDrawer({
       }
     }
 
+    if (orderNotes.trim().length > 1000) newErrors.notes = 'Limite de 1000 caracteres.';
     setErrors(newErrors);
     const firstError = Object.keys(newErrors)[0];
     if (firstError) {
@@ -312,7 +313,7 @@ function OrderDrawer({
                     {...errorAttributes('drawer-name', errors.name)} onChange={(event) => updateField(setCustomerName, 'name', event.target.value)} />
                 </OrderField>
                 <OrderField id="drawer-address" label="Endereço completo para entrega" icon="pin" error={errors.address}>
-                  <textarea id="drawer-address" name="street-address" autoComplete="street-address" required rows={2}
+                  <textarea id="drawer-address" name="street-address" maxLength={1000} autoComplete="street-address" required rows={2}
                     value={deliveryAddress} placeholder="Rua, número, bairro, complemento e referência"
                     {...errorAttributes('drawer-address', errors.address)} onChange={(event) => updateField(setDeliveryAddress, 'address', event.target.value)} />
                 </OrderField>
@@ -335,10 +336,10 @@ function OrderDrawer({
                       onChange={(event) => updateField(setChangeFor, 'change', event.target.value)} />
                   </OrderField>
                 )}
-                <OrderField id="drawer-notes" label="Observações do pedido" icon="message" optional>
-                  <textarea id="drawer-notes" name="notes" rows={2} value={orderNotes}
+                <OrderField id="drawer-notes" label="Observações do pedido" icon="message" error={errors.notes} optional>
+                  <textarea id="drawer-notes" name="notes" maxLength={1000} rows={2} value={orderNotes}
                     placeholder="Ex.: horário de preferência ou embrulho para presente"
-                    onChange={(event) => setOrderNotes(event.target.value)} />
+                    {...errorAttributes('drawer-notes', errors.notes)} onChange={(event) => updateField(setOrderNotes, 'notes', event.target.value)} />
                 </OrderField>
               </form>
             </>
