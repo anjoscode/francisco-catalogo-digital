@@ -63,7 +63,7 @@ export function StorefrontNavigation({ categories, isLoading, catalogActive, onC
     <>
       <button type="button" aria-current={catalogActive ? undefined : 'page'} onClick={() => { setMenuOpen(false); onHome(); }}>Início</button>
       <div className="francisco-mega" ref={menuRef}>
-        <button type="button" className="francisco-mega-trigger" aria-expanded={menuOpen} aria-controls="francisco-category-menu" onClick={() => setMenuOpen(value => !value)}>Explore categorias <span aria-hidden="true">⌄</span></button>
+        <button type="button" className="francisco-mega-trigger" aria-expanded={menuOpen} aria-controls="francisco-category-menu" onClick={() => setMenuOpen(value => !value)}>Categorias <span className="category-chevron" aria-hidden="true" /></button>
         {menuOpen && <div id="francisco-category-menu" className="francisco-mega-panel">
           {groups.map(group => <section key={group.title}>
             <h3>{group.title}</h3>
@@ -73,7 +73,6 @@ export function StorefrontNavigation({ categories, isLoading, catalogActive, onC
           <button className="francisco-mega-all" type="button" onClick={explore}>Ver todos os produtos →</button>
         </div>}
       </div>
-      {sorted.filter(c => c.slug?.startsWith('perfumes-')).map(category => <button className="francisco-nav-direct" type="button" key={category.id} onClick={() => select(category.id)}>{categoryDetails(category).label}</button>)}
       <button type="button" aria-current={catalogActive ? 'page' : undefined} onClick={explore}>Catálogo completo</button>
     </>
   );
@@ -344,9 +343,9 @@ function StorefrontHome({
         )}
         {showingHighlights && <InstitutionalBand />}
         <div className={showingHighlights ? "store-highlights" : undefined}>
-        <div className={showFullCatalog ? "catalog-masthead" : "francisco-catalog-heading"}>
+        <div className={showFullCatalog ? `catalog-masthead${favoritesOnly ? ' catalog-favorites' : ''}` : "francisco-catalog-heading"}>
           <h2 id="store-catalog-title">{showingHighlights ? 'Destaques do catálogo' : favoritesOnly ? 'Meus favoritos' : 'Nossos Produtos'}</h2>
-          {showFullCatalog && <p>Explore nossas fragrâncias, cuidados pessoais e produtos de bem-estar.</p>}
+          {showFullCatalog && <p>{favoritesOnly ? 'Reúna aqui os produtos que você deseja conhecer melhor ou comprar depois.' : 'Explore nossas fragrâncias, cuidados pessoais e produtos de bem-estar.'}</p>}
           <button type="button" className="francisco-text-action" onClick={showFullCatalog ? onShowHighlights : onExplore}>
             {showFullCatalog ? 'Voltar aos destaques' : 'Ver catálogo completo'} <span aria-hidden="true">→</span>
           </button>
