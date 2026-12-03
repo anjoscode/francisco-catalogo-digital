@@ -18,8 +18,13 @@ async function register(req, res) {
   try {
     const { name, email, password, phone, address } = req.body;
 
-    if (!name || !email || !password) {
+    if (typeof name !== 'string' || !name.trim() || typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password ||
+        (phone != null && typeof phone !== 'string') || (address != null && typeof address !== 'string')) {
       return res.status(400).json({ erro: 'Nome, e-mail e senha são obrigatórios.' });
+    }
+
+    if (Buffer.byteLength(password, 'utf8') > 72) {
+      return res.status(400).json({ erro: 'A senha excede o limite de 72 bytes.' });
     }
 
     if (password.length < 6) {
@@ -70,7 +75,9 @@ async function register(req, res) {
         );
         userId = insertRes.insertId;
       } catch (insertErr) {
-        console.warn('Erro ao inserir no MySQL, gravando no armazenamento integrado:', insertErr.message);
+        if (insertErr.code === 'ER_DUP_ENTRY') return res.status(409).json({ erro: 'Este e-mail já está cadastrado.' });
+        console.warn('Erro ao inserir usuário no MySQL:', insertErr.code);
+        return res.status(503).json({ erro: 'Não foi possível salvar o cadastro no banco de dados. Tente novamente.' });
       }
     }
 
@@ -124,7 +131,7 @@ async function login(req, res) {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
       return res.status(400).json({ erro: 'Informe e-mail e senha para prosseguir.' });
     }
 
