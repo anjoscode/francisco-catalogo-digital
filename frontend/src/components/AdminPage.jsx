@@ -17,7 +17,7 @@ const normalizeSearch = (value) => String(value ?? '').normalize('NFD').replace(
 const timestamp = (value) => Date.parse(value) || 0;
 const dateLabel = (value) => timestamp(value) ? new Date(value).toLocaleString('pt-BR', {dateStyle:'short',timeStyle:'short'}) : '—';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+import { API_BASE_URL } from '../config/api';
 
 function AdminPage({
   currentUser,
