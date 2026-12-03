@@ -102,6 +102,11 @@ async function createOrder(req, res) {
       [[settings]] = await connection.query('SELECT whatsapp_number FROM store_settings LIMIT 1');
     }
 
+    const configuredPhone = String(settings?.whatsapp_number || process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+    if (!/^\d{10,15}$/.test(configuredPhone)) {
+      if (inTransaction) { await connection.rollback(); inTransaction = false; }
+      return res.status(503).json({ erro: 'WhatsApp da loja indisponível. Tente novamente mais tarde.' });
+    }
     const quote = priceOrder(lines, products);
     if (quote.error) {
       if (inTransaction) { await connection.rollback(); inTransaction = false; }
@@ -124,7 +129,6 @@ async function createOrder(req, res) {
       inTransaction = false;
     }
 
-    const configuredPhone = settings?.whatsapp_number || process.env.WHATSAPP_NUMBER || '';
     const whatsappUrl = formatWhatsAppLink(
       configuredPhone, orderId, order.customer_name, order.customer_phone, order.delivery_address,
       order.payment_method, order.change_for, order.notes, quote.items, quote.total
@@ -212,7 +216,7 @@ function formatWhatsAppLink(
   } else if (paymentMethod === 'cash') {
     paymentText = '💵 Dinheiro na Entrega';
     if (changeFor) {
-      paymentText += ` — Precisa de troco para: R$ ${changeFor}`;
+      paymentText += ` — Precisa de troco para: ${changeFor}`;
     } else {
       paymentText += ' — Não precisa de troco';
     }
@@ -242,7 +246,7 @@ function formatWhatsAppLink(
   texto += `\n💰 *VALOR TOTAL: R$ ${total.toFixed(2).replace('.', ',')}*\n\n`;
   texto += `Aguardando confirmação de entrega e atendimento! ✨`;
 
-  return `https://api.whatsapp.com/send?phone=${phoneClean}&text=${encodeURIComponent(texto)}`;
+  return `https://wa.me/${phoneClean}?text=${encodeURIComponent(texto)}`;
 }
 
 async function getOrderItems(req, res) {
