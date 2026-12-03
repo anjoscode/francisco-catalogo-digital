@@ -234,6 +234,11 @@ function StorefrontHome({
   const sortedCategories = [...categories].sort((a, b) => categoryDetails(a).order - categoryDetails(b).order);
   const featured = products.filter((product) => Number(product.is_featured) === 1);
   const showingHighlights = !showFullCatalog;
+  useEffect(() => {
+    if (showingHighlights) {
+      setVolume(''); setFamily(''); setAroma(''); setMinimum(''); setMaximum(''); setSort('name');
+    }
+  }, [showingHighlights]);
   const highlightPool = featured.length ? featured : products;
   const mensPerfume = highlightPool.find((product) => product.name === 'Zeus (15ml)');
   const byCategory = new Map();
@@ -252,11 +257,20 @@ function StorefrontHome({
     return selection;
   };
   const campaignProducts = (isPerfume) => {
-    const ids = new Set(sortedCategories.filter(category => Boolean(category.slug?.startsWith('perfumes-')) === isPerfume).map(category => String(category.id)));
-    const candidates = allProducts.filter(product => ids.has(String(product.category_id)) && Number(product.is_active ?? 1) === 1 && productMainPhoto(product) && (!isPerfume || perfumeVolume(product) === '100'));
-    const unique = [...new Map(candidates.map(product => [productMainPhoto(product), product])).values()];
-    const diverse = [...new Map(unique.map(product => [String(product.category_id), product])).values()];
-    return [...new Map([...diverse, ...unique].map(product => [product.id, product])).values()].slice(0, 6);
+    const groups = sortedCategories.filter(category => Boolean(category.slug?.startsWith('perfumes-')) === isPerfume)
+      .map(category => allProducts.filter(product => String(product.category_id) === String(category.id)
+        && Number(product.is_active ?? 1) === 1 && productMainPhoto(product) && (!isPerfume || perfumeVolume(product) === '100')));
+    const chosen = [];
+    const photos = new Set();
+    for (let i = 0; chosen.length < 6 && groups.some(group => i < group.length); i++) {
+      for (const group of groups) {
+        const product = group[i];
+        if (!product || chosen.length >= 6 || photos.has(productMainPhoto(product))) continue;
+        photos.add(productMainPhoto(product));
+        chosen.push(product);
+      }
+    }
+    return chosen;
   };
   const visibleProducts = showingHighlights ? highlights : products
     .filter((product) => (!volume || perfumeVolume(product) === volume) && (!family || product.olfactory_family === family)
@@ -269,6 +283,22 @@ function StorefrontHome({
       if (sort === 'highest') return Number(b.price) - Number(a.price) || byName;
       return byName;
     });
+  const clearLocalFilters = () => {
+    setVolume('');
+    setFamily('');
+    setAroma('');
+    setMinimum('');
+    setMaximum('');
+    setSort('name');
+  };
+  const openEditorialCategory = id => {
+    clearLocalFilters();
+    onCategory(id);
+  };
+  const openEditorialCatalog = () => {
+    clearLocalFilters();
+    onExplore();
+  };
   const clear = () => {
     setVolume('');
     setFamily('');
@@ -417,20 +447,20 @@ function StorefrontHome({
               <div className="francisco-editorial-grid">
                 {sortedCategories.filter(category => category.slug?.startsWith('perfumes-')).map(category => {
                   const product = allProducts.find(item => String(item.category_id) === String(category.id) && productMainPhoto(item));
-                  return <button type="button" className="francisco-editorial-tile" key={category.id} onClick={() => onCategory(category.id)}>
+                  return <button type="button" className="francisco-editorial-tile" key={category.id} onClick={() => openEditorialCategory(category.id)}>
                     <span><strong>{categoryDetails(category).label}</strong><small>Explorar coleção →</small></span>
                     {product && <img src={productMainPhoto(product)} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />}
                   </button>;
                 })}
               </div>
             </section>
-            <EditorialCampaign variant="perfumery" kicker="Coleção de 100 ml" title="Fragrâncias que deixam sua assinatura." description="Descubra a perfumaria Bortoletto e encontre a fragrância que expressa sua personalidade." products={campaignProducts(true)} action="Conhecer a perfumaria" onExplore={() => { setVolume('100'); setFamily(''); setAroma(''); setMinimum(''); setMaximum(''); onExplore(); }} />
+            <EditorialCampaign variant="perfumery" kicker="Coleção de 100 ml" title="Fragrâncias que deixam sua assinatura." description="Descubra a perfumaria Bortoletto e encontre a fragrância que expressa sua personalidade." products={campaignProducts(true)} action="Conhecer a perfumaria" onExplore={() => { clearLocalFilters(); setVolume('100'); onExplore(); }} />
             <ProductShelf title="Descubra novas fragrâncias" subtitle="Uma seleção de perfumes femininos e masculinos."
-              products={shelfSelection(true)} onExplore={onExplore}
+              products={shelfSelection(true)} onExplore={openEditorialCatalog}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
-            <EditorialCampaign variant="wellness" kicker="Cuidado no cotidiano" title="Seu momento de bem-estar." description="Conheça os produtos de cuidados pessoais e bem-estar disponíveis no nosso catálogo." products={campaignProducts(false)} action="Explorar cuidados pessoais" onExplore={() => { const category = sortedCategories.find(item => item.slug === 'cuidados-pessoais'); setVolume(''); setFamily(''); setAroma(''); setMinimum(''); setMaximum(''); if (category) onCategory(category.id); else onExplore(); }} />
+            <EditorialCampaign variant="wellness" kicker="Cuidado no cotidiano" title="Seu momento de bem-estar." description="Conheça os produtos de cuidados pessoais e bem-estar disponíveis no nosso catálogo." products={campaignProducts(false)} action="Explorar cuidados pessoais" onExplore={() => { const category = sortedCategories.find(item => item.slug === 'cuidados-pessoais'); if (category) openEditorialCategory(category.id); else openEditorialCatalog(); }} />
             <ProductShelf title="Bem-estar e cuidados pessoais" subtitle="Produtos para diferentes momentos do seu dia."
-              products={shelfSelection(false)} onExplore={onExplore}
+              products={shelfSelection(false)} onExplore={openEditorialCatalog}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
             <section className="francisco-discovery">
               <div><p className="francisco-shelf-kicker">Atendimento personalizado</p><h2>Encontre sua próxima fragrância</h2><p>Explore o catálogo de acordo com suas preferências e descubra produtos que combinam com você.</p></div>
