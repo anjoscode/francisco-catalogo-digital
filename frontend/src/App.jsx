@@ -206,7 +206,22 @@ function App() {
   const [cartItems, setCartItems]                 = useState(() => {
     try {
       const saved = localStorage.getItem('francisco_cart');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      if (!Array.isArray(parsed)) return [];
+      const items = [];
+      let remaining = 100;
+      const seen = new Set();
+      for (const item of parsed) {
+        if (!item || !Number.isSafeInteger(Number(item.id)) || Number(item.id) <= 0 ||
+            typeof item.name !== 'string' || !item.name.trim() ||
+            !Number.isSafeInteger(item.quantity) || item.quantity <= 0 ||
+            seen.has(String(item.id)) || remaining <= 0) continue;
+        const quantity = Math.min(item.quantity, remaining);
+        items.push({ ...item, quantity });
+        seen.add(String(item.id));
+        remaining -= quantity;
+      }
+      return items;
     } catch {
       return [];
     }
@@ -346,7 +361,17 @@ function App() {
 
   /* ── Operações do Pedido ─────────────────────────────────────────────── */
   const handleAddToCart = (product) => {
+    if (!product || Number(product.is_active ?? 1) !== 1 || product.price == null ||
+        !Number.isFinite(Number(product.price)) || Number(product.price) <= 0) {
+      showToast('Este produto está indisponível.', 'error');
+      return;
+    }
+    if (cartItems.reduce((sum, item) => sum + item.quantity, 0) >= 100) {
+      showToast('O pedido permite até 100 unidades.', 'error');
+      return;
+    }
     setCartItems((prev) => {
+      if (prev.reduce((sum, item) => sum + item.quantity, 0) >= 100) return prev;
       const exists = prev.find((item) => item.id === product.id);
       if (exists) {
         return prev.map((item) =>
@@ -360,12 +385,13 @@ function App() {
   };
 
   const handleUpdateQuantity = (productId, newQuantity) => {
+    if (!Number.isSafeInteger(newQuantity)) return;
     if (newQuantity <= 0) {
       handleRemoveItem(productId);
       return;
     }
     setCartItems((prev) =>
-      prev.map((item) =>
+      prev.reduce((sum, item) => sum + (item.id === productId ? newQuantity : item.quantity), 0) > 100 ? prev : prev.map((item) =>
         item.id === productId ? { ...item, quantity: newQuantity } : item
       )
     );
