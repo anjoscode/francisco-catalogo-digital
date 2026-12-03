@@ -22,6 +22,19 @@ const PORT = process.env.PORT || 5000;
 app.use(cors()); // Permite requisições do frontend React
 app.use(express.json()); // Permite ler o corpo das requisições em formato JSON
 
+// Na Vercel, a API só atende após confirmar a conexão persistente.
+let databaseReady;
+if (process.env.VERCEL) {
+  app.use(async (req, res, next) => {
+    if (!databaseReady) databaseReady = db.testConnection();
+    if (!(await databaseReady)) {
+      databaseReady = undefined;
+      return res.status(503).json({ erro: 'Banco de dados indisponível.' });
+    }
+    next();
+  });
+}
+
 // Rotas da API REST
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoriesRoutes);
@@ -35,12 +48,12 @@ app.get('/api/status', (req, res) => {
     status: 'ok',
     projeto: 'FRANCISCO — Produtos & Bem-Estar',
     mensagem: 'API Express rodando com sucesso!',
-    modo_banco: db.isUsingFallback() ? 'Fallback (Armazenamento Integrado)' : 'MySQL Ativo na porta 3306'
+    modo_banco: db.isUsingFallback() ? 'Fallback (Armazenamento Integrado)' : 'MySQL Ativo'
   });
 });
 
-// Inicialização do servidor
-app.listen(PORT, async () => {
+// Inicialização local; na Vercel o Express é exportado.
+if (!process.env.VERCEL) app.listen(PORT, async () => {
   console.log('====================================================');
   console.log(`🌿 FRANCISCO — Produtos & Bem-Estar - Back-End Ativo`);
   console.log(`🚀 Servidor rodando na porta ${PORT}`);
@@ -50,3 +63,5 @@ app.listen(PORT, async () => {
   // Testa a conexão com o MySQL
   await db.testConnection();
 });
+
+module.exports = app;
