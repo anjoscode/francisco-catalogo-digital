@@ -15,19 +15,6 @@
       ]
     },
     {
-      "name": "Hidratante Sensual",
-      "category": "oleos-hidratantes",
-      "product_source": "https://loja.atlanticanatural.com.br/Web_Deploy/produtos/hidratante-sensual",
-      "price": null,
-      "image": null,
-      "approved": false,
-      "requires": [
-        "confirmação de disponibilidade",
-        "preço da revenda",
-        "fotografia original"
-      ]
-    },
-    {
       "name": "Hidratante Encantada",
       "category": "oleos-hidratantes",
       "product_source": "https://loja.atlanticanatural.com.br/produtos/hidratante-encantada",
