@@ -1,0 +1,70 @@
+{
+  "status": "Referências oficiais para revisão comercial. Não importar automaticamente.",
+  "products": [
+    {
+      "name": "Hidratante Corporal Ozonizado 200 ml",
+      "category": "oleos-hidratantes",
+      "product_source": "https://loja.atlanticanatural.com.br/produtos/flaviadionizio/hidratante-corporal-ozonizado-200ml",
+      "price": null,
+      "image": null,
+      "approved": false,
+      "requires": [
+        "confirmação de disponibilidade",
+        "preço da revenda",
+        "fotografia original"
+      ]
+    },
+    {
+      "name": "Hidratante Sensual",
+      "category": "oleos-hidratantes",
+      "product_source": "https://loja.atlanticanatural.com.br/Web_Deploy/produtos/hidratante-sensual",
+      "price": null,
+      "image": null,
+      "approved": false,
+      "requires": [
+        "confirmação de disponibilidade",
+        "preço da revenda",
+        "fotografia original"
+      ]
+    },
+    {
+      "name": "Hidratante Encantada",
+      "category": "oleos-hidratantes",
+      "product_source": "https://loja.atlanticanatural.com.br/produtos/hidratante-encantada",
+      "price": null,
+      "image": null,
+      "approved": false,
+      "requires": [
+        "confirmação de disponibilidade",
+        "preço da revenda",
+        "fotografia original"
+      ]
+    },
+    {
+      "name": "Aloe Vera 98% Hidratante 200g",
+      "category": "oleos-hidratantes",
+      "product_source": "https://loja.atlanticanatural.com.br/visualizar/804",
+      "price": null,
+      "image": null,
+      "approved": false,
+      "requires": [
+        "confirmação de disponibilidade",
+        "preço da revenda",
+        "fotografia original"
+      ]
+    },
+    {
+      "name": "Esfoliante Corporal",
+      "category": "cuidados-pessoais",
+      "product_source": "https://loja.atlanticanatural.com.br/produtos/esfoliante-corporal",
+      "price": null,
+      "image": null,
+      "approved": false,
+      "requires": [
+        "confirmação de disponibilidade",
+        "preço da revenda",
+        "fotografia original"
+      ]
+    }
+  ]
+}
