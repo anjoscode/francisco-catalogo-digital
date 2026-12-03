@@ -67,6 +67,10 @@ async function createOrder(req, res) {
     return res.status(400).json({ erro: 'Informe nome, endereço e produtos com quantidades válidas.' });
   }
 
+  if (payment_method != null && !['pix', 'card', 'cash'].includes(payment_method)) {
+    return res.status(400).json({ erro: 'Forma de pagamento inválida.' });
+  }
+
   const phone = typeof customer_phone === 'string' ? customer_phone.trim() : '';
   const order = {
     customer_name: customer_name.trim(),
@@ -200,7 +204,7 @@ function formatWhatsAppLink(
   } else if (paymentMethod === 'cash') {
     paymentText = '💵 Dinheiro na Entrega';
     if (changeFor) {
-      paymentText += ` — Precisa de troco para: R$ ${changeFor}`;
+      paymentText += ` — Informação sobre troco: ${changeFor}`;
     } else {
       paymentText += ' — Não precisa de troco';
     }
@@ -222,7 +226,7 @@ function formatWhatsAppLink(
   items.forEach((item, index) => {
     const nome = item.name || item.product_name;
     const qtd = item.quantity || 1;
-    const preco = parseFloat(item.price || item.unit_price);
+    const preco = parseFloat(item.price ?? item.unit_price);
     const subtotal = preco * qtd;
     texto += `${index + 1}. ${nome} (${qtd}x R$ ${preco.toFixed(2).replace('.', ',')}) = *R$ ${subtotal.toFixed(2).replace('.', ',')}*\n`;
   });
