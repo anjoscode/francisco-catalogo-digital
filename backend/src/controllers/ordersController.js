@@ -2,7 +2,7 @@
 // Controlador de Pedidos e Geração de Mensagem para o WhatsApp
 const db = require('../config/database');
 
-const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444';
+const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês';
 const MAX_TOTAL_CENTS = 9999999999;
 const MAX_ORDER_QUANTITY = 100;
 const optionalText = (value, max) => value == null || (typeof value === 'string' && value.length <= max);
