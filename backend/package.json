@@ -9,7 +9,8 @@
     "test": "node --test",
     "db:check": "node scripts/checkDatabase.js",
     "db:seed-catalog": "node scripts/seedCatalog.js",
-    "db:bootstrap-admin": "node scripts/bootstrapAdmin.js"
+    "db:bootstrap-admin": "node scripts/bootstrapAdmin.js",
+    "db:import-new-products": "node scripts/importNewProducts.js"
   },
   "keywords": [],
   "author": "Francisco",
