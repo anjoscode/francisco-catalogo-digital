@@ -213,7 +213,12 @@ function AdminPage({
   const fallbackMode = /^Fallback/i.test(system?.modo_banco || '');
   const persistentMode = /^MySQL Ativo/i.test(system?.modo_banco || '');
   const chronologicalOrders = useMemo(() => [...orders].sort((a, b) => timestamp(b.created_at) - timestamp(a.created_at) || Number(b.id) - Number(a.id)), [orders]);
-  const periodOrders = chronologicalOrders.filter(o => !period || timestamp(o.created_at) >= (lastLoaded?.getTime() ?? 0) - Number(period) * 86400000);
+  const periodEnd = new Date(lastLoaded || Date.now());
+  periodEnd.setHours(23, 59, 59, 999);
+  const periodStart = new Date(periodEnd);
+  periodStart.setHours(0, 0, 0, 0);
+  if (period) periodStart.setDate(periodStart.getDate() - Number(period) + 1);
+  const periodOrders = chronologicalOrders.filter(o => !period || (timestamp(o.created_at) >= periodStart.getTime() && timestamp(o.created_at) <= periodEnd.getTime()));
   const activeCount = products.filter(p => Number(p.is_active) === 1).length;
   const pendingCount = periodOrders.filter(o => o.status === 'pendente').length;
   const metrics = [
@@ -229,12 +234,21 @@ function AdminPage({
     && (!availability || Number(p.is_active) === Number(availability)));
   const filteredOrders = chronologicalOrders.filter(o => (!orderFilter || o.status === orderFilter)
     && [o.id, o.customer_name, o.customer_phone].some(value => normalizeSearch(value).includes(normalizeSearch(orderSearch.replace(/^#/, '')))));
-  const dates = Object.entries(periodOrders.reduce((result, order) => {
-    if (!timestamp(order.created_at)) return result;
-    const date = new Date(order.created_at).toLocaleDateString('pt-BR');
-    result[date] = (result[date] || 0) + 1;
-    return result;
-  }, {})).reverse();
+  const dayCounts = new Map();
+  if (period) {
+    const day = new Date(periodStart);
+    while (day <= periodEnd) {
+      dayCounts.set(day.toLocaleDateString('pt-BR'), 0);
+      day.setDate(day.getDate() + 1);
+    }
+  }
+  for (const order of [...periodOrders].reverse()) {
+    const time = timestamp(order.created_at);
+    if (!time) continue;
+    const label = new Date(time).toLocaleDateString('pt-BR');
+    dayCounts.set(label, (dayCounts.get(label) || 0) + 1);
+  }
+  const dates = [...dayCounts.entries()];
   const navigate = (tab) => { setActiveTab(tab); setMenuOpen(false); };
   const createCategory = async (event) => {
     event.preventDefault();
@@ -627,6 +641,7 @@ function AdminPage({
                       <section className="metric-card" key={label}>
                         <span className="metric-label"><StorefrontIcon name={icon} /> {label}</span>
                         <strong className="metric-value">{isLoading || dataError ? '—' : value}</strong>
+                        <small className="metric-note">{note}</small>
                         {!isLoading && !dataError && <small className="metric-footer-note">{note}</small>}
                       </section>
                     ))}
