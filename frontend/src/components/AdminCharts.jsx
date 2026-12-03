@@ -7,7 +7,8 @@ function ChartPanel({ title, data, types, initial, currency = false }) {
   const total = data.reduce((sum, row) => sum + row.value, 0);
   const maximum = Math.max(1, ...data.map(row => row.value));
   const format = value => currency ? money(value) : value.toLocaleString('pt-BR');
-  const width = Math.max(300, data.length * 52);
+  const width = Math.max(320, data.length * 62);
+  const labelEvery = Math.max(1, Math.ceil(data.length / 12));
   const x = i => 38 + (width - 68) * (i + .5) / Math.max(1,data.length);
   const y = value => 140 - value / maximum * 110;
   let offset = 0;
@@ -18,7 +19,7 @@ function ChartPanel({ title, data, types, initial, currency = false }) {
   const circular = kind === 'pie' || kind === 'donut';
   return <section className="admin-surface admin-chart-panel">
     <div className="admin-chart-heading"><h3>{title}</h3><label><span>Visualização</span><select value={kind} onChange={e => setKind(e.target.value)}>{types.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>
-    {!data.length || !total ? <p className="admin-chart-empty">Sem dados para exibir neste período.</p> : circular ? <div className="admin-chart-circle-row">
+    {!data.length || (circular && !total) ? <p className="admin-chart-empty">Sem dados para exibir neste período.</p> : circular ? <div className="admin-chart-circle-row">
       <div className={'admin-chart-circle '+(kind === 'donut' ? 'is-donut' : '')} style={{background:'conic-gradient('+segments.join(',')+')'}} aria-hidden="true">{kind === 'donut' && <strong>{format(total)}</strong>}</div>
       <ul className="admin-chart-legend">{data.filter(row => row.value > 0).map((row,i) => <li key={row.label}><i style={{background:palette[i%palette.length]}}/><span>{row.label}</span><b>{format(row.value)} · {(100*row.value/total).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</b></li>)}</ul>
     </div> : <div className="admin-chart-scroll"><svg viewBox={'0 0 '+width+' 176'} style={{minWidth:width+'px'}} role="img" aria-label={title}>
@@ -26,8 +27,9 @@ function ChartPanel({ title, data, types, initial, currency = false }) {
       {kind === 'line' && <polyline points={data.map((row,i)=>x(i)+','+y(row.value)).join(' ')} fill="none" stroke="var(--panel-graph)" strokeWidth="2.5"/>}
       {data.map((row,i)=><g key={row.label}>
         {kind === 'bar' ? <rect x={x(i)-12} y={y(row.value)} width="24" height={140-y(row.value)} fill="var(--panel-graph)"/> : <circle cx={x(i)} cy={y(row.value)} r="4" fill="var(--panel-graph)"/>}
-        <text x={x(i)} y={y(row.value)-7} textAnchor="middle" fill="currentColor" fontSize="10">{format(row.value)}</text>
-        <text x={x(i)} y="158" textAnchor="middle" fill="currentColor" fontSize="10">{row.label.slice(0,5)}</text>
+        <text x={x(i)} y={y(row.value)-7} textAnchor="middle" fill="currentColor" fontSize="10">{row.value > 0 ? format(row.value) : ''}</text>
+        {(i % labelEvery === 0 || i === data.length - 1) && <text x={x(i)} y="158" textAnchor="middle" fill="currentColor" fontSize="10">{/^\d{2}\/\d{2}\/\d{4}$/.test(row.label) ? row.label.slice(0,5) : row.label}</text>}
+        <title>{row.label}: {format(row.value)}</title>
       </g>)}
     </svg></div>}
     <details className="admin-chart-data"><summary>Dados do gráfico</summary><dl>{data.map(row=><div key={row.label}><dt>{row.label}</dt><dd>{format(row.value)}</dd></div>)}</dl></details>
