@@ -728,49 +728,45 @@ Playwright e Lighthouse integram a estratégia de validação e melhoria contín
 
 Os indicadores representam metas de desenvolvimento, não resultados já obtidos.
 
-## Roadmap
+## Roadmap e critérios de entrega
 
-### Interface e experiência do usuário
+Os itens marcados indicam implementação no código, não aprovação em testes de integração.
 
-- [ ] Consolidar a identidade visual.
-- [ ] Refinar os temas claro e escuro.
-- [ ] Aprimorar a experiência mobile.
-- [ ] Padronizar os componentes visuais.
-- [ ] Melhorar os formulários de acesso e cadastro.
+### Implementação existente
 
-### Catálogo e produtos
+- [x] Catálogo, pesquisa, filtros, favoritos e carregamento progressivo.
+- [x] Home com campanhas editoriais e temas claro e escuro.
+- [x] Consultoria de produtos com agrupamento de fragrâncias por volume.
+- [x] Navegação móvel com atalhos.
+- [x] Detalhes de produtos e galeria.
+- [x] Gestão administrativa de produtos, categorias, pedidos e configurações.
+- [x] Gráficos de pedidos e disponibilidade com visualizações alternativas.
+- [x] API e interface de avaliações com moderação.
+- [x] Validações de autenticação e preços no servidor.
 
-- [ ] Expandir o catálogo de perfumes.
-- [ ] Padronizar e otimizar as fotografias.
-- [ ] Aprimorar os filtros e a ordenação.
-- [ ] Desenvolver páginas individuais de produtos.
-- [ ] Implementar galerias de fotografias.
-- [ ] Aprimorar o compartilhamento de produtos.
+### Validação obrigatória antes da entrega
 
-### Administração
+- [ ] Executar build do frontend e testes do backend; registrar resultados.
+- [ ] Verificar login, logout e rejeição de acessos administrativos não autorizados.
+- [ ] Testar pesquisa, filtros, favoritos, carregamento progressivo e detalhes no celular.
+- [ ] Testar consultoria com as variantes de 15 ml e 100 ml.
+- [ ] Verificar carrinho, quantidades, total e mensagem do pedido por WhatsApp.
+- [ ] Confirmar conexão MySQL e persistência após reiniciar o servidor.
+- [ ] Aplicar migração de avaliações após backup; testar envio, aprovação e rejeição.
+- [ ] Verificar CRUD administrativo, gráficos e estados de erro com dados persistentes.
+- [ ] Registrar evidências de testes e limitações para apresentação acadêmica.
 
-- [ ] Refinar o dashboard administrativo.
-- [ ] Aprimorar o gerenciamento de produtos.
-- [ ] Implementar ou melhorar o upload de imagens.
-- [ ] Facilitar a atualização de preços.
-- [ ] Aprimorar o acompanhamento de pedidos.
+### Acabamento e publicação comercial
 
-### Segurança e qualidade
-
-- [ ] Reforçar a autorização das rotas administrativas.
-- [ ] Centralizar a validação de preços.
-- [ ] Revisar a persistência dos pedidos.
-- [ ] Consolidar os scripts SQL.
-- [ ] Implementar testes automatizados.
+- [ ] Revisar imagens, ícones, contraste e responsividade dos dois temas.
+- [ ] Conferir embalagens e preços dos seis novos produtos em `database/pending/novos-produtos-atlantica.json` antes do cadastro.
+- [ ] Completar perfis olfativos somente com informações verificadas.
+- [ ] Configurar WhatsApp definitivo, URLs de produção, HTTPS e backups.
+- [ ] Revisar credenciais, dependências, privacidade e autorizações.
 - [ ] Executar auditorias de desempenho e acessibilidade.
+- [ ] Validar a versão comercial com o revendedor.
 
-### Publicação
-
-- [ ] Configurar o ambiente de produção.
-- [ ] Configurar hospedagem e HTTPS.
-- [ ] Configurar o WhatsApp definitivo.
-- [ ] Realizar testes com o revendedor.
-- [ ] Validar a entrega acadêmica.
+**Atenção:** o modo de contingência contém pedidos demonstrativos e não garante persistência. Não deve ser utilizado como ambiente comercial. Não executar scripts destrutivos de inicialização em um banco com dados existentes.
 
 ## Contexto acadêmico
 
