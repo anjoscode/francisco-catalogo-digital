@@ -16,6 +16,7 @@ function ProductQuickView({
   apiBase,
   token,
   currentUser,
+  customerAccountsEnabled = false,
   onLogin
 }) {
   const [quantity, setQuantity] = useState(1);
@@ -219,7 +220,7 @@ function ProductQuickView({
 
         </div>
 
-        {apiBase && <ProductReviews productId={product.id} apiBase={apiBase} token={token} currentUser={currentUser} onLogin={onLogin} />}
+        {apiBase && <ProductReviews productId={product.id} apiBase={apiBase} token={token} currentUser={currentUser} customerAccountsEnabled={customerAccountsEnabled} onLogin={onLogin} />}
 
       </div>
     </div>
