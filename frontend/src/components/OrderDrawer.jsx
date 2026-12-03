@@ -5,7 +5,7 @@ import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 import './OrderDrawer.css';
 
-const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444';
+const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês';
 const paymentOptions = [
   { value: 'pix', icon: 'pix', title: 'PIX', description: 'Pagamento na retirada ou chave direta' },
   { value: 'card', icon: 'card', title: 'Cartão na retirada', description: 'Pagamento presencial com cartão' },
