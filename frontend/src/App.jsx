@@ -4,11 +4,11 @@ import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspens
 import Header from './components/Header';
 import useAdminSession from './useAdminSession';
 import StorefrontHome, { StorefrontNavigation } from './components/StorefrontHome';
-import StorefrontPreview from './components/StorefrontPreview';
+const StorefrontPreview = lazy(() => import('./components/StorefrontPreview'));
 const ProductQuickView = lazy(() => import('./components/ProductQuickView'));
 import MobileCatalogNav from './components/MobileCatalogNav';
 const ProductAssistantModal = lazy(() => import('./components/ProductAssistantModal'));
-import OrderDrawer from './components/OrderDrawer';
+const OrderDrawer = lazy(() => import('./components/OrderDrawer'));
 const AuthModal = lazy(() => import('./components/AuthModal'));
 import {
   DEFAULT_WHATSAPP_NUMBER,
@@ -17,7 +17,6 @@ import {
 } from './config/storeConfig';
 import './App.css';
 import './Storefront.css';
-import './components/StorefrontPreview.css';
 import './FranciscoHome.css';
 
 const AdminPage = lazy(() => import('./components/AdminPage'));
@@ -248,6 +247,8 @@ function App() {
     }
   });
   const [isOrderDrawerOpen, setIsOrderDrawerOpen] = useState(false);
+  const [hasOpenedOrder, setHasOpenedOrder] = useState(false);
+  const openOrder = () => { setHasOpenedOrder(true); setIsOrderDrawerOpen(true); };
   const [isAssistantOpen, setIsAssistantOpen]     = useState(false);
   const [quickViewProduct, setQuickViewProduct]   = useState(null);
 
@@ -541,7 +542,7 @@ function App() {
           cartCount={totalCartCount}
           favoriteCount={favoriteIds.length}
           onOpenFavorites={openFavorites}
-          onOpenOrderDrawer={() => setIsOrderDrawerOpen(true)}
+          onOpenOrderDrawer={openOrder}
           onOpenAssistant={() => setIsAssistantOpen(true)}
           onOpenAdmin={() => navigateTo('/admin')}
           storeName={storeSettings.store_name}
@@ -579,7 +580,7 @@ function App() {
         )}
 
         {isPreview ? (
-          <StorefrontPreview
+          <Suspense fallback={<p role="status">Carregando prévia…</p>}><StorefrontPreview
             catalogSectionRef={catalogSectionRef}
             onExplore={scrollToCatalog}
             onExit={() => navigateTo('/')}
@@ -592,7 +593,7 @@ function App() {
             error={error}
             onAddToCart={handleAddToCart}
             onOpenQuickView={setQuickViewProduct}
-          />
+          /></Suspense>
         ) : (
           <StorefrontHome
             categories={catalogCategories}
@@ -626,7 +627,7 @@ function App() {
           onHome={() => { navigateHome(); window.scrollTo(0,0); }}
           onCatalog={() => { if (!(showFullCatalog || selectedFilterKey !== 'all' || searchTerm.trim()) || favoritesOnly) openCatalog(); else scrollToCatalog(); }}
           onFavorites={openFavorites}
-          onOrder={() => setIsOrderDrawerOpen(true)}
+          onOrder={openOrder}
           onSearch={() => { window.scrollTo(0,0); document.getElementById('store-search-input')?.focus({preventScroll:true}); }}
           onFilters={() => { const toggle = document.querySelector('.catalog-filter-toggle'); if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click(); toggle?.scrollIntoView({block:'center'}); toggle?.focus({preventScroll:true}); }}
           catalogActive={showFullCatalog || selectedFilterKey !== 'all' || Boolean(searchTerm.trim())}
@@ -635,7 +636,7 @@ function App() {
         />}
 
         {/* 5 ── Componentes de Suporte / Modais / Drawers */}
-        <OrderDrawer
+        {hasOpenedOrder && <Suspense fallback={<p role="status">Carregando pedido…</p>}><OrderDrawer
           isOpen={isOrderDrawerOpen}
           onClose={() => setIsOrderDrawerOpen(false)}
           onExplore={isPreview ? scrollToCatalog : openCatalog}
@@ -647,7 +648,7 @@ function App() {
           storeSettings={storeSettings}
           currentUser={currentUser}
           onShowToast={showToast}
-        />
+        /></Suspense>}
 
         {quickViewProduct && <Suspense fallback={<p role="status" className="store-loading-message">Carregando detalhes…</p>}><ProductQuickView
           key={quickViewProduct?.id || 'none'}

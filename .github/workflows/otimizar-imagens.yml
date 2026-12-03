@@ -1,0 +1,37 @@
+name: Preparar imagens WebP do banner
+on:
+  push:
+    branches: [melhorias-catalogo-digital]
+    paths: ['.github/workflows/otimizar-imagens.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Converter originais sem alterar a arte
+        run: |
+          mkdir -p /tmp/optimized
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          import os,base64
+          for name,maxsize,quality in [('atlantica-1',1080,83),('francisco-botanical-hero',1440,82)]:
+              src=f'frontend/public/images/{name}.jpg'
+              img=ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+              img.thumbnail((maxsize,maxsize),Image.Resampling.LANCZOS)
+              dst=f'/tmp/optimized/{name}.webp'
+              img.save(dst,'WEBP',quality=quality,method=6)
+              print(f'IMAGE_SIZE {name} {os.path.getsize(src)} {os.path.getsize(dst)} {img.size}')
+              data=base64.b64encode(open(dst,'rb').read()).decode()
+              for i in range(0,len(data),3000): print(f'IMAGE_B64 {name} {i//3000} {data[i:i+3000]}')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imagens-banner-webp
+          path: /tmp/optimized/

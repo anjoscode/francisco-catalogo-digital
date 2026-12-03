@@ -1,3 +1,4 @@
+import './StorefrontPreview.css';
 import CategoryFilter from './CategoryFilter';
 import ProductCard from './ProductCard';
 

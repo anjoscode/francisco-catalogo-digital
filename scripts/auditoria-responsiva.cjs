@@ -10,7 +10,8 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
     const browser=await engine.launch();
     try {
       for(const [width,height] of sizes){
-        const page=await browser.newPage({viewport:{width,height}});
+        const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+        page.setDefaultTimeout(12000);
         try {
           await page.goto(url,{waitUntil:'domcontentloaded'});
           await page.locator('.store-card').first().waitFor({timeout:30000});
@@ -23,7 +24,9 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
           }
           // Checkout integral na fixture: nenhum pedido é enviado à loja.
           await page.locator('.store-card .store-primary').first().click();
-          await page.locator('header button[aria-label^="Abrir pedido com"]').first().click();
+          const mobileOrder=page.locator('.mobile-catalog-nav button[aria-label^="Pedido ("]');
+          if(await mobileOrder.isVisible()) await mobileOrder.click();
+          else await page.locator('header button[aria-label^="Abrir pedido com"]').first().click();
           await page.locator('#drawer-name').waitFor();
           assert.equal(await page.locator('#drawer-address').count(),0);
           assert.ok((await page.locator('.order-panel').innerText()).includes('Condomínio Ipês'));
@@ -38,10 +41,11 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
           assert.equal(new URL(link).origin,'https://wa.me');
           assert.match(new URL(link).searchParams.get('text'),/portaria/);
           results.push({name,width,checkout:true,pass:true});
+          console.log('Checkout aprovado:',name,width);
           await page.goto(new URL('/admin',url).href);
           await page.getByRole('heading',{name:'Login Administrativo'}).waitFor();
           results.push({name,width,adminLogin:true,pass:true});
-        }catch(error){results.push({name,width,pass:false,error:error.message});}
+        }catch(error){console.error(name,width,error.message);results.push({name,width,pass:false,error:error.message});}
         finally{await page.close();}
       }
     }finally{await browser.close();}
