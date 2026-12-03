@@ -1,0 +1,31 @@
+name: Auditoria de dependências
+on:
+  push:
+    branches: [melhorias-catalogo-digital]
+    paths:
+      - 'frontend/package*.json'
+      - 'backend/package*.json'
+      - '.github/workflows/seguranca.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [frontend, backend]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Auditar dependências
+        working-directory: ${{ matrix.directory }}
+        run: npm audit --json > audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-${{ matrix.directory }}
+          path: ${{ matrix.directory }}/audit.json
