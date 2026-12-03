@@ -131,6 +131,15 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  const [customerAccountsEnabled, setCustomerAccountsEnabled] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/features`, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (!controller.signal.aborted) setCustomerAccountsEnabled(data?.customerAccounts === true); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
   // ── Estados de Autenticação ────────────────────────────────────────────
   const [currentUser, setCurrentUser] = useState(() => {
     try {
@@ -160,6 +169,10 @@ function App() {
     clearAuthSession();
     setAdminSessionNotice('Sua sessão administrativa expirou ou perdeu o acesso. Entre novamente.');
   }, [clearAuthSession]);
+
+  useEffect(() => {
+    if (!customerAccountsEnabled && currentUser?.role === 'client') clearAuthSession();
+  }, [customerAccountsEnabled, currentUser, clearAuthSession]);
 
   const adminSession = useAdminSession(API_BASE_URL, currentUser, authToken, rejectAdminSession);
 
@@ -521,7 +534,8 @@ function App() {
           storeName={storeSettings.store_name}
           currentUser={currentUser}
           canOpenAdmin={adminSession.status === 'verified'}
-          onOpenAuth={() => setIsAuthModalOpen(true)}
+          customerAccountsEnabled={customerAccountsEnabled}
+          onOpenAuth={() => { if (customerAccountsEnabled) setIsAuthModalOpen(true); }}
           onLogout={handleLogout}
           theme={theme}
           onToggleTheme={toggleTheme}
@@ -628,7 +642,8 @@ function App() {
           apiBase={API_BASE_URL}
           token={authToken}
           currentUser={currentUser}
-          onLogin={() => { setQuickViewProduct(null); setIsAuthModalOpen(true); }}
+          customerAccountsEnabled={customerAccountsEnabled}
+          onLogin={() => { if (customerAccountsEnabled) { setQuickViewProduct(null); setIsAuthModalOpen(true); } }}
           isFavorite={favoriteIds.includes(String(quickViewProduct?.id))}
           onToggleFavorite={toggleFavorite}
           isOpen={!!quickViewProduct}
@@ -646,7 +661,7 @@ function App() {
         />
 
         <AuthModal
-          isOpen={isAuthModalOpen}
+          isOpen={customerAccountsEnabled && isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
           onLoginSuccess={handleAuthSuccess}
           onShowToast={showToast}
