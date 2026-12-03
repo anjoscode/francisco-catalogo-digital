@@ -131,13 +131,13 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const [customerAccountsEnabled, setCustomerAccountsEnabled] = useState(false);
+  const [customerAccountsEnabled, setCustomerAccountsEnabled] = useState(null);
   useEffect(() => {
     const controller = new AbortController();
     fetch(`${API_BASE_URL}/features`, { signal: controller.signal })
       .then(response => response.ok ? response.json() : null)
       .then(data => { if (!controller.signal.aborted) setCustomerAccountsEnabled(data?.customerAccounts === true); })
-      .catch(() => {});
+      .catch(() => { if (!controller.signal.aborted) setCustomerAccountsEnabled(false); });
     return () => controller.abort();
   }, []);
   // ── Estados de Autenticação ────────────────────────────────────────────
@@ -171,7 +171,7 @@ function App() {
   }, [clearAuthSession]);
 
   useEffect(() => {
-    if (!customerAccountsEnabled && currentUser?.role === 'client') clearAuthSession();
+    if (customerAccountsEnabled === false && currentUser?.role === 'client') clearAuthSession();
   }, [customerAccountsEnabled, currentUser, clearAuthSession]);
 
   const adminSession = useAdminSession(API_BASE_URL, currentUser, authToken, rejectAdminSession);
