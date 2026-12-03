@@ -107,9 +107,9 @@ function OrderDrawer({
   });
 
   const total = pricedItems.reduce(
-    (sum, item) => sum + item.unitPrice * item.quantity,
+    (sum, item) => sum + Math.round(item.unitPrice * 100) * item.quantity,
     0
-  );
+  ) / 100;
 
   const whatsappNumber = resolveWhatsappNumber(storeSettings);
 
@@ -189,8 +189,12 @@ function OrderDrawer({
       }
 
       const target = new URL(data.whatsapp_url);
-      const phone = target.searchParams.get('phone');
-      const whatsappTargetUrl = phone && /^\d{10,15}$/.test(phone) ? `https://wa.me/${phone}?text=${encodeURIComponent(target.searchParams.get('text') || '')}` : data.whatsapp_url;
+      const phone = target.origin === 'https://wa.me' ? target.pathname.slice(1) : target.origin === 'https://api.whatsapp.com' && target.pathname === '/send' ? target.searchParams.get('phone') : null;
+      if (!phone || !/^\d{10,15}$/.test(phone) || !target.searchParams.get('text')) {
+        setSubmitError('Pedido registrado, mas o link do WhatsApp não pôde ser validado. Entre em contato com a loja antes de repetir o pedido.');
+        return;
+      }
+      const whatsappTargetUrl = `https://wa.me/${phone}?text=${encodeURIComponent(target.searchParams.get('text'))}`;
       // O link é aberto por um clique explícito, evitando bloqueios de pop-ups após o fetch.
 
       setPreparedMessage({ whatsappUrl: whatsappTargetUrl });
@@ -221,7 +225,18 @@ function OrderDrawer({
       className="order-drawer"
       aria-labelledby="order-drawer-title"
       aria-modal="true"
-      onKeyDown={(event) => { if (event.key === "Escape" && !submitting.current) { event.preventDefault(); onClose(); } }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          if (!submitting.current) onClose();
+        }
+        if (event.key === 'Tab' && dialogRef.current.classList.contains('order-dialog-fallback')) {
+          const controls = [...dialogRef.current.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled])')].filter(el => el.getClientRects().length);
+          const first = controls[0], last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        }
+      }}
       onCancel={(event) => { event.preventDefault(); if (!submitting.current) onClose(); }}
       onClick={(event) => { if (event.target === event.currentTarget && !submitting.current) onClose(); }}
     >
