@@ -5,11 +5,11 @@ import Header from './components/Header';
 import useAdminSession from './useAdminSession';
 import StorefrontHome, { StorefrontNavigation } from './components/StorefrontHome';
 import StorefrontPreview from './components/StorefrontPreview';
-import ProductQuickView from './components/ProductQuickView';
+const ProductQuickView = lazy(() => import('./components/ProductQuickView'));
 import MobileCatalogNav from './components/MobileCatalogNav';
-import ProductAssistantModal from './components/ProductAssistantModal';
+const ProductAssistantModal = lazy(() => import('./components/ProductAssistantModal'));
 import OrderDrawer from './components/OrderDrawer';
-import AuthModal from './components/AuthModal';
+const AuthModal = lazy(() => import('./components/AuthModal'));
 import {
   DEFAULT_WHATSAPP_NUMBER,
   buildWhatsappLink,
@@ -641,7 +641,7 @@ function App() {
           onShowToast={showToast}
         />
 
-        <ProductQuickView
+        {quickViewProduct && <Suspense fallback={<p role="status" className="store-loading-message">Carregando detalhes…</p>}><ProductQuickView
           key={quickViewProduct?.id || 'none'}
           product={quickViewProduct}
           remainingQuantity={Math.max(0, 100 - totalCartCount)}
@@ -655,23 +655,23 @@ function App() {
           isOpen={!!quickViewProduct}
           onClose={() => setQuickViewProduct(null)}
           onAddToCart={handleAddToCart}
-        />
+        /></Suspense>}
 
-        <ProductAssistantModal
+        {isAssistantOpen && <Suspense fallback={<p role="status">Carregando consultoria…</p>}><ProductAssistantModal
           isOpen={isAssistantOpen}
           onClose={() => setIsAssistantOpen(false)}
           products={allProducts}
           onAddToCart={handleAddToCart}
           onSelectProductDetails={(prod) => setQuickViewProduct(prod)}
           onExploreCatalog={isPreview ? scrollToCatalog : openCatalog}
-        />
+        /></Suspense>}
 
-        <AuthModal
+        {customerAccountsEnabled && isAuthModalOpen && <Suspense fallback={<p role="status">Carregando acesso…</p>}><AuthModal
           isOpen={customerAccountsEnabled && isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
           onLoginSuccess={handleAuthSuccess}
           onShowToast={showToast}
-        />
+        /></Suspense>}
 
       </div>
     </ErrorBoundary>
