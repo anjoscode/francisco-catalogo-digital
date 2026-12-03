@@ -9,9 +9,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/5fd11b80-bd99-41f4-9017-9365962ce998.png",
-      "image_status": "referência fotográfica previamente registrada no projeto",
-      "is_active": 1
+      "image_url": "/images/demo-01.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/5fd11b80-bd99-41f4-9017-9365962ce998.png"
     },
     {
       "name": "Kit Reconstrutor Capilar",
@@ -21,9 +22,15 @@
       "price_source": "https://atlantica.lojah.app/br",
       "price_type": "soma dos preços unitários de shampoo, condicionador e máscara (33,98 + 33,98 + 59,98)",
       "price_checked_at": "2026-12-03",
-      "image_url": "",
-      "image_status": "sem fotografia original validada; usar estado de imagem indisponível",
-      "is_active": 1
+      "image_url": "/images/demo-02.webp",
+      "image_status": "Composição de três fotografias oficiais, não é uma embalagem gerada",
+      "is_active": 1,
+      "original_image_url": null,
+      "image_sources": [
+        "https://loja.atlanticanatural.com.br/produtos/shampoo-reconstrutor",
+        "https://loja.atlanticanatural.com.br/produtos/condicionador-reconstrutor",
+        "https://loja.atlanticanatural.com.br/produtos/mascara-capilar-reconstrutora"
+      ]
     },
     {
       "name": "Gel de Massagem Extra Forte Ozonizado (120 g)",
@@ -33,9 +40,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/product-category/cosmetico-ozonizado/page/3/?view_mode=list",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/7378af5c-7596-4183-b9f9-c62ba65f6ae1.jpg",
-      "image_status": "referência fotográfica previamente registrada no projeto",
-      "is_active": 1
+      "image_url": "/images/demo-03.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/7378af5c-7596-4183-b9f9-c62ba65f6ae1.jpg"
     },
     {
       "name": "Ampola Crono Power – Nutrição (10 ml)",
@@ -45,10 +53,11 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/6b19bb22-8509-4f5f-8948-5a86169ce3e5.png",
-      "image_status": "foto original conferida na página do fabricante",
+      "image_url": "/images/demo-04.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
       "is_active": 1,
-      "image_source": "https://loja.atlanticanatural.com.br/produtos/brunowilli/ampola-nutricao-10ml"
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/brunowilli/ampola-nutricao-10ml",
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/6b19bb22-8509-4f5f-8948-5a86169ce3e5.png"
     },
     {
       "name": "Ampola Crono Power – Reconstrução (10 ml)",
@@ -58,10 +67,11 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/bed19b02-4d7f-42e6-aea0-b2efd62bc758.png",
-      "image_status": "URL da imagem na página do fabricante; carregamento visual não confirmado",
+      "image_url": "/images/demo-05.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
       "is_active": 1,
-      "image_source": "https://loja.atlanticanatural.com.br/produtos/ampola-reconstrucao-10ml"
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/ampola-reconstrucao-10ml",
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/bed19b02-4d7f-42e6-aea0-b2efd62bc758.png"
     },
     {
       "name": "Aloe Vita (1 litro)",
@@ -71,10 +81,11 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/fc0cc788-376c-4692-9b78-240c18843a04.jpg",
-      "image_status": "foto original conferida na página do fabricante",
+      "image_url": "/images/demo-06.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
       "is_active": 1,
-      "image_source": "https://loja.atlanticanatural.com.br/produtos/brunowilli/aloe-suco"
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/brunowilli/aloe-suco",
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/fc0cc788-376c-4692-9b78-240c18843a04.jpg"
     },
     {
       "name": "Amargo (100 ml)",
@@ -84,9 +95,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/shop/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/581569c0-3fa3-4862-a036-88a6f9c7c9cd.png",
-      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
-      "is_active": 1
+      "image_url": "/images/demo-07.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/581569c0-3fa3-4862-a036-88a6f9c7c9cd.png"
     },
     {
       "name": "Vitamina A – abacaxi com hortelã (30 ml)",
@@ -96,9 +108,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/marca/atlantica-natural/page/15/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/e50d83fa-8258-48ac-867b-fadc2adac8b4.png",
-      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
-      "is_active": 1
+      "image_url": "/images/demo-08.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/e50d83fa-8258-48ac-867b-fadc2adac8b4.png"
     },
     {
       "name": "Cromo CTRL – morango silvestre (30 ml)",
@@ -108,10 +121,11 @@
       "price_source": "https://catalogoatlantica.online/",
       "price_type": "preço ao cliente divulgado em catálogo de revenda",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/57a4c547-6873-4f8a-9d14-8aba6454ecc8.png",
-      "image_status": "URL da imagem na página do fabricante; carregamento visual não confirmado",
+      "image_url": "/images/demo-09.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
       "is_active": 1,
-      "image_source": "https://loja.atlanticanatural.com.br/produtos/spray-cromo"
+      "image_source": "https://loja.atlanticanatural.com.br/produtos/spray-cromo",
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/57a4c547-6873-4f8a-9d14-8aba6454ecc8.png"
     },
     {
       "name": "Picolinato de Cromo (60 cápsulas)",
@@ -121,9 +135,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/c0466269-814a-4e8f-9734-30d759e8c625.jpg",
-      "image_status": "foto da página do produto verificada visualmente",
-      "is_active": 1
+      "image_url": "/images/demo-10.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/c0466269-814a-4e8f-9734-30d759e8c625.jpg"
     },
     {
       "name": "Moro Treiny (60 cápsulas)",
@@ -133,9 +148,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/a15e47ff-a83e-476e-a347-f6499d493c8e.jpg",
-      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
-      "is_active": 1
+      "image_url": "/images/demo-11.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/a15e47ff-a83e-476e-a347-f6499d493c8e.jpg"
     },
     {
       "name": "Like O3 Clean Foam – Espuma de Limpeza Ozonizada (150 ml)",
@@ -157,9 +173,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/product-category/cosmetico-ozonizado/page/3/?view_mode=list",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/4d4d8273-8817-48c2-8bc2-cb14b507cb08.jpg",
-      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
-      "is_active": 1
+      "image_url": "/images/demo-13.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/4d4d8273-8817-48c2-8bc2-cb14b507cb08.jpg"
     },
     {
       "name": "Hidratante Encantada (250 ml)",
@@ -169,9 +186,10 @@
       "price_source": "https://atlanticanaturalbr.com.br/product-category/cosmetico-ozonizado/page/3/?view_mode=list",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/909301aa-b824-471e-af5d-3ae7b02b2a96.png",
-      "image_status": "referência fotográfica previamente registrada no projeto",
-      "is_active": 1
+      "image_url": "/images/demo-14.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/909301aa-b824-471e-af5d-3ae7b02b2a96.png"
     },
     {
       "name": "Aloe Vera 98% Hidratante 200g",
@@ -181,9 +199,10 @@
       "price_source": "https://profitcosmeticos.com.br/produto/aloe-vera-98-hidratante-200g/",
       "price_type": "preço publicado em catálogo online",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/2ac23f5d-ebda-42da-a48c-3fef8b57fe71.jpg",
-      "image_status": "link original da página Atlântica; carregamento/embalagem ainda não validado visualmente; fallback se indisponível",
-      "is_active": 1
+      "image_url": "/images/demo-15.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/2ac23f5d-ebda-42da-a48c-3fef8b57fe71.jpg"
     },
     {
       "name": "Esfoliante Corporal Ozonizado (250 g)",
@@ -193,9 +212,10 @@
       "price_source": "https://atlantica.lojah.app/br",
       "price_type": "preço ao cliente divulgado em catálogo de revenda; catálogo textual usa 250 ml, rótulo original indica 250 g",
       "price_checked_at": "2026-12-03",
-      "image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/6e4b77a4-d9cb-4c5b-b06a-56170b359053.jpg",
-      "image_status": "foto da página do produto verificada visualmente",
-      "is_active": 1
+      "image_url": "/images/demo-16.webp",
+      "image_status": "Imagem de referência baixada e convertida em WebP; conferência visual individual ainda necessária quando não registrada",
+      "is_active": 1,
+      "original_image_url": "https://s3.amazonaws.com/atlanticafiles/produtos/6e4b77a4-d9cb-4c5b-b06a-56170b359053.jpg"
     }
   ]
 }

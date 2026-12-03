@@ -29,8 +29,8 @@ def save(name,img):
     encoded=base64.b64encode(data).decode()
     for i in range(0,len(encoded),3000): print('PHOTO_B64',name,i//3000,encoded[i:i+3000])
 for i,p in enumerate(manifest['products']):
-    url=p.get('image_url')
-    if not url: continue
+    url=p.get('original_image_url') or p.get('image_url')
+    if not url or not url.startswith('https://'): continue
     try: save(f'demo-{i+1:02}',get(url))
     except Exception as exc: print('PHOTO_FAIL',f'demo-{i+1:02}',type(exc).__name__,str(exc)[:120])
 # Composição lado a lado de três fotografias oficiais, sem gerar embalagens.
