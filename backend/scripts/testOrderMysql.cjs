@@ -1,6 +1,6 @@
 // Integração em uma base nova e descartável, exclusivamente em MySQL local.
 const assert = require('node:assert/strict');
-const { randomUUID } = require('node:crypto');
+const { randomBytes, randomUUID } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { once } = require('node:events');
 const { resolve } = require('node:path');
@@ -27,6 +27,7 @@ async function run() {
   Object.assign(process.env, {
     DB_HOST: '127.0.0.1', DB_PORT: String(port), DB_USER: 'root', DB_PASSWORD: '', DB_NAME: name,
     DB_SSL: 'false', WHATSAPP_NUMBER: '5500000000000', VERCEL: '1', FRANCISCO_IMPORT_DEMO_CATALOG: 'false',
+    JWT_SECRET: randomBytes(32).toString('hex'),
   });
   const db = require('../src/config/database');
   const app = require('../server');
