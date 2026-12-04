@@ -931,3 +931,16 @@ A migração [002_order_checkout.sql](backend/database/migrations/002_order_chec
 2. Confira `WHATSAPP_NUMBER` no backend e o número público em `GET /api/admin/settings`. A configuração salva pelo administrador tem prioridade. Alterações do número são feitas pelo painel administrativo.
 3. Publique e verifique a API primeiro. Verifique `GET /api/status`, `GET /api/products` e CORS para a origem do catálogo. Depois publique o frontend no endereço acadêmico existente. Use ambiente isolado para registrar pedidos de teste.
 4. Para testar no Samsung Internet, abra a versão de teste num Android. Confira os temas claro e escuro da loja com o modo escuro automático do navegador ativado e desativado. Em **Meu Pedido**, teste a rolagem, teclado, autofill, retirada sem endereço, entrega com CEP e com digitação manual. Desconecte a rede após o envio, reconecte e consulte o pedido. Abra o link preparado e confira endereço, modalidade e resumo sem enviar mensagem real. Os testes Chromium, Firefox e WebKit são complementares.
+
+
+### Privacidade, recuperação e manutenção
+
+O checkout registra os dados informados para atender o pedido. O endereço é solicitado para entrega. A consulta opcional ao ViaCEP usa o CEP informado. Ao abrir o WhatsApp, o cliente pode conferir a mensagem com os dados do pedido antes de enviá-la. A chave de recuperação fica no navegador durante a sessão e deve ser tratada como confidencial.
+
+Antes de uso comercial, o responsável precisa definir o canal de atendimento aos titulares, a identificação do responsável pelo tratamento, os prazos de retenção e descarte e quem pode acessar pedidos e backups. O aviso do checkout descreve o fluxo técnico atual.
+
+- Confira o plano e os snapshots disponíveis na aba de backups do cluster no TiDB Cloud. A documentação informa retenção de um dia para a modalidade Starter gratuita. O plano e os snapshots efetivos do projeto devem ser confirmados no console. [Backups do TiDB Cloud](https://docs.pingcap.com/tidbcloud/backup-and-restore-serverless/)
+- Antes de uma migração, confirme a existência de um ponto de recuperação e registre o horário, a versão publicada e a configuração aplicável. Mantenha cópias e acessos em local privado e com permissões restritas.
+- Restaure somente em um cluster isolado autorizado. Valide contagens, relacionamentos, migrações e fluxos com dados de teste antes de decidir qualquer intervenção em produção. Se o plano atual não permitir restauração isolada sem custos, registre a limitação.
+- Para regressões de publicação, use o rollback da Vercel para o último deployment compatível. Valide o contrato entre API e frontend e confirme o domínio público pelo painel. Rollback de deployment não reverte alterações no banco. [Rollback na Vercel](https://vercel.com/docs/deployments/instant-rollback)
+- Para recuperar configurações, confirme o ambiente e compare nomes e escopos das variáveis no painel da Vercel. Revise o WhatsApp pelo painel da loja e confirme o valor público na API. Evite salvar credenciais em arquivos de recuperação versionados.

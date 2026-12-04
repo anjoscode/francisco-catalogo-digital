@@ -115,6 +115,11 @@ async function verifyInvalidLink(page) {
           }
           // Checkout integral na fixture: nenhum pedido é enviado à loja.
           await openCheckout(page);
+          if (width === 390) {
+            await page.getByText('Privacidade do pedido', { exact: true }).press('Enter');
+            await page.getByText('Se você usar a busca de endereço', { exact: false }).waitFor();
+            await page.getByText('Privacidade do pedido', { exact: true }).press('Enter');
+          }
           assert.equal(await page.locator('#drawer-postal_code').count(),0);
           assert.ok((await page.locator('.order-panel').innerText()).includes('Condomínio Ipês'));
           await page.locator('button[form="order-delivery-form"]').click();
