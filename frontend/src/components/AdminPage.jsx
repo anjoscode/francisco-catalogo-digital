@@ -7,6 +7,7 @@ import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 import AdminCharts from './AdminCharts';
 import AdminReviews from './AdminReviews';
+import './AdminPageBase.css';
 import './AdminPage.css';
 
 const orderLabels = {

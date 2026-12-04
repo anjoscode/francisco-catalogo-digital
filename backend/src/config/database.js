@@ -462,12 +462,6 @@ async function testConnection() {
       await pool.query("CREATE TABLE IF NOT EXISTS product_reviews (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  product_id INT NOT NULL,\n  user_id INT NOT NULL,\n  rating TINYINT UNSIGNED NOT NULL,\n  comment VARCHAR(500) NOT NULL DEFAULT '',\n  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',\n  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT chk_review_rating CHECK (rating BETWEEN 1 AND 5),\n  CONSTRAINT uq_review_product_user UNIQUE (product_id, user_id),\n  CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,\n  CONSTRAINT fk_review_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,\n  INDEX idx_review_public (product_id, status, updated_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
     }
     await migrateOrders();
-    // Migração restrita ao número de teste anterior; não substitui contatos editados pelo gestor.
-    const previousPhone = String(process.env.WHATSAPP_PREVIOUS_NUMBER || '').replace(/\D/g, '');
-    const newPhone = String(process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
-    if (process.env.VERCEL && /^\d{10,15}$/.test(previousPhone) && /^\d{10,15}$/.test(newPhone) && previousPhone !== newPhone) {
-      await pool.query('UPDATE store_settings SET whatsapp_number = ? WHERE id = 1 AND whatsapp_number = ?', [newPhone, previousPhone]);
-    }
     if (process.env.FRANCISCO_IMPORT_DEMO_CATALOG === 'true') {
       const result = await importDemoCatalog(pool);
       console.log('Migração de catálogo de demonstração:', result);

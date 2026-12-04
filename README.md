@@ -928,6 +928,6 @@ A migração [002_order_checkout.sql](backend/database/migrations/002_order_chec
 ### Publicação e verificação
 
 1. Confirme o backup do banco e aplique a migração aditiva antes da publicação do frontend. A conta que aplica a migração precisa de permissão para criar tabelas e acrescentar colunas. O ambiente de teste deve usar um banco descartável.
-2. Confira `WHATSAPP_NUMBER` no backend e o número público em `GET /api/admin/settings`. A configuração salva pelo administrador tem prioridade. Para migrar apenas o número legado conhecido, use `WHATSAPP_PREVIOUS_NUMBER` com o número antigo e `WHATSAPP_NUMBER` com o novo.
+2. Confira `WHATSAPP_NUMBER` no backend e o número público em `GET /api/admin/settings`. A configuração salva pelo administrador tem prioridade. Alterações do número são feitas pelo painel administrativo.
 3. Publique e verifique a API primeiro. Verifique `GET /api/status`, `GET /api/products` e CORS para a origem do catálogo. Depois publique o frontend no endereço acadêmico existente. Use ambiente isolado para registrar pedidos de teste.
 4. Para testar no Samsung Internet, abra a versão de teste num Android. Confira os temas claro e escuro da loja com o modo escuro automático do navegador ativado e desativado. Em **Meu Pedido**, teste a rolagem, teclado, autofill, retirada sem endereço, entrega com CEP e com digitação manual. Desconecte a rede após o envio, reconecte e consulte o pedido. Abra o link preparado e confira endereço, modalidade e resumo sem enviar mensagem real. Os testes Chromium, Firefox e WebKit são complementares.

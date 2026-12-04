@@ -29,5 +29,5 @@ Catálogo de perfumes, cosméticos e produtos de bem-estar da Atlântica Natural
 - Use branches curtas com escopo definido e commits em português. Preserve a branch estável, abra PR para a base correspondente e confira o diff e a CI antes da integração.
 - Frontend e backend são publicados separadamente na Vercel. Preserve o domínio acadêmico existente e o TiDB Cloud. Valide banco e API antes de atualizar o frontend.
 - Mantenha segredos em variáveis privadas. Use `.env.example` para registrar nomes sem valores sensíveis. Evite expor pedidos, endereços ou chaves de recuperação em logs, testes ou relatórios.
-- Preserve o número de WhatsApp alterável pelo painel. Migre número legado somente quando o valor antigo conhecido ainda estiver gravado.
+- Preserve o número de WhatsApp alterável pelo painel. O número gravado pelo painel tem prioridade sobre a configuração de ambiente.
 - Valide build, fluxos da loja, rotas administrativas alteradas, migrações e recuperações antes de entregar. Registre evidências e limitações, incluindo testes que ainda exigem dispositivo real.
