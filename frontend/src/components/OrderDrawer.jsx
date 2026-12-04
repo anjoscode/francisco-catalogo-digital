@@ -6,6 +6,55 @@ import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 import './OrderDrawer.css';
 
 const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria';
+const DELIVERY_NOTICE = 'Disponibilidade, valor e prazo da entrega serão combinados com o revendedor pelo WhatsApp.';
+const REQUEST_STORAGE = 'francisco_order_request';
+const fulfillmentOptions = [
+  { value: 'pickup', icon: 'pin', title: 'Retirada no local' },
+  { value: 'delivery', icon: 'truck', title: 'Entrega em domicílio' },
+];
+const addressFields = [
+  { name: 'postal_code', label: 'CEP', autoComplete: 'postal-code', maxLength: 9 },
+  { name: 'street', label: 'Rua ou avenida', autoComplete: 'address-line1', maxLength: 160 },
+  { name: 'number', label: 'Número', maxLength: 20 },
+  { name: 'district', label: 'Bairro', autoComplete: 'address-level3', maxLength: 100 },
+  { name: 'city', label: 'Cidade', autoComplete: 'address-level2', maxLength: 100 },
+  { name: 'state', label: 'Estado (UF)', autoComplete: 'address-level1', maxLength: 2 },
+  { name: 'complement', label: 'Complemento', autoComplete: 'address-line2', maxLength: 120, optional: true },
+  { name: 'reference', label: 'Ponto de referência', maxLength: 160, optional: true },
+];
+const states = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+
+function storedRequest() {
+  try { return sessionStorage.getItem(REQUEST_STORAGE); } catch { return null; }
+}
+
+function saveRequest(key) {
+  try {
+    if (key) sessionStorage.setItem(REQUEST_STORAGE, key);
+    else sessionStorage.removeItem(REQUEST_STORAGE);
+  } catch { /* A tentativa continua disponível enquanto a página estiver aberta. */ }
+}
+
+function newRequestKey() {
+  const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-');
+}
+
+function readWhatsAppUrl(value) {
+  try {
+    const url = new URL(value);
+    const phone = url.origin === 'https://wa.me' ? url.pathname.slice(1)
+      : url.origin === 'https://api.whatsapp.com' && url.pathname === '/send' ? url.searchParams.get('phone') : null;
+    const text = url.searchParams.get('text');
+    return /^\d{10,15}$/.test(phone || '') && text ? 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text) : null;
+  } catch {
+    return null;
+  }
+}
+
 const paymentOptions = [
   { value: 'pix', icon: 'pix', title: 'PIX', description: 'Pagamento na retirada ou chave direta' },
   { value: 'card', icon: 'card', title: 'Cartão na retirada', description: 'Pagamento presencial com cartão' },
@@ -39,6 +88,12 @@ function OrderDrawer({
 }) {
   const [draftName, setCustomerName] = useState(null);
   const customerName = draftName ?? currentUser?.name ?? '';
+  const [method, setMethod] = useState('pickup');
+  const [address, setAddress] = useState({});
+  const [postalStatus, setPostalStatus] = useState('');
+  const [lookingUpPostal, setLookingUpPostal] = useState(false);
+  const [requestKey, setRequestKey] = useState(storedRequest);
+  const postalLookup = useRef(null);
   const [paymentMethod, setPaymentMethod] = useState('pix');
   const [changeFor, setChangeFor] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
@@ -57,9 +112,13 @@ function OrderDrawer({
     const priorOverflow = document.body.style.overflow;
     const viewport = window.visualViewport;
     const updateViewport = () => {
+      const height = viewport?.height || window.innerHeight;
+      dialog.toggleAttribute('data-compact', height <= 400);
       if (viewport && viewport.scale === 1) {
+        dialog.style.setProperty('--order-top', Math.round(viewport.offsetTop) + 'px');
         dialog.style.setProperty('--order-height', `${Math.round(viewport.height)}px`);
       } else {
+        dialog.style.removeProperty('--order-top');
         dialog.style.removeProperty('--order-height');
       }
     };
@@ -71,9 +130,11 @@ function OrderDrawer({
     closeRef.current?.focus({ preventScroll: true });
     updateViewport();
     viewport?.addEventListener('resize', updateViewport);
+    viewport?.addEventListener('scroll', updateViewport);
 
     return () => {
       viewport?.removeEventListener('resize', updateViewport);
+      viewport?.removeEventListener('scroll', updateViewport);
       if (nativeDialog) dialog.close();
       else { dialog.removeAttribute('open'); dialog.classList.remove('order-dialog-fallback'); }
       document.body.style.overflow = priorOverflow;
@@ -93,7 +154,59 @@ function OrderDrawer({
     if (errors[field]) setErrors((previous) => ({ ...previous, [field]: null }));
   };
 
+  useEffect(() => () => postalLookup.current?.abort(), []);
+
   if (!isOpen) return null;
+
+  const delivery = method === 'delivery';
+  const updateAddress = (field, value) => {
+    if (field === 'postal_code') {
+      postalLookup.current?.abort();
+      postalLookup.current = null;
+      setLookingUpPostal(false);
+      setPostalStatus('');
+    }
+    updateField((next) => setAddress(previous => ({ ...previous, [field]: next })), field, value);
+  };
+
+  const searchPostalCode = async () => {
+    const postalCode = (address.postal_code || '').trim();
+    if (!/^\d{5}-?\d{3}$/.test(postalCode)) {
+      setPostalStatus('Informe um CEP com oito dígitos ou preencha o endereço manualmente.');
+      return;
+    }
+    postalLookup.current?.abort();
+    const controller = new AbortController();
+    postalLookup.current = controller;
+    const timer = setTimeout(() => controller.abort(), 5000);
+    setLookingUpPostal(true);
+    setPostalStatus('Buscando endereço…');
+    try {
+      const response = await fetch('https://viacep.com.br/ws/' + postalCode.replace('-', '') + '/json/', { signal: controller.signal, referrerPolicy: 'no-referrer' });
+      if (!response.ok) throw new Error('CEP indisponível');
+      const data = await response.json();
+      if (data.erro) throw new Error('CEP não encontrado');
+      if (postalLookup.current !== controller) return;
+      const found = { street: data.logradouro, district: data.bairro, city: data.localidade, state: data.uf };
+      setAddress(previous => {
+        const updated = { ...previous };
+        for (const [field, value] of Object.entries(found)) {
+          if (typeof value === 'string' && value && previous[field] === address[field]) updated[field] = value;
+        }
+        return updated;
+      });
+      setErrors(previous => ({ ...previous, street: null, district: null, city: null, state: null }));
+      setPostalStatus('Confira o endereço e complete os campos pendentes.');
+    } catch {
+      if (postalLookup.current === controller) setPostalStatus('Não foi possível localizar o CEP. Preencha o endereço manualmente.');
+    } finally {
+      clearTimeout(timer);
+      if (postalLookup.current === controller) {
+        postalLookup.current = null;
+        setLookingUpPostal(false);
+      }
+    }
+  };
 
   const catalogById = new Map(catalogProducts.map((product) => [String(product.id), product]));
   const pricedItems = cartItems.map((item) => {
@@ -112,7 +225,6 @@ function OrderDrawer({
 
   const whatsappNumber = resolveWhatsappNumber(storeSettings);
 
-  // Validação estrita dos campos obrigatórios
   const validateForm = () => {
     const newErrors = {};
 
@@ -121,6 +233,13 @@ function OrderDrawer({
     }
 
 
+    if (delivery) {
+      for (const field of addressFields) {
+        if (!field.optional && !address[field.name]?.trim()) newErrors[field.name] = 'Preencha este campo.';
+      }
+      if (address.postal_code && !/^\d{5}-?\d{3}$/.test(address.postal_code.trim())) newErrors.postal_code = 'Informe um CEP válido com oito dígitos.';
+      if (address.state && !states.includes(address.state.trim().toUpperCase())) newErrors.state = 'Informe uma UF brasileira válida.';
+    }
     if (!paymentOptions.some(option => option.value === paymentMethod)) {
       newErrors.payment = 'Selecione uma forma de pagamento obrigatória.';
     }
@@ -142,75 +261,81 @@ function OrderDrawer({
     return !firstError;
   };
 
-  const handleCheckout = async (e) => {
-    e.preventDefault();
-    if (!cartItems.length || submitting.current || !whatsappNumber) return;
-    setSubmitError('');
+  const storeRequest = (key) => {
+    saveRequest(key);
+    setRequestKey(key);
+  };
 
-    if (!validateForm()) {
-      if (onShowToast) {
-        onShowToast('Preencha os campos obrigatórios destacados para retirada e pagamento.', 'error');
-      }
-      return;
-    }
+  const showReceipt = (data) => {
+    const id = Number(data.order_id);
+    if (!Number.isSafeInteger(id) || id < 1) return false;
+    const whatsappUrl = readWhatsAppUrl(data.whatsapp_url);
+    setPreparedMessage({ id, whatsappUrl, method: data.fulfillment_method || method });
+    onClearCart();
+    onShowToast?.(whatsappUrl ? 'Mensagem preparada para o WhatsApp do Revendedor.' : 'Pedido registrado. Consulte o link do WhatsApp.', whatsappUrl ? 'info' : 'error');
+    return true;
+  };
 
+  const performRequest = async (path, payload) => {
+    if (submitting.current) return;
     submitting.current = true;
     setIsSubmitting(true);
-
+    setSubmitError('');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(API_BASE_URL + '/orders', {
+      const response = await fetch(API_BASE_URL + path, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customer_name: customerName.trim(),
-          customer_phone: String(currentUser?.phone || '').replace(/\D/g, '').slice(0, 20) || 'Direto no WhatsApp',
-          payment_method: paymentMethod,
-          change_for: paymentMethod === 'cash' ? changeFor.trim() : '',
-          notes: orderNotes.trim(),
-          items: pricedItems.map((item) => ({
-            product_id: item.id,
-            name: item.name,
-            price: item.unitPrice,
-            quantity: item.quantity,
-          })),
-        }),
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        setSubmitError(data.erro || 'Não foi possível validar o pedido. Confira os itens e tente novamente.');
-        return;
-      }
-
-      let target;
-      try { target = new URL(data.whatsapp_url); } catch { target = null; }
-      const phone = target?.origin === 'https://wa.me' ? target.pathname.slice(1) : target?.origin === 'https://api.whatsapp.com' && target.pathname === '/send' ? target.searchParams.get('phone') : null;
-      if (!phone || !/^\d{10,15}$/.test(phone) || !target.searchParams.get('text')) {
-        setPreparedMessage({ whatsappUrl: null });
-        onClearCart();
-        onShowToast?.('Pedido registrado; link de WhatsApp indisponível.', 'error');
-        return;
-      }
-      const whatsappTargetUrl = `https://wa.me/${phone}?text=${encodeURIComponent(target.searchParams.get('text'))}`;
-      // O link é aberto por um clique explícito, evitando bloqueios de pop-ups após o fetch.
-
-      setPreparedMessage({ whatsappUrl: whatsappTargetUrl });
-      onShowToast?.('Mensagem preparada para o WhatsApp. Confira a conversa antes de enviar.', 'info');
-
-      onClearCart();
-    } catch (err) {
-      console.error('Erro ao finalizar pedido:', err);
-      setSubmitError('Não foi possível preparar a mensagem. Tente novamente.');
+      if (response.ok && showReceipt(data)) return;
+      setSubmitError(data.erro || 'Não foi possível confirmar o registro. Consulte se o pedido foi registrado antes de reenviar.');
+    } catch {
+      setSubmitError('A conexão falhou. Consulte se o pedido foi registrado antes de reenviar.');
     } finally {
+      clearTimeout(timer);
       submitting.current = false;
       setIsSubmitting(false);
     }
   };
 
+  const handleCheckout = (event) => {
+    event.preventDefault();
+    if (!cartItems.length || submitting.current || !whatsappNumber) return;
+    setSubmitError('');
+    if (!validateForm()) return;
+
+    const key = requestKey || newRequestKey();
+    storeRequest(key);
+    void performRequest('/orders', {
+      request_key: key,
+      customer_name: customerName.trim(),
+      customer_phone: String(currentUser?.phone || '').replace(/\D/g, '').slice(0, 20) || 'Direto no WhatsApp',
+      fulfillment_method: method,
+      ...(delivery ? { address } : {}),
+      payment_method: paymentMethod,
+      change_for: paymentMethod === 'cash' ? changeFor.trim() : '',
+      notes: orderNotes.trim(),
+      items: pricedItems.map((item) => ({
+        product_id: item.id,
+        name: item.name,
+        price: item.unitPrice,
+        quantity: item.quantity,
+      })),
+    });
+  };
+
+  const recover = () => void performRequest('/orders/recover', { request_key: requestKey });
+
   const selectedCount = pricedItems.reduce((count, item) => count + item.quantity, 0);
-  const messageReady = !selectedCount && preparedMessage;
+  const messageReady = preparedMessage;
   const totalLabel = formatPrice(total);
   const explore = () => {
     setPreparedMessage(null);
+    if (messageReady) storeRequest(null);
     onClose();
     requestAnimationFrame(() => onExplore?.());
   };
@@ -227,7 +352,7 @@ function OrderDrawer({
           if (!submitting.current) onClose();
         }
         if (event.key === 'Tab' && dialogRef.current.classList.contains('order-dialog-fallback')) {
-          const controls = [...dialogRef.current.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled])')].filter(el => el.getClientRects().length);
+          const controls = [...dialogRef.current.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled])')].filter(el => el.getClientRects().length);
           const first = controls[0], last = controls[controls.length - 1];
           if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
           else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -261,11 +386,14 @@ function OrderDrawer({
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
               {preparedMessage.whatsappUrl ? <>
                 <h3 role="status">Mensagem pronta para o WhatsApp</h3>
-                <p>Seu pedido foi registrado. Abra o WhatsApp do revendedor, confira a conversa e envie a mensagem para confirmar o horário de retirada com a loja.</p>
-                <a className="order-primary" href={preparedMessage.whatsappUrl}><StorefrontIcon name="message" /> Abrir WhatsApp</a>
+                <p>Pedido #{preparedMessage.id} registrado. Abra o WhatsApp do Revendedor, confira os dados e envie a mensagem para {preparedMessage.method === 'delivery' ? 'combinar a entrega' : 'confirmar o horário de retirada'}.</p>
+                <a className="order-primary" href={preparedMessage.whatsappUrl}><StorefrontIcon name="message" /> Abrir WhatsApp do Revendedor</a>
               </> : <>
                 <h3 role="status">Pedido registrado</h3>
-                <p>O link não pôde ser validado. Entre em contato com o revendedor antes de repetir o pedido.</p>
+                <p>Informe o número #{preparedMessage.id} ao revendedor para recuperar seu pedido.</p>
+                {whatsappNumber && <a className="order-primary" href={'https://wa.me/' + whatsappNumber}>WhatsApp do Revendedor</a>}
+                <button type="button" className="order-text-button" disabled={isSubmitting || !requestKey} onClick={recover}>Consultar link novamente</button>
+                {submitError && <p className="order-error" role="alert">{submitError}</p>}
               </>}
               <button type="button" className="order-text-button" onClick={explore}>Voltar ao catálogo</button>
             </div>
@@ -274,6 +402,8 @@ function OrderDrawer({
               <div className="order-illustration"><StorefrontIcon name="bag" /><StorefrontMark /></div>
               <h3>Seu pedido está vazio</h3>
               <p>Adicione perfumes e produtos de bem-estar ao seu pedido e finalize pelo WhatsApp.</p>
+              {requestKey && <button type="button" className="order-text-button" disabled={isSubmitting} onClick={recover}>Consultar pedido anterior</button>}
+              {submitError && <p className="order-error" role="alert">{submitError}</p>}
               <button className="order-primary" type="button" onClick={explore}>
                 <StorefrontIcon name="bag" /> Explorar catálogo <span aria-hidden="true">→</span>
               </button>
@@ -313,33 +443,62 @@ function OrderDrawer({
                 <h3 className="order-section-title" id="order-summary-title"><StorefrontIcon name="tag" /> Resumo do pedido</h3>
                 <dl>
                   <div><dt>Subtotal</dt><dd>{totalLabel}</dd></div>
-                  <div><dt>Modalidade</dt><dd>Retirada na portaria</dd></div>
-                  <div><dt>Total estimado dos produtos</dt><dd>{totalLabel}</dd></div>
+                  <div><dt>Taxa de entrega</dt><dd>{delivery ? 'A combinar' : 'Sem cobrança'}</dd></div>
+                  <div><dt>{delivery ? 'Total dos produtos' : 'Total do pedido'}</dt><dd>{totalLabel}</dd></div>
                 </dl>
               </section>
 
               <form id="order-delivery-form" className="order-form" onSubmit={handleCheckout} noValidate>
                 <div className="order-form-heading">
-                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Dados para retirada</h3>
+                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Dados do pedido</h3>
                   <p>Campos obrigatórios marcados com *</p>
                 </div>
                 <OrderField id="drawer-name" label="Seu nome" icon="user" error={errors.name}>
                   <input id="drawer-name" name="name" autoComplete="name" maxLength={100} required value={customerName} placeholder="Nome e sobrenome"
                     {...errorAttributes('drawer-name', errors.name)} onChange={(event) => updateField(setCustomerName, 'name', event.target.value)} />
                 </OrderField>
-                <section className="order-summary" aria-label="Local de retirada na portaria">
-                  <h3 className="order-section-title"><StorefrontIcon name="pin" /> Retirada na portaria</h3>
-                  <p><strong>{PICKUP_ADDRESS}</strong></p>
-                  <p>Confirme o horário de retirada pelo WhatsApp.</p>
-                </section>
+                <fieldset className="order-payments">
+                  <legend><StorefrontIcon name="pin" /> Forma de recebimento</legend>
+                  {fulfillmentOptions.map(({ value, icon, title }) => (
+                    <label className={'order-payment' + (method === value ? ' is-selected' : '')} key={value}>
+                      <input type="radio" name="fulfillment" value={value} checked={method === value} disabled={isSubmitting}
+                        onChange={() => setMethod(value)} />
+                      <StorefrontIcon name={icon} />
+                      <strong>{title}</strong>
+                    </label>
+                  ))}
+                </fieldset>
+                {delivery ? (
+                  <section className="order-delivery" aria-label="Endereço de entrega">
+                    <p>{DELIVERY_NOTICE}</p>
+                    {addressFields.map(({ name, label, autoComplete, maxLength, optional }) => (
+                      <OrderField key={name} id={'drawer-' + name} label={label} icon="pin" error={errors[name]} optional={optional}>
+                        <input id={'drawer-' + name} name={name} autoComplete={autoComplete} maxLength={maxLength}
+                          required={!optional} inputMode={name === 'postal_code' ? 'numeric' : undefined}
+                          placeholder={name === 'postal_code' ? '00000-000' : undefined}
+                          value={address[name] || ''} disabled={isSubmitting}
+                          {...errorAttributes('drawer-' + name, errors[name])}
+                          onChange={(event) => updateAddress(name, event.target.value)} />
+                        {name === 'postal_code' && <button type="button" className="order-cep" disabled={lookingUpPostal || isSubmitting} onClick={searchPostalCode}>Buscar CEP</button>}
+                      </OrderField>
+                    ))}
+                    {postalStatus && <p className="order-cep-status" role="status">{postalStatus}</p>}
+                  </section>
+                ) : (
+                  <section className="order-summary" aria-label="Local de retirada na portaria">
+                    <h3 className="order-section-title"><StorefrontIcon name="pin" /> Retirada na portaria</h3>
+                    <p><strong>{PICKUP_ADDRESS}</strong></p>
+                    <p>Confirme o horário de retirada pelo WhatsApp.</p>
+                  </section>
+                )}
                 <fieldset className="order-payments" aria-describedby={errors.payment ? 'order-payment-error' : undefined}>
                   <legend><StorefrontIcon name="card" /> Forma de pagamento <span className="order-required" aria-hidden="true">*</span></legend>
                   {paymentOptions.map(({ value, icon, title, description }) => (
                     <label className={`order-payment${paymentMethod === value ? " is-selected" : ""}`} key={value}>
                       <input type="radio" id={`drawer-${value}`} name="paymentMethod" value={value} required
-                        checked={paymentMethod === value} onChange={() => updateField(setPaymentMethod, 'payment', value)} />
+                        checked={paymentMethod === value} disabled={isSubmitting} onChange={() => updateField(setPaymentMethod, 'payment', value)} />
                       <StorefrontIcon name={icon} />
-                      <span><strong>{title}</strong><small>{description}</small></span>
+                      <span><strong>{delivery ? { pix: 'PIX', card: 'Cartão', cash: 'Dinheiro' }[value] : title}</strong><small>{delivery ? 'Confirme com o revendedor pelo WhatsApp' : description}</small></span>
                     </label>
                   ))}
                   {errors.payment && <p className="order-error" id="order-payment-error">{errors.payment}</p>}
@@ -361,13 +520,14 @@ function OrderDrawer({
           )}
         </div>
 
-        {selectedCount > 0 && (
+        {selectedCount > 0 && !messageReady && (
           <footer className="order-footer">
-            {!whatsappNumber && <p className="order-error">O WhatsApp do revendedor ainda não está configurado.</p>}
+            {!whatsappNumber && <p className="order-error">O WhatsApp do Revendedor ainda não está configurado.</p>}
             {submitError && <p className="order-error" role="alert">{submitError}</p>}
+            {requestKey && <button className="order-text-button" type="button" disabled={isSubmitting} onClick={recover}>Consultar se o pedido foi registrado</button>}
             {isSubmitting && <p className="order-sr-only" role="status">Preparando o pedido.</p>}
             <div className="order-footer-row">
-              <div className="order-total"><span>Total estimado</span><strong>{totalLabel}</strong></div>
+              <div className="order-total"><span>{delivery ? 'Total dos produtos' : 'Total do pedido'}</span><strong>{totalLabel}</strong></div>
               <button className="order-primary" type="submit" form="order-delivery-form" disabled={isSubmitting || !whatsappNumber}>
                 <StorefrontIcon name="message" />
                 <span>{isSubmitting ? 'Preparando pedido…' : 'Finalizar pedido pelo WhatsApp'}</span>

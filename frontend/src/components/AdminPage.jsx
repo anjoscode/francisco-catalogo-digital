@@ -9,8 +9,18 @@ import AdminCharts from './AdminCharts';
 import AdminReviews from './AdminReviews';
 import './AdminPage.css';
 
-const orderLabels = { pendente: 'Pendente', preparando: 'Em preparo', confirmado: 'Confirmado', saiu_entrega: 'Pronto para retirada', entregue: 'Retirado', cancelado: 'Cancelado' };
-const paymentLabels = { pix: 'PIX', card: 'Cartão na retirada', cash: 'Dinheiro na retirada' };
+const orderLabels = {
+  pendente: 'Pendente', confirmado: 'Confirmado', preparando: 'Em preparo',
+  pronto_retirada: 'Pronto para retirada', retirado: 'Retirado',
+  saiu_entrega: 'Saiu para entrega', entregue: 'Entregue', cancelado: 'Cancelado',
+};
+const fulfillmentLabels = { pickup: 'Retirada no local', delivery: 'Entrega em domicílio', legacy: 'Modalidade não registrada' };
+const paymentLabels = { pix: 'PIX', card: 'Cartão', cash: 'Dinheiro' };
+const labelsForOrder = (method) => {
+  if (method === 'pickup') return { ...orderLabels, saiu_entrega: undefined, entregue: undefined };
+  if (method === 'delivery') return { ...orderLabels, pronto_retirada: undefined, retirado: undefined };
+  return { ...orderLabels, pronto_retirada: undefined, retirado: undefined, saiu_entrega: 'Aguardando recebimento', entregue: 'Concluído' };
+};
 const volumePattern = /\b(\d+(?:[.,]\d+)?)\s*(ml|kg|g|l)\b/i;
 const productVolume = (name) => { const m = name.match(volumePattern); return m ? m[1] + ' ' + m[2].toLowerCase() : ''; };
 const normalizeSearch = (value) => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
@@ -56,6 +66,7 @@ function AdminPage({
   const [availability, setAvailability] = useState('');
   const [orderSearch, setOrderSearch] = useState('');
   const [orderFilter, setOrderFilter] = useState('');
+  const [fulfillmentFilter, setFulfillmentFilter] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [period, setPeriod] = useState('30');
   const [system, setSystem] = useState(null);
@@ -245,6 +256,7 @@ function AdminPage({
     && (!volumeFilter || productVolume(p.name) === volumeFilter)
     && (!availability || Number(p.is_active) === Number(availability)));
   const filteredOrders = chronologicalOrders.filter(o => (!orderFilter || o.status === orderFilter)
+    && (!fulfillmentFilter || (o.fulfillment_method || 'legacy') === fulfillmentFilter)
     && [o.id, o.customer_name, o.customer_phone].some(value => normalizeSearch(value).includes(normalizeSearch(orderSearch.replace(/^#/, '')))));
   const dayCounts = new Map();
   if (period) {
@@ -679,7 +691,7 @@ function AdminPage({
                           {!isLoading && !dataError && chronologicalOrders.slice(0,5).map(o => <tr key={o.id}>
                             <td><strong>#{o.id}</strong></td><td>{o.customer_name}</td><td>{formatPrice(o.total_amount)}</td>
                             <td>{paymentLabels[o.payment_method] || 'Não informado'}</td>
-                            <td><span className={'admin-order-status status-' + o.status}>{orderLabels[o.status] || o.status || '—'}</span></td>
+                            <td><span className={'admin-order-status status-' + o.status}>{labelsForOrder(o.fulfillment_method)[o.status] || o.status || '—'}</span></td>
                             <td>{dateLabel(o.created_at)}</td><td><button type="button" onClick={() => showItems(o.id)} aria-label={'Ver itens do pedido ' + o.id}>Ver itens</button></td>
                           </tr>)}
                         </tbody>
@@ -870,7 +882,7 @@ function AdminPage({
                 <div>
                   <h2 className="pane-heading">Pedidos e Retiradas</h2>
                   <p className="pane-subheading">
-                    Controle de retiradas na portaria, formas de pagamento e status dos pedidos.
+                    Acompanhe retiradas, entregas, pagamentos e situações dos pedidos.
                   </p>
                 </div>
                 <button
@@ -883,7 +895,11 @@ function AdminPage({
                 </button>
               </div>
 
-              <div className="admin-table-filters-bar"><label>Buscar pedidos <input type="search" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Número, nome ou telefone" /></label><label>Situação <select value={orderFilter} onChange={e => setOrderFilter(e.target.value)}><option value="">Todas</option>{Object.entries(orderLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label><button type="button" className="btn-refresh-data" onClick={() => { setOrderSearch(''); setOrderFilter(''); }}>Limpar filtros</button><span className="table-count-label" role="status">{filteredOrders.length} de {orders.length} pedidos</span></div>
+              <div className="admin-table-filters-bar"><label>Buscar pedidos <input type="search" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Número, nome ou telefone" /></label><label>Situação <select value={orderFilter} onChange={e => setOrderFilter(e.target.value)}><option value="">Todas</option>{Object.entries(orderLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+                <label>Recebimento <select aria-label="Recebimento" value={fulfillmentFilter} onChange={e => setFulfillmentFilter(e.target.value)}>
+                  <option value="">Todos</option>{Object.entries(fulfillmentLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select></label>
+                <button type="button" className="btn-refresh-data" onClick={() => { setOrderSearch(''); setOrderFilter(''); setFulfillmentFilter(''); }}>Limpar filtros</button><span className="table-count-label" role="status">{filteredOrders.length} de {orders.length} pedidos</span></div>
               <div className="admin-table-responsive">
                 <table className="admin-data-table orders-table">
                   <thead>
@@ -913,12 +929,13 @@ function AdminPage({
                           </div>
                         </td>
                         <td className="cell-address">
+                          <strong>{fulfillmentLabels[o.fulfillment_method || 'legacy']}</strong><br />
                           {o.delivery_address || 'Local não registrado'}
                         </td>
                         <td>
                           <div className="table-payment-info">
                             <strong>{paymentLabels[o.payment_method] || "Não informado"}</strong>
-                            {o.change_for && <small>Troco para: R$ {o.change_for}</small>}
+                            {o.change_for && <small>Troco: {o.change_for}</small>}
                           </div>
                         </td>
                         <td className="cell-notes">
@@ -935,12 +952,9 @@ function AdminPage({
                             disabled={busyKeys.includes('order:' + o.id)}
                             onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
                           >
-                            <option value="pendente">Pendente</option>
-                            <option value="preparando">Em Preparo</option>
-                            <option value="confirmado">Confirmado</option>
-                            <option value="saiu_entrega">Pronto para retirada</option>
-                            <option value="entregue">Retirado / Concluído</option>
-                            <option value="cancelado">Cancelado</option>
+                            {Object.entries(labelsForOrder(o.fulfillment_method)).map(([value, label]) =>
+                              label && <option key={value} value={value}>{label}</option>
+                            )}
                           </select>
                         </td>
                       </tr>

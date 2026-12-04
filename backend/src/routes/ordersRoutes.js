@@ -9,6 +9,7 @@ const limitOrders = createLimiter(20);
 
 // POST /api/orders -> Registra um novo pedido e devolve link do WhatsApp
 router.post('/', limitOrders, ordersController.createOrder);
+router.post('/recover', limitOrders, ordersController.recoverOrder);
 
 // GET /api/orders -> Lista todos os pedidos (para painel admin)
 router.get('/', requireAdmin, ordersController.getAllOrders);

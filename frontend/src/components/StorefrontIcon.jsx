@@ -8,6 +8,7 @@ const icons = {
   close: 'M5 5l14 14M19 5 5 19',
   trash: 'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
   tag: 'M3 12 12 3h7l2 2v7l-9 9-9-9ZM16 7h.01',
+  truck: 'M3 5h12v12H3zM15 9h3l3 4v4h-6M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
   pin: 'M19 9c0 5-7 11-7 11S5 14 5 9a7 7 0 1 1 14 0Zm-7 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
   card: 'M3 5h18v14H3V5Zm0 5h18M6 15h4',
   cash: 'M2 6h20v12H2V6Zm10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 12h1m12 0h1',

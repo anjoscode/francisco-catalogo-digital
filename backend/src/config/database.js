@@ -1,5 +1,7 @@
 // src/config/database.js
 // Configuração do pool de conexões MySQL e Mock Store atualizado com a linha de produtos Francisco - Perfumes & Bem-Estar
+const { readFileSync } = require('node:fs');
+const { resolve } = require('node:path');
 const mysql = require('mysql2/promise');
 const { loadBortolettoCatalog } = require('./bortolettoCatalog');
 const { addDemoToMemory, importDemoCatalog } = require('./demoCatalog');
@@ -433,6 +435,24 @@ if (localAdminHash) {
 loadBortolettoCatalog(initialMockData);
 addDemoToMemory(initialMockData);
 
+async function migrateOrders() {
+  const [columns] = await pool.query("SELECT COLUMN_NAME AS name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'orders'");
+  const existing = new Set(columns.map(({ name }) => name));
+  const updates = [
+    ['payment_method', "ALTER TABLE orders ADD COLUMN payment_method VARCHAR(30) DEFAULT NULL"],
+    ['change_for', 'ALTER TABLE orders ADD COLUMN change_for VARCHAR(50)'],
+    ['notes', 'ALTER TABLE orders ADD COLUMN notes TEXT'],
+  ];
+  for (const [name, sql] of updates) {
+    if (existing.has(name)) continue;
+    try { await pool.query(sql); } catch (error) {
+      if (error.code !== 'ER_DUP_FIELDNAME') throw error;
+    }
+  }
+  const checkoutSchema = readFileSync(resolve(__dirname, '../../database/migrations/002_order_checkout.sql'), 'utf8');
+  await pool.query(checkoutSchema);
+}
+
 async function testConnection() {
   try {
     const connection = await pool.getConnection();
@@ -441,6 +461,7 @@ async function testConnection() {
     if (process.env.VERCEL) {
       await pool.query("CREATE TABLE IF NOT EXISTS product_reviews (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  product_id INT NOT NULL,\n  user_id INT NOT NULL,\n  rating TINYINT UNSIGNED NOT NULL,\n  comment VARCHAR(500) NOT NULL DEFAULT '',\n  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',\n  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT chk_review_rating CHECK (rating BETWEEN 1 AND 5),\n  CONSTRAINT uq_review_product_user UNIQUE (product_id, user_id),\n  CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,\n  CONSTRAINT fk_review_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,\n  INDEX idx_review_public (product_id, status, updated_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
     }
+    await migrateOrders();
     // Migração restrita ao número de teste anterior; não substitui contatos editados pelo gestor.
     const previousPhone = String(process.env.WHATSAPP_PREVIOUS_NUMBER || '').replace(/\D/g, '');
     const newPhone = String(process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
@@ -454,7 +475,7 @@ async function testConnection() {
     isUsingFallback = false;
     return true;
   } catch (error) {
-    console.warn('⚠️ MySQL local não conectado na porta 3306. Operando com armazenamento integrado de contingência.');
+    console.warn('MySQL indisponível ou migração incompleta:', error.code || error.name);
     isUsingFallback = true;
     return false;
   }
@@ -466,7 +487,7 @@ async function query(sql, params = []) {
       const [results] = await pool.query(sql, params);
       return results;
     } catch (err) {
-      console.error(`Erro ao executar SQL: ${sql}`, err.message);
+      console.error('Falha na consulta ao banco:', err.code || err.name);
       throw err;
     }
   }
