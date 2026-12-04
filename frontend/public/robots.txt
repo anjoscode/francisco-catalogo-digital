@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://francisco-catalogo-digital.vercel.app/sitemap.xml
