@@ -10,6 +10,7 @@ function loadController(name, db) {
   vm.runInNewContext(fs.readFileSync(filename, 'utf8'), {
     module, exports: module.exports, Buffer, process: { env: {} }, console,
     require(id) {
+      if (id === 'node:crypto') return require(id);
       if (id === '../config/database') return db;
       if (id === '../config/bortolettoCatalog') return { withOlfactoryProfile: p => p };
       throw new Error('Dependência inesperada: ' + id);
@@ -105,4 +106,77 @@ test('ignora endereço enviado pelo cliente e mantém retirada fixa', async () =
   assert.equal(result.status, 201);
   assert.equal(db.mockData.orders[0].delivery_address, 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria');
   assert.ok(!new URL(result.body.whatsapp_url).searchParams.get('text').includes('Endereço externo'));
+});
+
+const deliveryAddress = {
+  postal_code: '12345-678', street: 'Rua Fictícia', number: '10', district: 'Bairro Teste',
+  city: 'Cidade Teste', state: 'sp', complement: 'Bloco A', reference: 'Praça de teste',
+};
+const key = 'b785f276-b310-4260-90a3-b43087fc00bb';
+
+test('valida campos da entrega e prepara endereço e total a combinar', async () => {
+  const { db, orders } = setup();
+  for (const fields of [{ postal_code: '123' }, { street: ' ' }, { number: '' }, { district: '' }, { city: '' }, { state: 'XX' }]) {
+    const response = await invoke(orders.createOrder, { body: {
+      ...order, fulfillment_method: 'delivery', address: { ...deliveryAddress, ...fields },
+    } });
+    assert.equal(response.status, 400);
+  }
+  assert.equal(db.mockData.orders.length, 0);
+  const response = await invoke(orders.createOrder, { body: {
+    ...order, fulfillment_method: 'delivery', address: deliveryAddress, payment_method: 'cash', change_for: 'R$ 120',
+  } });
+  assert.equal(response.status, 201);
+  assert.equal(response.body.fulfillment_method, 'delivery');
+  assert.equal(db.mockData.orders[0].address_details.state, 'SP');
+  const message = new URL(response.body.whatsapp_url).searchParams.get('text');
+  assert.match(message, /Rua Fictícia, 10.*Bloco A.*CEP 12345-678.*Praça de teste/);
+  assert.match(message, /Taxa de entrega: a combinar/);
+  assert.match(message, /Troco: R\$ 120/);
+  assert.doesNotMatch(message, /portaria|sem cobrança/);
+});
+
+test('retirada descarta os campos residenciais e aceita cartão sem troco', async () => {
+  const { db, orders } = setup();
+  const response = await invoke(orders.createOrder, { body: {
+    ...order, fulfillment_method: 'pickup', address: deliveryAddress, payment_method: 'card', change_for: 'Ignorado',
+  } });
+  assert.equal(response.status, 201);
+  assert.equal(db.mockData.orders[0].address_details, null);
+  const message = new URL(response.body.whatsapp_url).searchParams.get('text');
+  assert.match(message, /Retirada no local[\s\S]*Cartão[\s\S]*sem cobrança/);
+  assert.doesNotMatch(message, /Rua Fictícia|Ignorado/);
+});
+
+test('deduplica envios simultâneos e recupera o mesmo pedido após perda de resposta', async () => {
+  const { db, orders } = setup();
+  const body = { ...order, request_key: key };
+  const [first, replay] = await Promise.all([
+    invoke(orders.createOrder, { body }),
+    invoke(orders.createOrder, { body }),
+  ]);
+  assert.deepEqual([first.status, replay.status].sort(), [200, 201]);
+  assert.equal(first.body.order_id, replay.body.order_id);
+  assert.equal(db.mockData.orders.length, 1);
+  assert.equal(db.mockData.order_items.length, 1);
+  db.mockData.products[0].price = 75;
+  db.mockData.store_settings.whatsapp_number = '';
+  const recovery = await invoke(orders.recoverOrder, { body: { request_key: key } });
+  assert.deepEqual(recovery.body, first.body);
+  assert.equal((await invoke(orders.recoverOrder, { body: { request_key: 'invalid' } })).status, 400);
+  assert.equal((await invoke(orders.recoverOrder, { body: { request_key: key.replace('00bb', '00cc') } })).status, 404);
+  const conflict = await invoke(orders.createOrder, { body: { ...body, customer_name: 'Outro cliente fictício' } });
+  assert.equal(conflict.status, 409);
+  assert.equal(conflict.body.code, 'ORDER_ALREADY_REGISTERED');
+});
+
+test('aceita situações novas apenas para a modalidade correspondente e preserva pedidos antigos', async () => {
+  const { db, orders } = setup();
+  const response = await invoke(orders.createOrder, { body: { ...order, fulfillment_method: 'pickup' } });
+  const request = { params: { id: String(response.body.order_id) } };
+  assert.equal((await invoke(orders.updateOrderStatus, { ...request, body: { status: 'saiu_entrega' } })).status, 400);
+  assert.equal((await invoke(orders.updateOrderStatus, { ...request, body: { status: 'pronto_retirada' } })).status, 200);
+  db.mockData.orders.push({ id: 99, status: 'entregue' });
+  assert.equal((await invoke(orders.updateOrderStatus, { params: { id: '99' }, body: { status: 'saiu_entrega' } })).status, 200);
+  assert.equal((await invoke(orders.createOrder, { body: { ...order, payment_method: 'cash' } })).status, 400);
 });

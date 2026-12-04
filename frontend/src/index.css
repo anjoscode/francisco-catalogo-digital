@@ -121,3 +121,5 @@ a {
 [data-theme="dark"] [class*="quiz"] {
   color: #FFFFFF !important;
 }
+:root { color-scheme: light; color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: dark; color-scheme: only dark; }

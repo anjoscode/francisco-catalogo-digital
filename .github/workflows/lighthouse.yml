@@ -2,7 +2,10 @@ name: Lighthouse - desempenho e acessibilidade
 on:
   push:
     branches: [melhorias-catalogo-digital]
-    paths: ['.github/workflows/lighthouse.yml','scripts/servidor-auditoria.cjs']
+    paths: ['.github/workflows/lighthouse.yml', 'scripts/servidor-auditoria.cjs', 'frontend/**']
+  pull_request:
+    branches: [main, melhorias-catalogo-digital]
+    paths: ['.github/workflows/lighthouse.yml', 'scripts/servidor-auditoria.cjs', 'frontend/**']
   workflow_dispatch:
 permissions:
   contents: read

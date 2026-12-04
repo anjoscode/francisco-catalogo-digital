@@ -2,12 +2,96 @@ const { chromium, firefox, webkit } = require('playwright');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const url = process.env.AUDIT_URL || 'http://127.0.0.1:4173/';
-const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
+const sizes = [[320,640],[360,800],[390,844],[768,1024],[1024,768],[1366,768],[1920,1080]];
+const engines = Object.entries({ chromium, firefox, webkit }).filter(([name]) => !process.env.AUDIT_BROWSER || process.env.AUDIT_BROWSER === name);
+assert.ok(engines.length, 'Navegador de auditoria desconhecido');
+
+async function openCheckout(page) {
+  await page.locator('.store-card .store-primary').first().click();
+  const mobileOrder = page.locator('.mobile-catalog-nav button[aria-label^="Pedido ("]');
+  if (await mobileOrder.isVisible()) await mobileOrder.click();
+  else await page.locator('header button[aria-label^="Abrir pedido com"]').first().click();
+  await page.locator('#drawer-name').waitFor();
+}
+
+async function verifyDelivery(page, name) {
+  await page.getByRole('button', { name: 'Voltar ao catálogo', exact: true }).click();
+  await openCheckout(page);
+  await page.locator('#drawer-name').fill('Cliente fictício de entrega');
+  await page.getByRole('radio', { name: 'Entrega em domicílio' }).check();
+  if (name === 'chromium') {
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    const results = await page.evaluate(() => window.axe.run('.order-drawer', {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    }));
+    assert.deepEqual(results.violations.map(({ id }) => id), [], 'Falhas de acessibilidade no checkout');
+  }
+  const submit = page.locator('button[form="order-delivery-form"]');
+  await submit.click();
+  await page.locator('#drawer-postal_code-error').waitFor();
+  await page.locator('#drawer-postal_code').fill('12345-678');
+  const postalPattern = 'https://viacep.com.br/ws/*/json/';
+  await page.route(postalPattern, route => route.abort(), { times: 1 });
+  await page.getByRole('button', { name: 'Buscar CEP' }).click();
+  await page.getByText('Não foi possível localizar o CEP.', { exact: false }).waitFor();
+  await page.locator('#drawer-street').fill('Rua Fictícia');
+  await page.route(postalPattern, route => route.fulfill({
+    json: { logradouro: '', bairro: 'Bairro Teste', localidade: 'Cidade Teste', uf: 'SP' },
+  }), { times: 1 });
+  await page.getByRole('button', { name: 'Buscar CEP' }).click();
+  await page.getByText('Confira o endereço e complete os campos pendentes.').waitFor();
+  assert.equal(await page.locator('#drawer-street').inputValue(), 'Rua Fictícia');
+  assert.equal(await page.locator('#drawer-city').inputValue(), 'Cidade Teste');
+  await page.locator('#drawer-number').fill('5');
+  await page.getByRole('radio', { name: 'Retirada no local' }).check();
+  assert.equal(await page.locator('#drawer-postal_code').count(), 0);
+  await page.getByRole('radio', { name: 'Entrega em domicílio' }).check();
+  assert.equal(await page.locator('#drawer-number').inputValue(), '5');
+  await page.locator('#drawer-card').check();
+
+  // Deixa o servidor registrar o pedido e simula perda da resposta ao cliente.
+  let writes = 0;
+  await page.route('**/api/orders', async route => {
+    writes += 1;
+    const response = await route.fetch();
+    assert.equal(response.status(), 201);
+    await route.abort();
+  });
+  await submit.dblclick();
+  await page.getByText('A conexão falhou.', { exact: false }).waitFor();
+  await page.getByRole('button', { name: 'Consultar se o pedido foi registrado' }).click();
+  await page.getByText('Mensagem pronta para o WhatsApp', { exact: true }).waitFor();
+  const link = await page.getByRole('link', { name: 'Abrir WhatsApp do Revendedor' }).getAttribute('href');
+  const message = new URL(link).searchParams.get('text');
+  assert.match(message, /Rua Fictícia, 5/);
+  assert.match(message, /Cartão/);
+  assert.match(message, /Taxa de entrega: a combinar/);
+  assert.equal(writes, 1);
+  await page.unroute('**/api/orders');
+}
+
+async function verifyInvalidLink(page) {
+  await page.getByRole('button', { name: 'Voltar ao catálogo', exact: true }).click();
+  await openCheckout(page);
+  await page.locator('#drawer-name').fill('Cliente fictício do teste de link');
+  await page.route('**/api/orders', async route => {
+    const response = await route.fetch();
+    const recorded = await response.json();
+    await route.fulfill({ status: response.status(), json: { ...recorded, whatsapp_url: 'https://example.invalid/' } });
+  }, { times: 1 });
+  await page.locator('button[form="order-delivery-form"]').click();
+  await page.getByRole('heading', { name: 'Pedido registrado', exact: true }).waitFor();
+  await page.getByText(/Informe o número #\d+ ao revendedor/).waitFor();
+  assert.equal(await page.locator('a[href^="https://example.invalid"]').count(), 0);
+  await page.getByRole('button', { name: 'Consultar link novamente' }).click();
+  await page.getByRole('link', { name: 'Abrir WhatsApp do Revendedor' }).waitFor();
+}
 (async () => {
   fs.mkdirSync('auditoria', { recursive: true });
   const results = [];
-  for (const [name,engine] of Object.entries({chromium,firefox,webkit})) {
-    const browser=await engine.launch();
+  for (const [name,engine] of engines) {
+    const executablePath = name === 'chromium' ? process.env.AUDIT_CHROMIUM_EXECUTABLE : undefined;
+    const browser=await engine.launch({ executablePath });
     try {
       for(const [width,height] of sizes){
         const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
@@ -30,12 +114,8 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
             results.push({name,width,theme,...metrics,pass:metrics.content<=metrics.viewport+1});
           }
           // Checkout integral na fixture: nenhum pedido é enviado à loja.
-          await page.locator('.store-card .store-primary').first().click();
-          const mobileOrder=page.locator('.mobile-catalog-nav button[aria-label^="Pedido ("]');
-          if(await mobileOrder.isVisible()) await mobileOrder.click();
-          else await page.locator('header button[aria-label^="Abrir pedido com"]').first().click();
-          await page.locator('#drawer-name').waitFor();
-          assert.equal(await page.locator('#drawer-address').count(),0);
+          await openCheckout(page);
+          assert.equal(await page.locator('#drawer-postal_code').count(),0);
           assert.ok((await page.locator('.order-panel').innerText()).includes('Condomínio Ipês'));
           await page.locator('button[form="order-delivery-form"]').click();
           await page.locator('#drawer-name-error').waitFor();
@@ -44,11 +124,17 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
           await page.locator('#drawer-change').fill('Não preciso de troco');
           await page.locator('button[form="order-delivery-form"]').click();
           await page.getByText('Mensagem pronta para o WhatsApp',{exact:true}).waitFor();
-          const link=await page.getByRole('link',{name:'Abrir WhatsApp'}).getAttribute('href');
+          const link=await page.getByRole('link',{name:'Abrir WhatsApp do Revendedor'}).getAttribute('href');
           assert.equal(new URL(link).origin,'https://wa.me');
           assert.match(new URL(link).searchParams.get('text'),/portaria/);
           results.push({name,width,checkout:true,pass:true});
           console.log('Checkout aprovado:',name,width);
+          if (width === 390) {
+            await verifyDelivery(page, name);
+            results.push({name,width,deliveryRecovery:true,pass:true});
+            await verifyInvalidLink(page);
+            results.push({name,width,invalidLinkRecovery:true,pass:true});
+          }
           await page.goto(new URL('/admin',url).href);
           await page.getByRole('heading',{name:'Login Administrativo'}).waitFor();
           results.push({name,width,adminLogin:true,pass:true});
@@ -59,5 +145,5 @@ const sizes = [[320,640],[390,844],[768,1024],[1366,768]];
   }
   fs.writeFileSync('auditoria/resultados.json',JSON.stringify(results,null,2));
   console.table(results);
-  assert.ok(results.length===48 && results.every(r=>r.pass),'Falhas na auditoria responsiva/checkout');
+  assert.ok(results.length === engines.length * (sizes.length * 4 + 2) && results.every(r=>r.pass),'Falhas na auditoria responsiva/checkout');
 })().catch(error=>{console.error(error);process.exitCode=1;});

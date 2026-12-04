@@ -10,7 +10,9 @@
   --order-summary: #edf0e5;
   --order-error: #a22e23;
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: var(--order-top, 0px) 0 auto auto;
+  color-scheme: light;
+  color-scheme: only light;
   width: min(100%, 36rem);
   max-width: none;
   height: 100%;
@@ -40,6 +42,7 @@
   --order-summary: #253a2d;
   --order-error: #ffb8ab;
   color-scheme: dark;
+  color-scheme: only dark;
 }
 
 .order-panel {
@@ -335,3 +338,20 @@
 }
 
 .order-drawer[open].order-dialog-fallback {display:block;z-index:2000;box-shadow:0 0 0 100vmax #09191096;}
+
+.order-delivery { display: grid; gap: .7rem; min-width: 0; }
+.order-delivery > p { color: var(--order-muted); }
+.order-cep {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding-inline: .55rem;
+  border-radius: .45rem;
+  color: var(--order-accent);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.order-cep:disabled { opacity: .65; }
+.order-cep-status { font-size: .875rem; }
+
+.order-drawer[data-compact] .order-panel { display: flex; flex-direction: column; overflow: auto; }
+.order-drawer[data-compact] .order-scroll { flex: 1 0 auto; overflow: visible; }

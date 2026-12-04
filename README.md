@@ -88,10 +88,17 @@ Frontend React e backend Express publicados separadamente na Vercel, com persist
 - Alteração de quantidades.
 - Cálculo dos valores do pedido.
 - Persistência do carrinho no navegador.
-- Preenchimento de nome, forma de pagamento e observações para retirada na portaria.
+- Checkout sem cadastro, com retirada na portaria ou entrega em domicílio.
+- Consulta opcional de CEP por ViaCEP e preenchimento manual do endereço.
+- Recuperação de pedidos com a mesma chave de envio após falha de conexão.
 - Preparação de pedidos para envio pelo WhatsApp.
 
-A finalização prepara uma mensagem com os dados do pedido. O envio efetivo é confirmado pelo cliente no WhatsApp.
+Ao finalizar, a API valida os produtos ativos, as quantidades e os preços no banco. O cliente vê o número do pedido registrado e abre o WhatsApp do Revendedor por uma ação explícita. O próprio cliente envia a mensagem.
+
+- **Retirada no local** é a opção inicial. A retirada ocorre na portaria do Condomínio Ipês, Av. Papa João Paulo, 5444, Vila Aeroporto. Nenhum endereço residencial é solicitado. Confirme o horário pelo WhatsApp.
+- **Entrega em domicílio** exige CEP, rua ou avenida, número, bairro, cidade e UF. Complemento e referência são opcionais. A busca de CEP apenas sugere campos e o endereço pode ser preenchido ou corrigido manualmente. Disponibilidade, valor e prazo são combinados pelo WhatsApp. O total exibido representa os produtos.
+- **Pagamento** pode ser PIX, cartão ou dinheiro. Em dinheiro, indique se precisa de troco e para quanto. As condições da entrega são confirmadas com o revendedor.
+- **Recuperação** mantém a chave da tentativa na sessão do navegador. Se a conexão falhar, use **Consultar se o pedido foi registrado**. A API responde com o mesmo pedido se já tiver sido gravado. Evite divulgar a chave, que permite recuperar os dados da tentativa.
 
 ### Conta do cliente
 
@@ -284,6 +291,7 @@ As principais entidades são:
 | `orders` | Registro dos pedidos |
 | `order_items` | Produtos e quantidades de cada pedido |
 | `store_settings` | Configurações gerais da loja |
+| `order_checkout` | Modalidade, endereço estruturado quando aplicável e recuperação de pedidos |
 | `product_reviews` | Avaliações de clientes e situação da moderação |
 
 ### Relacionamentos
@@ -435,7 +443,7 @@ Nunca compartilhe ou versione o arquivo `.env`.
 
 ### 3. Configurar o MySQL
 
-Inicie o serviço MySQL. Para uma instalação nova, utilize o cliente MySQL com uma conta administrativa local e senha solicitada interativamente (`mysql -u root -p`, ou o caminho completo do executável). No cliente MySQL, execute `SOURCE` com o caminho absoluto do arquivo `database/init_seguro.sql`. O script cria o banco `francisco_catalog` e as oito tabelas sem apagar registros nem cadastrar pedidos de demonstração. Em Windows, utilize barras `/` no caminho.
+Inicie o serviço MySQL. Para uma instalação nova, utilize o cliente MySQL com uma conta administrativa local e senha solicitada interativamente (`mysql -u root -p`, ou o caminho completo do executável). No cliente MySQL, execute `SOURCE` com o caminho absoluto do arquivo `database/init_seguro.sql`. O script cria o banco `francisco_catalog` e as tabelas iniciais sem apagar registros nem cadastrar pedidos de demonstração. A API aplica as migrações aditivas ao conectar. Em Windows, utilize barras `/` no caminho.
 
 Configure no `.env` um usuário próprio da aplicação com as permissões necessárias sobre esse banco, evitando utilizar root como usuário da API. Preserve as variáveis já existentes e nunca forneça senhas como argumentos de linha de comando.
 
@@ -629,7 +637,7 @@ O número de atendimento pode ser configurado pela administração da loja.
 Formato utilizado:
 
 ```text
-https://api.whatsapp.com/send?phone=NUMERO&text=MENSAGEM
+https://wa.me/NUMERO?text=MENSAGEM
 ```
 
 A aplicação não utiliza a API oficial do WhatsApp Business para envio automatizado de mensagens.
@@ -688,7 +696,7 @@ npm run db:bootstrap-admin
 npm run db:import-new-products
 ```
 
-O último comando valida o manifesto de novos produtos sem inserir registros. Somente após conferir preços comerciais, fotografias autorizadas, categorias e possíveis duplicidades, execute `npm run db:import-new-products -- --apply`. A importação exige todos os cadastros válidos e imagens WebP locais, preserva os existentes e insere os novos como inativos para revisão administrativa.
+O último comando valida o manifesto sem inserir registros. Confira categorias, preços de referência, imagens e duplicidades antes de executar `npm run db:import-new-products -- --apply`. O lote aprovado para a demonstração preserva os produtos existentes e permite deixar vazia a foto que ainda não foi confirmada.
 
 ### Build de produção
 
@@ -735,7 +743,7 @@ A hospedagem utiliza dois projetos vinculados ao mesmo repositório:
 
 Configure `VITE_API_BASE_URL` no frontend com a URL HTTPS da API seguida de `/api`. No backend, configure as variáveis do banco, JWT e origens permitidas. O TiDB utiliza conexão TLS com verificação de certificado. A API exige banco conectado na Vercel; não utiliza contingência em produção. O arquivo `frontend/vercel.json` permite acesso direto à rota administrativa.
 
-Mantenha credenciais apenas nas configurações privadas do ambiente. A demonstração acadêmica não equivale a uma operação comercial homologada; revise os termos do plano de hospedagem antes de uso comercial.
+Mantenha credenciais apenas nas configurações privadas do ambiente. O plano Hobby da Vercel é destinado a uso pessoal ou não comercial. Para a demonstração acadêmica, confira os limites publicados e as regras vigentes da infraestrutura. [Plano Hobby da Vercel](https://vercel.com/docs/plans/hobby).
 
 ## Feature flag de contas de clientes
 
@@ -909,3 +917,17 @@ Desenvolvido com React, Node.js, Express e MySQL.
 ### Catálogo da apresentação escolar
 
 Em 03/12/2026 foram autorizados 16 novos produtos ativos para demonstração, com preços públicos de referência e sem inventar quantidades em estoque. O manifesto rastreável está em `backend/src/config/demoCatalog.json`. No fallback local, os produtos são acrescentados automaticamente. No MySQL, a variável `FRANCISCO_IMPORT_DEMO_CATALOG=true` habilita uma migração única, transacional, sem sobrescrever produtos existentes. Fotografias não confirmadas ficam vazias, e não são substituídas por embalagens sintéticas. Não há promessa de estoque ou confirmação de compra. O kit tem preço pela soma de seus componentes.
+
+
+## Atualização do checkout
+
+A rota `POST /api/orders` aceita `fulfillment_method` igual a `pickup` ou `delivery`. Para entrega, envie `address` com `postal_code`, `street`, `number`, `district`, `city` e `state`. Os campos `complement` e `reference` são opcionais. Para retirada, a API usa o endereço fixo. A versão anterior do frontend, que só oferecia retirada, continua aceitando o contrato sem modalidade. Clientes atualizados enviam um UUID aleatório em `request_key`. `POST /api/orders/recover` recebe a mesma chave no corpo e devolve a confirmação original quando o pedido já foi registrado.
+
+A migração [002_order_checkout.sql](backend/database/migrations/002_order_checkout.sql) cria a tabela auxiliar com chave de envio única. A API também acrescenta as colunas de pagamento ausentes em instalações antigas. As informações são gravadas em uma transação junto com os itens. Pedidos antigos permanecem com modalidade desconhecida e aparecem como tal no painel.
+
+### Publicação e verificação
+
+1. Confirme o backup do banco e aplique a migração aditiva antes da publicação do frontend. A conta que aplica a migração precisa de permissão para criar tabelas e acrescentar colunas. O ambiente de teste deve usar um banco descartável.
+2. Confira `WHATSAPP_NUMBER` no backend e o número público em `GET /api/admin/settings`. A configuração salva pelo administrador tem prioridade. Alterações do número são feitas pelo painel administrativo.
+3. Publique e verifique a API primeiro. Verifique `GET /api/status`, `GET /api/products` e CORS para a origem do catálogo. Depois publique o frontend no endereço acadêmico existente. Use ambiente isolado para registrar pedidos de teste.
+4. Para testar no Samsung Internet, abra a versão de teste num Android. Confira os temas claro e escuro da loja com o modo escuro automático do navegador ativado e desativado. Em **Meu Pedido**, teste a rolagem, teclado, autofill, retirada sem endereço, entrega com CEP e com digitação manual. Desconecte a rede após o envio, reconecte e consulte o pedido. Abra o link preparado e confira endereço, modalidade e resumo sem enviar mensagem real. Os testes Chromium, Firefox e WebKit são complementares.
