@@ -11,6 +11,7 @@
   --order-error: #a22e23;
   position: fixed;
   inset: var(--order-top, 0px) 0 auto auto;
+  color-scheme: light;
   color-scheme: only light;
   width: min(100%, 36rem);
   max-width: none;
@@ -40,6 +41,7 @@
   --order-line: #5d6b61;
   --order-summary: #253a2d;
   --order-error: #ffb8ab;
+  color-scheme: dark;
   color-scheme: only dark;
 }
 

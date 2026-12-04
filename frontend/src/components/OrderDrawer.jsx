@@ -335,7 +335,21 @@ function OrderDrawer({
   const totalLabel = formatPrice(total);
   const explore = () => {
     setPreparedMessage(null);
-    if (messageReady) storeRequest(null);
+    if (messageReady) {
+      storeRequest(null);
+      postalLookup.current?.abort();
+      postalLookup.current = null;
+      setLookingUpPostal(false);
+      setPostalStatus('');
+      setMethod('pickup');
+      setAddress({});
+      setPaymentMethod('pix');
+      setChangeFor('');
+      setCustomerName(null);
+      setOrderNotes('');
+      setErrors({});
+      setSubmitError('');
+    }
     onClose();
     requestAnimationFrame(() => onExplore?.());
   };
@@ -385,11 +399,11 @@ function OrderDrawer({
             <div className="order-empty">
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
               {preparedMessage.whatsappUrl ? <>
-                <h3 role="status">Mensagem pronta para o WhatsApp</h3>
+                <h3 aria-live="polite">Mensagem pronta para o WhatsApp</h3>
                 <p>Pedido #{preparedMessage.id} registrado. Abra o WhatsApp do Revendedor, confira os dados e envie a mensagem para {preparedMessage.method === 'delivery' ? 'combinar a entrega' : 'confirmar o horário de retirada'}.</p>
                 <a className="order-primary" href={preparedMessage.whatsappUrl}><StorefrontIcon name="message" /> Abrir WhatsApp do Revendedor</a>
               </> : <>
-                <h3 role="status">Pedido registrado</h3>
+                <h3 aria-live="polite">Pedido registrado</h3>
                 <p>Informe o número #{preparedMessage.id} ao revendedor para recuperar seu pedido.</p>
                 {whatsappNumber && <a className="order-primary" href={'https://wa.me/' + whatsappNumber}>WhatsApp do Revendedor</a>}
                 <button type="button" className="order-text-button" disabled={isSubmitting || !requestKey} onClick={recover}>Consultar link novamente</button>
@@ -446,6 +460,7 @@ function OrderDrawer({
                   <div><dt>Taxa de entrega</dt><dd>{delivery ? 'A combinar' : 'Sem cobrança'}</dd></div>
                   <div><dt>{delivery ? 'Total dos produtos' : 'Total do pedido'}</dt><dd>{totalLabel}</dd></div>
                 </dl>
+                {delivery && <p>O valor final será confirmado pelo revendedor.</p>}
               </section>
 
               <form id="order-delivery-form" className="order-form" onSubmit={handleCheckout} noValidate>

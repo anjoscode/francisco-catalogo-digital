@@ -15,8 +15,19 @@ const products = categories.flatMap(c=>Array.from({length:4},(_,i)=>({
   id:c.id*10+i, name:'Produto de teste '+c.id+' '+i+' (100 ml)', category_id:c.id,category_name:c.name,
   description:'Exemplo exclusivo para auditoria automatizada.',price:50,image_url:'/images/atlantica-1.webp',is_active:1,is_featured:i===0?1:0
 })));
-const address = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria';
 const phone = '5500000000000';
+// Injeta dados descartáveis no mesmo controlador usado pela API, sem criar pool MySQL.
+const database = require.resolve('../backend/src/config/database');
+require.cache[database] = {
+  id: database,
+  filename: database,
+  loaded: true,
+  exports: {
+    isUsingFallback: () => true,
+    mockData: { products, orders: [], order_items: [], store_settings: { whatsapp_number: phone } },
+  },
+};
+const { createOrder, recoverOrder } = require('../backend/src/controllers/ordersController');
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
 http.createServer(async (req,res)=>{
  const url = new URL(req.url,'http://127.0.0.1');
@@ -27,12 +38,18 @@ http.createServer(async (req,res)=>{
  if(url.pathname==='/api/admin/settings') return json({store_name:'FRANCISCO — Auditoria',whatsapp_number:phone,greeting_message:''});
  if(url.pathname.startsWith('/api/reviews/products/')) return json({total:0,average:0,reviews:[]});
  if(url.pathname==='/api/status') return json({status:'ok',modo_banco:'Fixture de teste'});
- if(url.pathname==='/api/orders' && req.method==='POST'){
-   let raw=''; for await (const chunk of req) {raw+=chunk;if(raw.length>100000)return json({erro:'Limite'},413);}
-   const data=JSON.parse(raw);
-   if(!data.customer_name || data.delivery_address || !data.items?.length)return json({erro:'Pedido inválido'},400);
-   const total=data.items.reduce((sum,item)=>sum+50*item.quantity,0);
-   return json({id:1,total_amount:total,whatsapp_url:'https://wa.me/'+phone+'?text='+encodeURIComponent('Pedido de teste — '+address)},201);
+ if (req.method === 'POST' && ['/api/orders', '/api/orders/recover'].includes(url.pathname)) {
+   let raw = '';
+   for await (const chunk of req) {
+     raw += chunk;
+     if (raw.length > 100000) return json({ erro: 'Limite' }, 413);
+   }
+   let body;
+   try { body = JSON.parse(raw); } catch { return json({ erro: 'JSON inválido' }, 400); }
+   let status = 200;
+   const response = { status(code) { status = code; return this; }, json(data) { return json(data, status); } };
+   const handler = url.pathname.endsWith('/recover') ? recoverOrder : createOrder;
+   return handler({ body }, response);
  }
  if(url.pathname.startsWith('/api/'))return json({erro:'Não autorizado'},401);
  let filename=path.resolve(root,'.'+decodeURIComponent(url.pathname));

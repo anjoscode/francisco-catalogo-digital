@@ -6,6 +6,9 @@ on:
       - 'frontend/package*.json'
       - 'backend/package*.json'
       - '.github/workflows/seguranca.yml'
+  pull_request:
+    branches: [main, melhorias-catalogo-digital]
+    paths: ['frontend/**', 'backend/**', '.github/workflows/seguranca.yml']
   workflow_dispatch:
 permissions:
   contents: read

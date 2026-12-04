@@ -2,7 +2,10 @@ name: Auditoria responsiva e checkout
 on:
   push:
     branches: [melhorias-catalogo-digital]
-    paths: ['.github/workflows/auditoria-responsiva.yml','scripts/auditoria-responsiva.cjs','scripts/auditoria-admin.cjs','scripts/servidor-auditoria.cjs']
+    paths: ['.github/workflows/auditoria-responsiva.yml', 'scripts/**', 'backend/**', 'frontend/**']
+  pull_request:
+    branches: [main, melhorias-catalogo-digital]
+    paths: ['.github/workflows/auditoria-responsiva.yml', 'scripts/**', 'backend/**', 'frontend/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +22,7 @@ jobs:
         working-directory: frontend
       - name: Instalar navegadores
         run: |
-          npm install --no-save --package-lock=false playwright
+          npm install --no-save --package-lock=false playwright axe-core
           npx playwright install --with-deps chromium firefox webkit
       - name: Testar build local isolado
         run: |
