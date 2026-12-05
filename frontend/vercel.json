@@ -44,7 +44,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "/admin(?:/.*)?",
+      "src": "/admin/?",
       "dest": "/index.html"
     },
     {

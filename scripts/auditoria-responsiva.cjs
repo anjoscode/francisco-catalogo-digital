@@ -98,7 +98,7 @@ async function verifyInvalidLink(page) {
         page.setDefaultTimeout(12000);
         try {
           if (width === 390) {
-            const missing = await page.goto(new URL('/pagina-inexistente-auditoria', url).href);
+            const missing = await page.goto(new URL('/admin/pagina-inexistente-auditoria', url).href);
             assert.equal(missing.status(), 404);
             await page.getByRole('heading', { name: 'Página não encontrada' }).waitFor();
             const home = page.getByRole('link', { name: 'Voltar ao catálogo' });
