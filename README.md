@@ -53,7 +53,15 @@ Além de sua finalidade comercial, o projeto foi desenvolvido como trabalho indi
 
 Frontend React e backend Express publicados separadamente na Vercel, com persistência em TiDB Cloud (compatível com MySQL). A versão de demonstração utiliza a branch `melhorias-catalogo-digital`.
 
-**Verificação em 03/12/2026:** API ativa, 153 produtos, 6 categorias, consulta de avaliações e configurações da loja respondendo com HTTP 200; moderação sem token rejeitada com HTTP 401. Os fluxos completos no navegador ainda estão em validação.
+**Referência da versão publicada em 04/12/2026.** A API apresentou 169 produtos em seis categorias com MySQL ativo. A listagem de pedidos sem autenticação respondeu com HTTP 401.
+
+### Roteiro para apresentação
+
+1. Abra o catálogo público. Pesquise uma fragrância, use o filtro de categoria e abra os detalhes de um produto.
+2. Adicione um item ao carrinho. Mostre a retirada na portaria e alterne para entrega para ver os campos de endereço. Na produção, encerre a demonstração antes de registrar o pedido.
+3. Em ambiente isolado, demonstre a finalização, a recuperação de pedido e a lista administrativa com dados fictícios. No site público, apresente a tela de acesso ao painel.
+4. Abra uma URL inexistente no domínio do catálogo. A página 404 oferece um link para voltar à loja.
+5. Use os [checks integrados do PR #2](https://github.com/anjoscode/francisco-catalogo-digital/pull/2/checks) como referência para os testes já executados.
 
 ## Objetivos
 
