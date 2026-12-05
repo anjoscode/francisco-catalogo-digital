@@ -97,6 +97,15 @@ async function verifyInvalidLink(page) {
         const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
         page.setDefaultTimeout(12000);
         try {
+          if (width === 390) {
+            const missing = await page.goto(new URL('/admin/pagina-inexistente-auditoria', url).href);
+            assert.equal(missing.status(), 404);
+            await page.getByRole('heading', { name: 'Página não encontrada' }).waitFor();
+            const home = page.getByRole('link', { name: 'Voltar ao catálogo' });
+            await home.focus();
+            await home.press('Enter');
+            await page.waitForURL(new URL('/', url).href);
+          }
           await page.goto(url,{waitUntil:'domcontentloaded'});
           await page.locator('.store-card').first().waitFor({timeout:30000});
           const themeButton = page.locator('.store-theme-toggle');

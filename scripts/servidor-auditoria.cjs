@@ -54,7 +54,11 @@ http.createServer(async (req,res)=>{
  if(url.pathname.startsWith('/api/'))return json({erro:'Não autorizado'},401);
  let filename=path.resolve(root,'.'+decodeURIComponent(url.pathname));
  if(filename!==root && !filename.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
- if(['/', '/admin','/previa'].includes(url.pathname))filename=path.join(root,'index.html');
+ if(['/', '/admin', '/admin/', '/previa'].includes(url.pathname))filename=path.join(root,'index.html');
  try {const data=fs.readFileSync(filename);res.writeHead(200,{'Content-Type':mime[path.extname(filename)]||'application/octet-stream'});res.end(data);}
- catch{res.writeHead(404);res.end('Not found');}
+ catch {
+   const fallback = fs.readFileSync(path.join(root, '404.html'));
+   res.writeHead(404, { 'Content-Type': mime['.html'] });
+   res.end(fallback);
+ }
 }).listen(4173,'127.0.0.1',()=>console.log('Servidor de auditoria isolado em 4173'));
