@@ -1,6 +1,9 @@
 name: Verificação pública do FRANCISCO
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main, melhorias-catalogo-digital]
+    paths: ['.github/workflows/verificacao-producao.yml', 'scripts/verificar-producao.cjs']
 permissions:
   contents: read
 jobs:
@@ -14,3 +17,21 @@ jobs:
           node-version: '22'
       - name: Verificar produção sem alterar dados
         run: node scripts/verificar-producao.cjs
+  lighthouse-publico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Medir somente a página pública
+        run: |
+          mkdir -p auditoria-producao
+          npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria-producao/mobile
+          npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria-producao/desktop
+          node -e 'const fs=require("node:fs");for(const mode of ["mobile","desktop"]){const r=JSON.parse(fs.readFileSync("auditoria-producao/"+mode+".report.json"));if(r.runtimeError)throw Error("Auditoria interrompida");console.log(mode,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]))));}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-producao
+          path: auditoria-producao/
