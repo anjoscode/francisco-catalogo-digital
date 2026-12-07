@@ -2,7 +2,7 @@ name: Qualidade do FRANCISCO
 
 on:
   push:
-    branches: [melhorias-catalogo-digital]
+    branches: [main, melhorias-catalogo-digital]
   pull_request:
     branches: [main, melhorias-catalogo-digital]
   workflow_dispatch:

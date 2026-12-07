@@ -1,7 +1,7 @@
 name: Auditoria responsiva e checkout
 on:
   push:
-    branches: [melhorias-catalogo-digital]
+    branches: [main, melhorias-catalogo-digital]
     paths: ['.github/workflows/auditoria-responsiva.yml', 'scripts/**', 'backend/**', 'frontend/**']
   pull_request:
     branches: [main, melhorias-catalogo-digital]

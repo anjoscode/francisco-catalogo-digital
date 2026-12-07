@@ -1,7 +1,7 @@
 name: Auditoria de dependências
 on:
   push:
-    branches: [melhorias-catalogo-digital]
+    branches: [main, melhorias-catalogo-digital]
     paths:
       - 'frontend/package*.json'
       - 'backend/package*.json'

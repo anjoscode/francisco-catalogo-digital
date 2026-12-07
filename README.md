@@ -809,7 +809,7 @@ Playwright e Lighthouse integram a estratégia de validação e melhoria contín
 | INP | Até 200 milissegundos |
 | CLS | Até 0,1 |
 
-Os indicadores representam metas de desenvolvimento, não resultados já obtidos.
+Os indicadores representam metas de desenvolvimento. As pontuações isoladas registradas em 05/12/2026 e o roteiro de validação comercial estão em [Validação final](docs/VALIDACAO-FINAL.md). O workflow Lighthouse exige o piso de 90 em cada categoria no mobile e desktop; a medição não representa produção. Para checar o domínio publicado sem alterar dados, execute `node scripts/verificar-producao.cjs` com Node.js 22.
 
 ## Roadmap e critérios de entrega
 
