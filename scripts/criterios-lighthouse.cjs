@@ -19,11 +19,29 @@ function evaluate(report, label) {
   return { scores, failures };
 }
 
+function medianPerformance(reports) {
+  const scores = reports.map(report => report?.categories?.performance?.score);
+  if (scores.length !== 3 || scores.some(score => typeof score !== 'number' || !Number.isFinite(score) || score < 0 || score > 1)) {
+    throw new Error('São necessárias três medições mobile válidas.');
+  }
+  return [...scores].sort((a,b) => a-b)[1];
+}
+
 function main(directory) {
   const failures = [];
   for (const name of ['mobile', 'desktop']) {
     try {
       const report = JSON.parse(fs.readFileSync(path.join(directory, name + '.report.json'), 'utf8'));
+      if (name === 'mobile') {
+        const reports = [report, ...[2,3].map(n => JSON.parse(fs.readFileSync(path.join(directory, 'mobile-' + n + '.report.json'), 'utf8')))];
+        // Cada execução ainda precisa satisfazer os demais critérios; somente performance usa a mediana.
+        for (const [index, sample] of reports.entries()) {
+          const sampleResult = evaluate(sample, 'mobile ' + (index + 1));
+          console.log('Amostra mobile', index + 1, JSON.stringify(sampleResult.scores));
+          failures.push(...sampleResult.failures.filter(failure => !/^mobile \d+: performance \d+ < /.test(failure)));
+        }
+        report.categories.performance.score = medianPerformance(reports);
+      }
       const result = evaluate(report, name);
       console.log(name, JSON.stringify(result.scores));
       failures.push(...result.failures);
@@ -36,4 +54,4 @@ function main(directory) {
 }
 
 if (require.main === module) main(process.argv[2] || 'auditoria');
-module.exports = { evaluate, limits };
+module.exports = { evaluate, limits, medianPerformance };

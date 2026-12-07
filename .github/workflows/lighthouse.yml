@@ -29,6 +29,9 @@ jobs:
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
           npx --yes lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/mobile
+          for sample in 2 3; do
+            npx --yes lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path="auditoria/mobile-$sample"
+          done
           npx --yes lighthouse http://127.0.0.1:4173/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria/desktop
           node -e 'const fs=require("node:fs");for(const name of fs.readdirSync("auditoria").filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync("auditoria/"+name)); console.log(name,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])))); console.log("METRICAS",JSON.stringify(Object.fromEntries(["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index","total-byte-weight"].map(k=>[k,r.audits[k]?.displayValue])))); console.log("OPORTUNIDADES",JSON.stringify(Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&a.details?.type==="opportunity").map(a=>({id:a.id,title:a.title,displayValue:a.displayValue})).slice(0,12)));}'
       - name: Exigir pontuações mínimas

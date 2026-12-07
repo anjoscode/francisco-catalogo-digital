@@ -36,3 +36,16 @@ Piso de CI: 90 em todas as quatro categorias, conforme metas existentes. Alvo de
 ## Registro de cada teste manual
 
 Registrar data, versão/commit, dispositivo/ambiente, cenário, resultado, evidência sem dados pessoais, responsável e pendências. Não publicar tokens, endereços de clientes, credenciais, pedidos ou chaves de recuperação.
+
+## Evidências de produção — 7 de dezembro de 2026
+
+[Verificação pública](https://github.com/anjoscode/francisco-catalogo-digital/actions/runs/47804058028): API persistente, 169 produtos, seis categorias, proteção de pedidos e catálogo privado, CORS, página pública, noindex do painel, 404, sitemap e robots aprovados.
+
+| Lighthouse público | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 81 | 100 |
+| Acessibilidade | 100 | 100 |
+| Boas práticas | 96 | 96 |
+| SEO | 100 | 100 |
+
+O [Lighthouse isolado de 07/12](https://github.com/anjoscode/francisco-catalogo-digital/actions/runs/47804057806) também registrou 81 de performance mobile e TBT de 800 ms, contra 360 ms na medição anterior. A CI falhou corretamente. Para reduzir a variabilidade, a nova execução usa a mediana de três medições mobile, com o mesmo piso 90; todas as amostras devem ser válidas e atingir os demais critérios. Não representa melhora comprovada. As microinterações usam CSS nativo, sem dependências, sem atrasar o banner e com suporte a movimento reduzido. Resultados do novo commit ainda devem ser verificados.

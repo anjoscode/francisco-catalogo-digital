@@ -29,7 +29,7 @@ jobs:
           mkdir -p auditoria-producao
           npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria-producao/mobile
           npx --yes lighthouse https://francisco-catalogo-digital.vercel.app/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=auditoria-producao/desktop
-          node -e 'const fs=require("node:fs");for(const mode of ["mobile","desktop"]){const r=JSON.parse(fs.readFileSync("auditoria-producao/"+mode+".report.json"));if(r.runtimeError)throw Error("Auditoria interrompida");console.log(mode,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]))));}'
+          node -e 'const fs=require("node:fs");for(const mode of ["mobile","desktop"]){const r=JSON.parse(fs.readFileSync("auditoria-producao/"+mode+".report.json"));if(r.runtimeError)throw Error("Auditoria interrompida");console.log(mode,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])))); console.log("BOAS_PRATICAS",JSON.stringify(r.categories["best-practices"].auditRefs.filter(a=>a.weight>0&&r.audits[a.id]?.score!==1).map(a=>({id:a.id,score:r.audits[a.id]?.score}))));}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

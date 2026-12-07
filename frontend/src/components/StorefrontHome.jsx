@@ -78,6 +78,17 @@ export function StorefrontNavigation({ categories, isLoading, catalogActive, onC
   );
 }
 
+// Para as vitrines, basta encontrar quatro fotos distintas; evita percorrer todo o catálogo.
+function firstDistinctPhotos(products) {
+  const photos = new Set();
+  for (const product of products) {
+    const url = productMainPhoto(product);
+    if (typeof url === 'string' && url.trim()) photos.add(url);
+    if (photos.size === 4) break;
+  }
+  return [...photos];
+}
+
 function CategoryArtwork({ images, icon }) {
   const [failed, setFailed] = useState([]);
   const photo = images.find(url => !failed.includes(url));
@@ -340,7 +351,7 @@ function StorefrontHome({
               if (category.slug === 'perfumes-femininos') {
                 candidates.sort((a, b) => Number(productMainPhoto(b) === '/images/521-vip-rose-15ml.webp') - Number(productMainPhoto(a) === '/images/521-vip-rose-15ml.webp'));
               }
-              const images = [...new Set(candidates.map(productMainPhoto).filter(url => typeof url === 'string' && url.trim()))].slice(0, 4);
+              const images = firstDistinctPhotos(candidates);
               return (
                 <button
                   key={category.id}
@@ -460,7 +471,7 @@ function StorefrontHome({
               <div className="francisco-editorial-grid">
                 {sortedCategories.filter(category => category.slug?.startsWith('perfumes-')).map(category => {
                   const candidates = categoryProducts(category.id).filter(item => Number(item.is_active ?? 1) === 1 && productMainPhoto(item));
-                  const photos = [...new Set([...candidates.filter(item => perfumeVolume(item) === '100'), ...candidates].map(productMainPhoto))].slice(0, 4);
+                  const photos = firstDistinctPhotos([...candidates.filter(item => perfumeVolume(item) === '100'), ...candidates]);
                   const feminine = category.slug === 'perfumes-femininos';
                   return <button type="button" className={`francisco-editorial-tile ${feminine ? 'collection-feminine' : 'collection-masculine'}`} key={category.id} onClick={() => openEditorialCategory(category.id)}>
                     <span className="collection-copy"><em>Linha Bortoletto</em><strong>{categoryDetails(category).label}</strong><small>Explorar coleção →</small></span>
