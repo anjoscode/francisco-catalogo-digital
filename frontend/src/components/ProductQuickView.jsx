@@ -104,6 +104,7 @@ function ProductQuickView({
             <div className={`quickview-image-frame${zoom ? ' quickview-image-zoom' : ''}`}>
               {photo && photo !== failedPhoto ? (
                 <img
+                  key={photo}
                   src={photo}
                   alt={`${product.name} — foto ${photoIndex + 1}`}
                   className="quickview-img"

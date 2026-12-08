@@ -29,8 +29,8 @@
 }
 
 .order-drawer::backdrop { background: #09191096; }
-.order-drawer[open] { animation: order-enter 180ms ease-out; }
-@keyframes order-enter { from { transform: translateX(1rem); opacity: .65; } }
+.order-drawer[open] { animation: order-enter 220ms cubic-bezier(.2,.7,.25,1); }
+@keyframes order-enter { from { transform: translateX(1rem); } }
 
 [data-theme="dark"] .order-drawer {
   --order-bg: #17241e;

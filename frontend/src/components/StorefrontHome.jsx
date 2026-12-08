@@ -78,6 +78,17 @@ export function StorefrontNavigation({ categories, isLoading, catalogActive, onC
   );
 }
 
+// Para as vitrines, basta encontrar quatro fotos distintas; evita percorrer todo o catálogo.
+function firstDistinctPhotos(products) {
+  const photos = new Set();
+  for (const product of products) {
+    const url = productMainPhoto(product);
+    if (typeof url === 'string' && url.trim()) photos.add(url);
+    if (photos.size === 4) break;
+  }
+  return [...photos];
+}
+
 function CategoryArtwork({ images, icon }) {
   const [failed, setFailed] = useState([]);
   const photo = images.find(url => !failed.includes(url));
@@ -158,7 +169,7 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
   const [limit, setLimit] = useState(PAGE_SIZE);
   return (
     <>
-      <div className="store-grid">
+      <div className={`store-grid${progressively ? ' catalog-grid-motion' : ''}`}>
         {(progressively ? products.slice(0, limit) : products).map((product) => (
           <ProductCard editorial isFavorite={favoriteIds?.includes(String(product.id))} onToggleFavorite={onToggleFavorite} key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
         ))}
@@ -175,9 +186,24 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
 
 function EditorialCampaign({ variant, kicker, title, description, products, action, onExplore }) {
   const [failed, setFailed] = useState([]);
+  const scene = useRef(null);
   const visible = products.filter(product => !failed.includes(String(product.id))).slice(0, 3);
-  if (!visible.length) return null;
-  return <section className={`francisco-campaign campaign-${variant}`} aria-label={title}>
+  const hasProducts = visible.length > 0;
+  useEffect(() => {
+    const element = scene.current;
+    if (!hasProducts || !element || !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        element.classList.add('campaign-entered');
+        observer.disconnect();
+      }
+    }, { threshold: .12 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [hasProducts]);
+  if (!hasProducts) return null;
+  return <section ref={scene} className={`francisco-campaign campaign-${variant}`} aria-label={title}>
     <div className="francisco-campaign-copy">
       <p className="francisco-shelf-kicker">{kicker}</p>
       <h2>{title}</h2>
@@ -340,7 +366,7 @@ function StorefrontHome({
               if (category.slug === 'perfumes-femininos') {
                 candidates.sort((a, b) => Number(productMainPhoto(b) === '/images/521-vip-rose-15ml.webp') - Number(productMainPhoto(a) === '/images/521-vip-rose-15ml.webp'));
               }
-              const images = [...new Set(candidates.map(productMainPhoto).filter(url => typeof url === 'string' && url.trim()))].slice(0, 4);
+              const images = firstDistinctPhotos(candidates);
               return (
                 <button
                   key={category.id}
@@ -460,7 +486,7 @@ function StorefrontHome({
               <div className="francisco-editorial-grid">
                 {sortedCategories.filter(category => category.slug?.startsWith('perfumes-')).map(category => {
                   const candidates = categoryProducts(category.id).filter(item => Number(item.is_active ?? 1) === 1 && productMainPhoto(item));
-                  const photos = [...new Set([...candidates.filter(item => perfumeVolume(item) === '100'), ...candidates].map(productMainPhoto))].slice(0, 4);
+                  const photos = firstDistinctPhotos([...candidates.filter(item => perfumeVolume(item) === '100'), ...candidates]);
                   const feminine = category.slug === 'perfumes-femininos';
                   return <button type="button" className={`francisco-editorial-tile ${feminine ? 'collection-feminine' : 'collection-masculine'}`} key={category.id} onClick={() => openEditorialCategory(category.id)}>
                     <span className="collection-copy"><em>Linha Bortoletto</em><strong>{categoryDetails(category).label}</strong><small>Explorar coleção →</small></span>

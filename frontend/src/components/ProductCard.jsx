@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { flyProductToOrder } from '../config/storeMotion';
 import { productMainPhoto } from '../config/productMedia';
 import { formatPrice } from '../config/storeConfig';
 import { StorefrontIcon } from './StorefrontIcon';
@@ -38,7 +39,11 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
             className="store-primary"
             aria-label={`Adicionar ${name} ao pedido`}
             disabled={!canOrder}
-            onClick={() => { if (canOrder) onAddToCart(product); }}
+            onClick={(event) => {
+              if (!canOrder) return;
+              const image = event.currentTarget.closest('.store-card')?.querySelector('.store-card-photo img');
+              if (onAddToCart(product) === true) flyProductToOrder(image);
+            }}
           >
             {editorial && <StorefrontIcon name="cart" />}
             {canOrder ? 'Adicionar' : 'Indisponível'}
