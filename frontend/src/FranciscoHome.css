@@ -1108,3 +1108,46 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { .francisco-cart-flight { display: none; } }
+
+/* Entrada editorial visível e destino da sacola para cabeçalho fora da tela. */
+.francisco-flight-destination {
+  position: fixed;
+  z-index: 1199;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 1rem;
+  color: #faf8f3;
+  background: #17382c;
+  border: 1px solid #e6c17a;
+  border-radius: .5rem;
+  font: 600 .9rem system-ui, sans-serif;
+  pointer-events: none;
+}
+.francisco-flight-destination svg {width: 24px;height:24px;}
+.francisco-cart-flight {box-shadow: 0 6px 18px #142c2133;}
+@media (prefers-reduced-motion: no-preference) {
+  .francisco-home .francisco-hero-copy > :is(.francisco-eyebrow, h1, .francisco-hero-description, .francisco-hero-actions) {
+    animation: francisco-hero-reveal 650ms cubic-bezier(.2,.7,.25,1) both;
+  }
+  .francisco-home .francisco-hero-copy > h1 {animation-delay: 45ms;}
+  .francisco-home .francisco-hero-copy > .francisco-hero-description {animation-delay: 90ms;}
+  .francisco-home .francisco-hero-copy > .francisco-hero-actions {animation-delay: 135ms;}
+  .francisco-home .francisco-hero-stage img {animation: francisco-hero-photo 780ms cubic-bezier(.2,.7,.25,1);}
+  .francisco-home .campaign-entered .francisco-campaign-copy {animation-duration: 650ms;}
+  .francisco-home .campaign-entered .francisco-campaign-product img {animation-duration: 600ms;}
+  .francisco-home .catalog-grid-motion > .store-card:nth-child(-n+4) {animation-duration: 430ms;}
+  @keyframes francisco-hero-reveal {
+    from {transform: translateY(16px);}
+    to {transform: translateY(0);}
+  }
+  @keyframes francisco-hero-photo {
+    from {transform: scale(1.045);}
+    to {transform: scale(1);}
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .francisco-flight-destination {display:none;}
+}
