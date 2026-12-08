@@ -90,6 +90,7 @@ function Header({
           <button
             type="button"
             className="store-primary"
+            data-order-motion-target=""
             onClick={onOpenOrderDrawer}
             aria-label={`Abrir pedido com ${cartCount} ${cartCount === 1 ? 'item' : 'itens'}`}
           >

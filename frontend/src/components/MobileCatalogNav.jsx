@@ -20,7 +20,7 @@ export default function MobileCatalogNav({ onHome, onCatalog, onFavorites, onOrd
       <button type="button" onClick={onCatalog} aria-current={catalogActive&&!favoritesOnly?'page':undefined}><StorefrontIcon name="grid"/>Catálogo</button>
       <button type="button" onClick={onSearch}><StorefrontIcon name="search"/>Buscar</button>
       <button type="button" onClick={onFavorites} aria-current={favoritesOnly?'page':undefined} aria-label={'Favoritos ('+favoriteCount+')'}><StorefrontIcon name="heart"/>Favoritos</button>
-      <button type="button" onClick={onOrder} aria-label={'Pedido ('+cartCount+')'}><StorefrontIcon name="bag"/>Pedido{cartCount>0&&<small aria-hidden="true">{cartCount > 99 ? '99+' : cartCount}</small>}</button>
+      <button type="button" data-order-motion-target="" onClick={onOrder} aria-label={'Pedido ('+cartCount+')'}><StorefrontIcon name="bag"/>Pedido{cartCount>0&&<small aria-hidden="true">{cartCount > 99 ? '99+' : cartCount}</small>}</button>
     </nav>
   </>;
 }

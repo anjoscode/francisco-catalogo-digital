@@ -443,7 +443,7 @@ function ProductAssistantModal({
           <div className="assistant-step-content">
             <h3 className="assistant-question-text" ref={stepHeading} tabIndex={-1}>{currentStep.question}</h3>
             
-            <div className="assistant-options-grid">
+            <div key={currentStepIndex} className="assistant-options-grid">
               {activeOptions.map((option) => (
                 <button
                   key={option.id}

@@ -169,7 +169,7 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
   const [limit, setLimit] = useState(PAGE_SIZE);
   return (
     <>
-      <div className="store-grid">
+      <div className={`store-grid${progressively ? ' catalog-grid-motion' : ''}`}>
         {(progressively ? products.slice(0, limit) : products).map((product) => (
           <ProductCard editorial isFavorite={favoriteIds?.includes(String(product.id))} onToggleFavorite={onToggleFavorite} key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
         ))}
@@ -186,9 +186,24 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
 
 function EditorialCampaign({ variant, kicker, title, description, products, action, onExplore }) {
   const [failed, setFailed] = useState([]);
+  const scene = useRef(null);
   const visible = products.filter(product => !failed.includes(String(product.id))).slice(0, 3);
-  if (!visible.length) return null;
-  return <section className={`francisco-campaign campaign-${variant}`} aria-label={title}>
+  const hasProducts = visible.length > 0;
+  useEffect(() => {
+    const element = scene.current;
+    if (!hasProducts || !element || !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        element.classList.add('campaign-entered');
+        observer.disconnect();
+      }
+    }, { threshold: .12 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [hasProducts]);
+  if (!hasProducts) return null;
+  return <section ref={scene} className={`francisco-campaign campaign-${variant}`} aria-label={title}>
     <div className="francisco-campaign-copy">
       <p className="francisco-shelf-kicker">{kicker}</p>
       <h2>{title}</h2>

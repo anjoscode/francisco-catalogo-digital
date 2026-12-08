@@ -1074,3 +1074,37 @@
 @media (max-height:480px) and (max-width:999px) and (orientation:landscape) {
   .francisco-home .quickview-modal,.francisco-home .assistant-modal-window {max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);}
 }
+
+/* Movimento editorial: conteúdo disponível imediatamente e movimento reduzido respeitado. */
+.francisco-cart-flight {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #bda66f;
+  border-radius: .5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .francisco-home .catalog-grid-motion > .store-card:nth-child(-n+4) { animation: francisco-editorial-enter 240ms ease-out both; }
+  .francisco-home .catalog-grid-motion > .store-card:nth-child(2) { animation-delay: 25ms; }
+  .francisco-home .catalog-grid-motion > .store-card:nth-child(3) { animation-delay: 50ms; }
+  .francisco-home .catalog-grid-motion > .store-card:nth-child(4) { animation-delay: 75ms; }
+  .francisco-home .campaign-entered .francisco-campaign-copy { animation: francisco-editorial-enter 360ms ease-out both; }
+  .francisco-home .campaign-entered .francisco-campaign-product img { animation: francisco-photo-enter 380ms ease-out both; }
+  .francisco-home .campaign-entered .francisco-campaign-product:nth-child(2) img { animation-delay: 45ms; }
+  .francisco-home .campaign-entered .francisco-campaign-product:nth-child(3) img { animation-delay: 90ms; }
+  .francisco-home .quickview-image-frame:not(.quickview-image-zoom) .quickview-img { animation: francisco-photo-enter 200ms ease-out; }
+  .francisco-home .assistant-options-grid > .assistant-option-card { animation: francisco-editorial-enter 220ms ease-out both; }
+  .francisco-home .assistant-options-grid > .assistant-option-card:nth-child(2) { animation-delay: 30ms; }
+  .francisco-home .assistant-options-grid > .assistant-option-card:nth-child(3) { animation-delay: 60ms; }
+  @keyframes francisco-editorial-enter {
+    from { transform: translateY(7px); opacity: .88; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes francisco-photo-enter {
+    from { opacity: .65; }
+    to { opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .francisco-cart-flight { display: none; } }
