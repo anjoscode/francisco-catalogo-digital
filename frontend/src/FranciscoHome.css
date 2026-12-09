@@ -93,7 +93,7 @@
 .francisco-home .store-search {
   grid-area: search;
   align-items: center;
-  border: 1px solid #ffffff2e;
+  border: 1px solid var(--search-border, #ffffff2e);
   border-radius: .55rem;
   background: #fbf8f3;
   color: #173529;
@@ -633,7 +633,7 @@
 #catalog-filters:not(.is-open) { display: none; }
 .francisco-catalog > .francisco-institutional { margin-block: 1.25rem; border-radius: .65rem; }
 .francisco-home[data-theme="dark"] { color-scheme: dark; }
-.francisco-home[data-theme="dark"] .store-search { background: #193328; border-color: #647766; }
+.francisco-home[data-theme="dark"] .store-search { background: #193328; --search-border: #647766; }
 .francisco-home[data-theme="dark"] .store-search :is(input, button, svg) { color: #fcf1df !important; }
 .francisco-home[data-theme="dark"] .catalog-masthead { background: #1b392c; }
 .francisco-home[data-theme="dark"] .francisco-hero { background: #10291e; }
@@ -889,7 +889,7 @@
 .francisco-home[data-theme=dark] .catalog-masthead {background:linear-gradient(90deg,#20352a 48%,#20352a90 75%,#20352a35),#20352a url('/images/francisco-botanical-hero.webp') right 20% / auto 190% no-repeat;}
 .francisco-home[data-theme=dark] .store-card-photo {background:var(--store-photo);}
 .francisco-home[data-theme=dark] .store-card-photo img {mix-blend-mode:normal;}
-.francisco-home[data-theme=dark] .store-search {background:#20352a;border-color:var(--store-line);}
+.francisco-home[data-theme=dark] .store-search {background:#20352a;--search-border:var(--store-line);}
 .francisco-home[data-theme=dark] .store-search input::placeholder {color:var(--store-muted)!important;}
 @media(max-width:640px){.francisco-home .francisco-mega-panel {left:50%;right:auto;transform:translateX(-50%);animation:none;}}
 
@@ -1207,8 +1207,9 @@
 .francisco-home .store-header .francisco-mega-panel { --store-focus: var(--store-ink); }
 .francisco-home .store-header .store-search { --store-focus: #345442; }
 .francisco-home[data-theme="dark"] .store-header .store-search { --store-focus: #d3e3d6; }
-.francisco-home .store-header .store-search:focus-within {
-  border-color: var(--store-focus);
+.francisco-home .store-header form.store-search:focus-within {
+  --search-border: var(--store-focus);
+  border-color: var(--store-focus) !important;
   box-shadow: inset 0 0 0 1px var(--store-focus);
 }
 .francisco-home .store-header .store-search input:focus {

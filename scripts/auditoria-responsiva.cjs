@@ -127,6 +127,10 @@ async function verifyInvalidLink(page) {
             if (width === 390 || width === 1366) {
               const search = page.locator('#store-search-input');
               await search.click();
+              await page.waitForFunction(expected => {
+                const input = document.getElementById('store-search-input');
+                return document.activeElement === input && getComputedStyle(input.closest('form')).borderTopColor === expected;
+              }, theme === 'dark' ? 'rgb(211, 227, 214)' : 'rgb(52, 84, 66)');
               const focus = await search.evaluate(input => ({
                 inputOutline: getComputedStyle(input).outlineStyle,
                 formShadow: getComputedStyle(input.closest('form')).boxShadow,
