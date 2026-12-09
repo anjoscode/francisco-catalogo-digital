@@ -127,7 +127,7 @@ function App() {
   }, []);
 
   const [customerAccountsEnabled, setCustomerAccountsEnabled] = useState(null);
-  const [commercialOrders, setCommercialOrders] = useState(false);
+  const [commercialOrders, setCommercialOrders] = useState(null);
   // ── Estados de Autenticação ────────────────────────────────────────────
   const [currentUser, setCurrentUser] = useState(() => {
     try {
@@ -259,10 +259,10 @@ function App() {
   });
 
   const whatsappNumber = resolveWhatsappNumber(storeSettings);
-  const whatsappHref   = commercialOrders ? buildWhatsappLink(
+  const whatsappHref   = buildWhatsappLink(
     whatsappNumber,
     'Olá, Francisco! Gostaria de mais informações sobre os produtos do catálogo.'
-  ) : null;
+  );
 
   const catalogSectionRef = useRef(null);
   const productMotionOrigin = useRef(null);
@@ -543,7 +543,7 @@ function App() {
       <ErrorBoundary>
         <div className={`boutique-app storefront francisco-home theme-${theme}`} data-theme={theme}>
           <Suspense fallback={<p role="status">Carregando informações…</p>}>
-            <PrivacyPage route={currentRoute} academicMode={!commercialOrders} whatsappNumber={whatsappNumber} theme={theme} onToggleTheme={toggleTheme} />
+            <PrivacyPage route={currentRoute} whatsappNumber={whatsappNumber} theme={theme} onToggleTheme={toggleTheme} />
           </Suspense>
         </div>
       </ErrorBoundary>
@@ -587,7 +587,6 @@ function App() {
           )}
         />
 
-        {!commercialOrders && <aside className="academic-notice" aria-label="Projeto acadêmico"><strong>Projeto acadêmico</strong><span>Ambiente de demonstração — compras reais indisponíveis.</span></aside>}
         {/* Toast Notificação de Feedback */}
         {toast && (
           <div className={`boutique-toast toast-${toast.type}`} role="status" aria-live="polite">
@@ -641,7 +640,6 @@ function App() {
             onOpenAdmin={() => navigateTo('/admin')}
             storeName={storeSettings.store_name}
             whatsappHref={whatsappHref}
-            academicMode={!commercialOrders}
           />
         )}
 
@@ -660,7 +658,7 @@ function App() {
         {/* 5 ── Componentes de Suporte / Modais / Drawers */}
         {hasOpenedOrder && <Suspense fallback={<p role="status">Carregando pedido…</p>}><OrderDrawer
           isOpen={isOrderDrawerOpen}
-          academicMode={!commercialOrders}
+          commercialOrders={commercialOrders}
           onClose={() => setIsOrderDrawerOpen(false)}
           onExplore={isPreview ? scrollToCatalog : openCatalog}
           cartItems={cartItems}

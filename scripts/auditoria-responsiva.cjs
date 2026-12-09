@@ -124,6 +124,28 @@ async function verifyInvalidLink(page) {
             await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme,{polling:100,timeout:15000});
             assert.equal(await page.locator('.storefront').getAttribute('data-theme'),theme);
             assert.equal(await page.evaluate(()=>localStorage.getItem('francisco_theme')),theme);
+            if (width === 390 || width === 1366) {
+              const search = page.locator('#store-search-input');
+              await search.click();
+              await page.waitForFunction(expected => {
+                const input = document.getElementById('store-search-input');
+                return document.activeElement === input && getComputedStyle(input.closest('form')).borderTopColor === expected;
+              }, theme === 'dark' ? 'rgb(211, 227, 214)' : 'rgb(52, 84, 66)');
+              const focus = await search.evaluate(input => ({
+                inputOutline: getComputedStyle(input).outlineStyle,
+                formShadow: getComputedStyle(input.closest('form')).boxShadow,
+                formBorder: getComputedStyle(input.closest('form')).borderTopColor,
+              }));
+              assert.equal(focus.inputOutline, 'none', 'A busca não deve ter dois contornos de foco');
+              assert.notEqual(focus.formShadow, 'none', 'O formulário deve manter indicação de foco');
+              assert.equal(focus.formBorder, theme === 'dark' ? 'rgb(211, 227, 214)' : 'rgb(52, 84, 66)');
+              await search.press('Tab');
+              assert.ok(await page.evaluate(() => {
+                const active = document.activeElement;
+                return active && active !== document.body && getComputedStyle(active).outlineStyle !== 'none';
+              }), 'O próximo controle deve manter foco visível pelo teclado');
+              await page.evaluate(()=>document.activeElement.blur());
+            }
             const metrics=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
             await page.screenshot({path:`auditoria/${name}-${width}-${theme}.png`,fullPage:true});
             results.push({name,width,theme,...metrics,pass:metrics.content<=metrics.viewport+1});

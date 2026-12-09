@@ -355,3 +355,12 @@
 
 .order-drawer[data-compact] .order-panel { display: flex; flex-direction: column; overflow: auto; }
 .order-drawer[data-compact] .order-scroll { flex: 1 0 auto; overflow: visible; }
+
+/* Campos do pedido mantêm foco nítido dentro da própria borda. */
+.order-drawer .order-input :is(input, textarea):focus {
+  outline: 2px solid var(--order-accent);
+  outline-offset: -2px;
+}
+.order-drawer .order-input [aria-invalid="true"]:focus {
+  outline-color: var(--order-error);
+}

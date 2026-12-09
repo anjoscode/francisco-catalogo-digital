@@ -37,8 +37,7 @@
 .francisco-home svg { display: block; }
 
 .francisco-home :is(button, summary, a, input, main):focus-visible {
-  outline: 2px solid var(--store-gold);
-  outline-offset: 3px;
+  outline:2px solid var(--store-focus);outline-offset:2px;
 }
 
 .francisco-home .store-header {
@@ -94,7 +93,7 @@
 .francisco-home .store-search {
   grid-area: search;
   align-items: center;
-  border: 1px solid #ffffff2e;
+  border: 1px solid var(--search-border, #ffffff2e);
   border-radius: .55rem;
   background: #fbf8f3;
   color: #173529;
@@ -634,7 +633,7 @@
 #catalog-filters:not(.is-open) { display: none; }
 .francisco-catalog > .francisco-institutional { margin-block: 1.25rem; border-radius: .65rem; }
 .francisco-home[data-theme="dark"] { color-scheme: dark; }
-.francisco-home[data-theme="dark"] .store-search { background: #193328; border-color: #647766; }
+.francisco-home[data-theme="dark"] .store-search { background: #193328; --search-border: #647766; }
 .francisco-home[data-theme="dark"] .store-search :is(input, button, svg) { color: #fcf1df !important; }
 .francisco-home[data-theme="dark"] .catalog-masthead { background: #1b392c; }
 .francisco-home[data-theme="dark"] .francisco-hero { background: #10291e; }
@@ -670,7 +669,7 @@
 .francisco-home .store-favorite-toggle svg { width: 22px; height: 22px; }
 .francisco-home .store-favorite-toggle[aria-pressed="true"] { color: var(--store-gold); }
 .francisco-home .store-favorite-toggle[aria-pressed="true"] svg { fill: currentColor; }
-.francisco-home .store-favorite-toggle:focus-visible { outline: 2px solid var(--store-gold); outline-offset: 3px; }
+.francisco-home .store-favorite-toggle:focus-visible { outline:2px solid var(--store-focus);outline-offset:2px; }
 
 /* Navegação editorial: categorias agrupadas, com suporte a teclado e toque. */
 .francisco-home .store-header-inner { position: relative; }
@@ -751,8 +750,7 @@
 }
 .francisco-home .store-card-actions .store-primary:focus-visible,
 .francisco-home .store-card-photo:focus-visible {
-  outline:2px solid var(--store-gold);
-  outline-offset:2px;
+  outline:2px solid var(--store-focus);outline-offset:2px;
 }
 .francisco-home .store-card-content {padding:clamp(.7rem,1.5vw,1rem);gap:.4rem;}
 .francisco-home .store-card-meta {line-height:1.35;overflow-wrap:break-word;}
@@ -761,7 +759,7 @@
 .francisco-home .store-card h3 {font-weight:600;}
 .francisco-home .francisco-editorial {padding-block:clamp(1.5rem,4vw,3rem);}
 .francisco-home .francisco-editorial-tile {border-radius:.4rem;}
-.francisco-home .francisco-editorial-tile:focus-visible,.francisco-home .francisco-shelf-controls button:focus-visible {outline:2px solid var(--store-gold);outline-offset:3px;}
+.francisco-home .francisco-editorial-tile:focus-visible,.francisco-home .francisco-shelf-controls button:focus-visible {outline:2px solid var(--store-focus);outline-offset:2px;}
 /* Microinterações: não ocultam conteúdo, não alteram layout e respeitam movimento reduzido. */
 @media (prefers-reduced-motion: no-preference) {
   .francisco-home :is(.store-card-actions .store-primary, .store-favorite-toggle, .francisco-hero-actions button, .store-header-actions button) {
@@ -841,11 +839,11 @@
 .francisco-home .review-rating {display:flex;flex-wrap:wrap;gap:.25rem;}
 .francisco-home .review-rating label {display:grid;place-items:center;min-width:44px;min-height:44px;position:relative;cursor:pointer;border-radius:.3rem;color:var(--store-gold);font-size:1.8rem;}
 .francisco-home .review-rating input {position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
-.francisco-home .review-rating label:focus-within {outline:2px solid var(--store-gold);outline-offset:2px;}
+.francisco-home .review-rating label:focus-within {outline:2px solid var(--store-focus);outline-offset:2px;}
 .francisco-home .review-form textarea {width:100%;border:1px solid var(--store-line);background:var(--store-paper);color:var(--store-ink);border-radius:.4rem;padding:.75rem;font:inherit;resize:vertical;}
 .francisco-home .review-submit {justify-self:start;min-height:44px;padding:.65rem 1rem;background:#345442;color:#faf8f3;border-radius:.4rem;font-weight:600;}
 .francisco-home .review-submit:disabled {opacity:.55;cursor:not-allowed;}
-.francisco-home .product-reviews button:focus-visible,.francisco-home .review-form textarea:focus-visible {outline:2px solid var(--store-gold);outline-offset:3px;}
+.francisco-home .product-reviews button:focus-visible,.francisco-home .review-form textarea:focus-visible {outline:2px solid var(--store-focus);outline-offset:2px;}
 
 /* Campanhas editoriais: fotografias do catálogo, cenários construídos em CSS. */
 .francisco-home .francisco-campaign {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch;isolation:isolate;overflow:hidden;margin-block:clamp(1.8rem,4vw,3.6rem);min-height:340px;border-radius:.3rem;}
@@ -891,7 +889,7 @@
 .francisco-home[data-theme=dark] .catalog-masthead {background:linear-gradient(90deg,#20352a 48%,#20352a90 75%,#20352a35),#20352a url('/images/francisco-botanical-hero.webp') right 20% / auto 190% no-repeat;}
 .francisco-home[data-theme=dark] .store-card-photo {background:var(--store-photo);}
 .francisco-home[data-theme=dark] .store-card-photo img {mix-blend-mode:normal;}
-.francisco-home[data-theme=dark] .store-search {background:#20352a;border-color:var(--store-line);}
+.francisco-home[data-theme=dark] .store-search {background:#20352a;--search-border:var(--store-line);}
 .francisco-home[data-theme=dark] .store-search input::placeholder {color:var(--store-muted)!important;}
 @media(max-width:640px){.francisco-home .francisco-mega-panel {left:50%;right:auto;transform:translateX(-50%);animation:none;}}
 
@@ -1192,7 +1190,7 @@
 .francisco-home .francisco-legal-top {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--store-line);padding-bottom:1rem;}
 .francisco-home .francisco-legal nav {display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1rem;}
 .francisco-home .francisco-legal a {color:inherit;text-decoration:underline;text-underline-offset:.2em;}
-.francisco-home .francisco-legal a:focus-visible,.francisco-home .francisco-privacy-footer a:focus-visible {outline:2px solid var(--store-gold);outline-offset:3px;}
+.francisco-home .francisco-legal a:focus-visible,.francisco-home .francisco-privacy-footer a:focus-visible {outline:2px solid var(--store-focus);outline-offset:2px;}
 .francisco-home .francisco-legal h1 {font:400 clamp(2rem,5vw,3.5rem)/1.15 var(--francisco-title);margin-block:1.4rem 1rem;}
 .francisco-home .francisco-legal h2 {font:400 1.4rem/1.3 var(--francisco-title);margin-block:1.8rem .6rem;}
 .francisco-home .francisco-legal p,.francisco-home .francisco-legal li {font-size:.95rem;line-height:1.75;margin-block:.6rem;}
@@ -1201,5 +1199,32 @@
 .francisco-home .francisco-legal .legal-action {display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--store-line);padding:.6rem 1rem;border-radius:.3rem;background:var(--store-surface);color:var(--store-ink);font:inherit;}
 .francisco-home .order-privacy-notice {font-size:.8rem;line-height:1.55;}
 
-.francisco-home .academic-notice,.storefront-preview .academic-notice {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem .8rem;padding:.55rem 1rem;text-align:center;background:#17382c;color:#faf8f3;font-size:.78rem;line-height:1.5;}
-.francisco-home .academic-notice strong,.storefront-preview .academic-notice strong {color:#e6c17a;font-weight:700;}
+/* Foco integrado à forma original: contraste nos dois temas, sem anéis dourados
+   sobre campos internos nem alterações de tamanho ao receber foco. */
+.francisco-home { --store-focus: #345442; }
+.francisco-home[data-theme="dark"] { --store-focus: #d3e3d6; }
+.francisco-home .store-header { --store-focus: #faf8f3; }
+.francisco-home .store-header .francisco-mega-panel { --store-focus: var(--store-ink); }
+.francisco-home .store-header .store-search { --store-focus: #345442; }
+.francisco-home[data-theme="dark"] .store-header .store-search { --store-focus: #d3e3d6; }
+.francisco-home .store-header form.store-search:focus-within {
+  --search-border: var(--store-focus);
+  border-color: var(--store-focus) !important;
+  box-shadow: inset 0 0 0 1px var(--store-focus);
+}
+.francisco-home .store-header .store-search input:focus {
+  outline: none;
+}
+.francisco-home .store-header .store-search button:focus-visible {
+  outline: 2px solid var(--store-focus);
+  outline-offset: -3px;
+}
+.francisco-home .review-form textarea:focus-visible {
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .storefront .store-header .store-search:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
