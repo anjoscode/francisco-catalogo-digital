@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/francisco-banner.svg" alt="FRANCISCO — Produtos &amp; Bem-Estar" width="100%">
+<img src="docs/assets/francisco-banner.svg" alt="Catálogo Digital do Francisco — Revendedor da Atlântica Natural" width="100%">
 
-# FRANCISCO — Catálogo Digital
+# Catálogo Digital do Francisco
 
 **Projeto acadêmico full-stack | Desenvolvimento de Sistemas**
 
@@ -24,7 +24,7 @@
 
 ## Sobre o projeto
 
-O **FRANCISCO — Catálogo Digital** é uma aplicação web full-stack desenvolvida para Francisco, revendedor de produtos da Atlântica Natural, com o objetivo de modernizar a divulgação de seus produtos, facilitar o atendimento aos clientes e organizar os pedidos.
+O **Catálogo Digital do Francisco** é uma aplicação web full-stack desenvolvida para Francisco, revendedor de produtos da Atlântica Natural, com o objetivo de modernizar a divulgação de seus produtos, facilitar o atendimento aos clientes e organizar os pedidos.
 
 A plataforma oferece um catálogo digital de perfumes, cuidados pessoais e produtos de bem-estar, com ferramentas de pesquisa, filtros, carrinho de compras, integração com o WhatsApp e painel administrativo.
 
@@ -34,11 +34,11 @@ Desenvolvido como projeto acadêmico individual do curso técnico em Desenvolvim
 
 - Catálogo com busca, filtros, categorias, favoritos e detalhes dos produtos.
 - Consultoria de fragrâncias, vitrines editoriais e interface responsiva com temas claro e escuro.
-- Carrinho com quantidades, subtotal, retirada na portaria ou entrega com endereço e consulta opcional ao ViaCEP.
+- Carrinho com quantidades, subtotal, retirada na portaria ou entrega com endereço informado pelo cliente.
 - Registro de pedidos pela API e recuperação após falha de conexão; envio da mensagem confirmado pelo cliente no WhatsApp.
 - Painel administrativo protegido para gerenciar produtos, categorias, pedidos, configurações e avaliações.
 
-O checkout não exige cadastro. A entrega tem disponibilidade, valor e prazo combinados pelo WhatsApp; o ViaCEP consulta endereços, mas não calcula frete nem contrata entregadores.
+O checkout não exige cadastro. A disponibilidade, o valor e o prazo da entrega são combinados pelo WhatsApp.
 
 **Demonstração:** [Catálogo online](https://francisco-catalogo-digital.vercel.app/) · [Painel administrativo (autenticação necessária)](https://francisco-catalogo-digital.vercel.app/admin) · [Status da API](https://francisco-catalogo-digital-q4g7.vercel.app/api/status).
 
@@ -50,7 +50,7 @@ O checkout não exige cadastro. A entrega tem disponibilidade, valor e prazo com
 | Backend | Node.js, Express e API REST |
 | Banco de dados | MySQL e TiDB Cloud (compatível com MySQL) |
 | Autenticação | JWT e bcryptjs |
-| Integrações | ViaCEP e links do WhatsApp |
+| Integração | WhatsApp |
 | Hospedagem | Vercel (frontend e API em projetos separados) |
 | Qualidade e versionamento | Git, GitHub Actions, Oxlint, Playwright, axe-core e Lighthouse |
 
@@ -62,7 +62,6 @@ flowchart LR
     A[Administrador] --> F
     F <-->|HTTP / JSON| B[API Express]
     B <-->|SQL| D[(MySQL / TiDB)]
-    F --> V[ViaCEP]
     F --> W[WhatsApp]
 ```
 
@@ -145,10 +144,10 @@ O GitHub Actions executa validações de código, dependências, responsividade,
 Ensino Médio integrado ao Técnico em Desenvolvimento de Sistemas — 3º ano A  
 E. E. Prefeito Antônio Prátici · Projeto individual · 2026
 
-As marcas e fotografias comerciais pertencem aos respectivos titulares. O FRANCISCO é um projeto independente de catálogo para revenda.
+As marcas e fotografias comerciais pertencem aos respectivos titulares. O Catálogo Digital do Francisco é um projeto independente desenvolvido para o revendedor.
 
 <div align="center">
 
-**FRANCISCO — Tecnologia aplicada a uma necessidade real.**
+**Catálogo Digital do Francisco · 2026**
 
 </div>
