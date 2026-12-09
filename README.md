@@ -24,9 +24,11 @@
 
 ## Sobre o projeto
 
-O **FRANCISCO** é um catálogo digital desenvolvido para auxiliar uma revenda da Atlântica Natural na divulgação de perfumes, cuidados pessoais e produtos de bem-estar. A aplicação facilita a consulta de produtos, a preparação de pedidos pelo WhatsApp e a administração da loja.
+O **FRANCISCO — Catálogo Digital** é uma aplicação web full-stack desenvolvida para Francisco, revendedor de produtos da Atlântica Natural, com o objetivo de modernizar a divulgação de seus produtos, facilitar o atendimento aos clientes e organizar os pedidos.
 
-O projeto individual aplica conhecimentos de desenvolvimento web, APIs REST, banco de dados, experiência do usuário e controle de versão a uma necessidade real.
+A plataforma oferece um catálogo digital de perfumes, cuidados pessoais e produtos de bem-estar, com ferramentas de pesquisa, filtros, carrinho de compras, integração com o WhatsApp e painel administrativo.
+
+Desenvolvido como projeto acadêmico individual do curso técnico em Desenvolvimento de Sistemas, o sistema aplica conhecimentos de programação e desenvolvimento web para solucionar uma necessidade real.
 
 ### Principais funcionalidades
 
