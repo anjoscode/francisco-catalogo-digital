@@ -24,8 +24,8 @@
 }
 
 .storefront :is(.store-header, .store-hero, .store-catalog) :focus-visible {
-  outline: 2px solid var(--store-gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--store-focus, var(--store-ink));
+  outline-offset: 2px;
 }
 
 .store-sr-only {
@@ -111,6 +111,13 @@
   font-size: 1rem;
 }
 
+.storefront .store-search:focus-within {
+  border-color: var(--store-focus, var(--store-ink));
+  box-shadow: inset 0 0 0 1px var(--store-focus, var(--store-ink));
+}
+.storefront .store-header .store-search input:focus {
+  outline: none;
+}
 .store-search input::-webkit-search-cancel-button { display: none; }
 
 .store-search button {

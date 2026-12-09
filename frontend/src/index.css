@@ -55,11 +55,10 @@ a {
   text-decoration: none;
 }
 
-/* Foco visível com toque de elegância para acessibilidade */
+/* Foco de teclado sem modificar a geometria dos componentes. */
 :focus-visible {
-  outline: 2px solid #C5A059;
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 /* Suporte para acessibilidade com redução de movimento */
