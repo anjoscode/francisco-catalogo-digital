@@ -530,10 +530,11 @@ function OrderDrawer({
                     placeholder="Ex.: horário de preferência ou embrulho para presente"
                     {...errorAttributes('drawer-notes', errors.notes)} onChange={(event) => updateField(setOrderNotes, 'notes', event.target.value)} />
                 </OrderField>
+                <p className="order-privacy-notice">Os dados informados serão utilizados para atender seu pedido. Não informe senhas, documentos, dados de cartão ou informações sensíveis nas observações. Leia a <a href="/privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e os <a href="/termos" target="_blank" rel="noopener noreferrer">Termos de Uso</a> (abrem em nova aba).</p>
                 <details>
                   <summary>Privacidade do pedido</summary>
                   <p>Ao finalizar, a loja registra seu nome, os itens, a modalidade, a forma de pagamento e os dados adicionais informados para atender o pedido. O endereço só é solicitado para entrega. A equipe autorizada consulta o pedido pelo painel.</p>
-                  <p>Se você usar a busca de endereço, o CEP é consultado no ViaCEP. Ao abrir o WhatsApp, os dados do pedido compõem a mensagem. Você pode conferir a mensagem antes de enviá-la ao revendedor.</p>
+                  <p>Se você usar a busca de endereço, o CEP é consultado no ViaCEP. Ao abrir o WhatsApp, os dados do pedido compõem a mensagem. Você pode conferir a mensagem antes de enviá-la ao revendedor. Para solicitações de acesso, correção ou exclusão de dados, consulte <a href="/meus-dados" target="_blank" rel="noopener noreferrer">Meus dados pessoais</a> (nova aba).</p>
                 </details>
               </form>
             </>

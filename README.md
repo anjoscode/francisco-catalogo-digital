@@ -133,6 +133,7 @@ O GitHub Actions executa validações de código, dependências, responsividade,
 
 - [Guia técnico completo](docs/GUIA-TECNICO.md) — instalação avançada, arquitetura, API, banco de dados, segurança, manutenção e publicação.
 - [Validação final](docs/VALIDACAO-FINAL.md) — resultados, critérios de qualidade e verificações pendentes.
+- [Privacidade e LGPD](docs/PRIVACIDADE-LGPD.md) — tratamento de dados e responsabilidades operacionais.
 
 ## Autor
 

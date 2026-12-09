@@ -153,6 +153,11 @@ function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssi
             <span>Atlântica<br />Natural</span>
           </div>
         </div>
+        <nav className="francisco-shell francisco-privacy-footer" aria-label="Privacidade e condições de uso">
+          <a href="/privacidade">Política de Privacidade</a>
+          <a href="/termos">Termos de Uso</a>
+          <a href="/meus-dados">Meus dados pessoais</a>
+        </nav>
       </footer>
     </>
   );
