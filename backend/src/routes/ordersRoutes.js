@@ -6,10 +6,11 @@ const { requireAdmin } = require('../middlewares/authMiddleware');
 const ordersController = require('../controllers/ordersController');
 const { createLimiter } = require('../middlewares/authProtection');
 const limitOrders = createLimiter(20);
+const { requireCommercialOrders } = require('../config/storeFeatures');
 
 // POST /api/orders -> Registra um novo pedido e devolve link do WhatsApp
-router.post('/', limitOrders, ordersController.createOrder);
-router.post('/recover', limitOrders, ordersController.recoverOrder);
+router.post('/', requireCommercialOrders, limitOrders, ordersController.createOrder);
+router.post('/recover', requireCommercialOrders, limitOrders, ordersController.recoverOrder);
 
 // GET /api/orders -> Lista todos os pedidos (para painel admin)
 router.get('/', requireAdmin, ordersController.getAllOrders);

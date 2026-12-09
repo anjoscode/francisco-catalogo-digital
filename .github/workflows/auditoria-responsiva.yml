@@ -34,6 +34,7 @@ jobs:
           node scripts/auditoria-admin.cjs || status=1
           node scripts/auditoria-movimento.cjs || status=1
           node scripts/auditoria-privacidade.cjs || status=1
+          node scripts/auditoria-academica.cjs || status=1
           exit $status
       - uses: actions/upload-artifact@v4
         if: always()

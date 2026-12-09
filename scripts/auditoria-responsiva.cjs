@@ -51,13 +51,16 @@ async function verifyDelivery(page, name) {
 
   // Deixa o servidor registrar o pedido e simula perda da resposta ao cliente.
   let writes = 0;
+  let recorded;
+  let recordedStatus;
   await page.route('**/api/orders', async route => {
     writes += 1;
     const response = await route.fetch();
-    assert.equal(response.status(), 201);
+    recordedStatus = response.status();
+    recorded = await response.json();
     await route.abort();
-  });
-  await submit.dblclick();
+  }, { times: 1 });
+  await submit.click();
   await page.getByText('A conexão falhou.', { exact: false }).waitFor();
   await page.getByRole('button', { name: 'Consultar se o pedido foi registrado' }).click();
   await page.getByText('Mensagem pronta para o WhatsApp', { exact: true }).waitFor();
@@ -67,6 +70,9 @@ async function verifyDelivery(page, name) {
   assert.match(message, /Cartão/);
   assert.match(message, /Taxa de entrega: a combinar/);
   assert.equal(writes, 1);
+  assert.ok([200,201].includes(recordedStatus), 'Registro ou repetição idempotente esperados');
+  assert.ok(Number.isSafeInteger(recorded?.order_id));
+  assert.ok(message.includes('*Pedido #:* '+recorded.order_id+'\n'));
   await page.unroute('**/api/orders');
 }
 

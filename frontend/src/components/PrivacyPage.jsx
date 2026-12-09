@@ -7,10 +7,10 @@ const pages = {
   '/meus-dados': 'Meus dados pessoais',
 };
 
-function PrivacyPage({ route, whatsappNumber, theme, onToggleTheme }) {
+function PrivacyPage({ route, whatsappNumber, theme, onToggleTheme, academicMode }) {
   const title = pages[route];
   const contact = buildWhatsappLink(whatsappNumber, 'Olá, Francisco! Gostaria de atendimento sobre meus dados pessoais.');
-  const support = buildWhatsappLink(whatsappNumber, 'Olá, Francisco! Gostaria de atendimento sobre o catálogo.');
+  const support = !academicMode && buildWhatsappLink(whatsappNumber, 'Olá, Francisco! Gostaria de atendimento sobre o catálogo.');
   useEffect(() => {
     const previous = document.title;
     document.title = title + ' | Catálogo Digital do Francisco';
@@ -25,6 +25,7 @@ function PrivacyPage({ route, whatsappNumber, theme, onToggleTheme }) {
       {Object.entries(pages).map(([href, label]) => <a key={href} href={href} aria-current={route === href ? 'page' : undefined}>{label}</a>)}
     </nav>
     <h1>{title}</h1>
+    {academicMode && <p><strong>Ambiente acadêmico:</strong> a simulação de compra não registra pedidos reais nem solicita dados pessoais. As condições comerciais descritas abaixo se referem à operação futura, sujeita à aprovação do revendedor. O canal de privacidade permanece disponível.</p>}
     {route === '/privacidade' && <>
       <p>Este catálogo é uma ferramenta de atendimento de Francisco, revendedor de produtos da Atlântica Natural. As informações fornecidas para pedidos são tratadas pelo responsável pela revenda, que pode ser contatado pelo canal abaixo.</p>
       <h2>1. Dados e finalidades</h2>
