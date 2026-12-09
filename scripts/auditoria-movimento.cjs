@@ -3,8 +3,9 @@ const assert = require('node:assert/strict');
 (async () => {
   const browser = await chromium.launch();
   try {
+    for (const viewport of [{width:390,height:844},{width:1366,height:768}]) {
     for (const reducedMotion of ['no-preference', 'reduce']) {
-      const page = await browser.newPage({ viewport: {width:390,height:844}, reducedMotion });
+      const page = await browser.newPage({ viewport, reducedMotion });
       await page.goto('http://127.0.0.1:4173/', {waitUntil:'domcontentloaded'});
       const card = page.locator('.store-card').first();
       await card.waitFor();
@@ -21,12 +22,14 @@ const assert = require('node:assert/strict');
         }).observe(document.body,{childList:true});
       });
       await card.locator('.store-primary').click();
-      await page.locator('.mobile-catalog-nav [data-order-motion-target][aria-label="Pedido (1)"]').waitFor();
+      await page.locator('header [data-order-motion-target][aria-label="Abrir pedido com 1 item"]').waitFor({state:'attached'});
       if (reducedMotion === 'no-preference') await page.waitForFunction(() => window.__cartFlightSeen === true);
       else assert.equal(await page.evaluate(() => window.__cartFlightSeen),false);
       await page.locator('.francisco-cart-flight').waitFor({state:'detached'});
+      await page.locator('.francisco-flight-destination').waitFor({state:'detached'});
       await page.close();
-      console.log('Movimento:', reducedMotion, 'OK');
+      console.log('Movimento:', viewport.width, reducedMotion, 'OK');
+    }
     }
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -42,7 +42,7 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
             onClick={(event) => {
               if (!canOrder) return;
               const image = event.currentTarget.closest('.store-card')?.querySelector('.store-card-photo img');
-              if (onAddToCart(product) === true) flyProductToOrder(image);
+              if (onAddToCart(product) === true) flyProductToOrder(image, event.currentTarget);
             }}
           >
             {editorial && <StorefrontIcon name="cart" />}

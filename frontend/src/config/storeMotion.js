@@ -3,38 +3,59 @@ let activeFlight;
 function visibleRect(element) {
   if (!element || !element.getClientRects().length) return null;
   const r = element.getBoundingClientRect();
-  return r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0 &&
-    r.right <= window.innerWidth && r.bottom <= window.innerHeight ? r : null;
+  const left = Math.max(0, r.left), top = Math.max(0, r.top);
+  const right = Math.min(window.innerWidth, r.right), bottom = Math.min(window.innerHeight, r.bottom);
+  return right > left && bottom > top ? {left, top, width:right-left, height:bottom-top} : null;
 }
-export function flyProductToOrder(image) {
-  if (!image?.complete || !image.naturalWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      typeof Element.prototype.animate !== 'function') return;
-  const source = visibleRect(image);
+export function flyProductToOrder(image, button) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function') return;
+  // Mesmo se a foto não estiver carregada, o clique bem-sucedido tem feedback.
+  button?.animate([{transform:'scale(1)'},{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],
+    {duration:320,easing:'ease-out'});
+  if (!image?.complete || !image.naturalWidth) return;
+  const source = visibleRect(image) || visibleRect(button);
   if (!source) return;
-  const target = [...document.querySelectorAll('.mobile-catalog-nav [data-order-motion-target], header [data-order-motion-target]')].find(el => visibleRect(el));
-  const destination = visibleRect(target);
-  if (!destination) return;
+  const targets = [...document.querySelectorAll('.mobile-catalog-nav [data-order-motion-target], header [data-order-motion-target]')];
+  const target = targets.find(el => visibleRect(el));
+  let temporaryTarget;
   activeFlight?.cancel();
+  // No desktop, o cabeçalho sai da área visível ao rolar. Use um indicador
+  // decorativo temporário, sem criar outro botão nem alterar o carrinho.
+  if (!target) {
+    temporaryTarget = document.createElement('span');
+    temporaryTarget.className = 'francisco-flight-destination';
+    temporaryTarget.setAttribute('aria-hidden', 'true');
+    const icon = targets.find(el=>el.querySelector('svg'))?.querySelector('svg');
+    if (icon) temporaryTarget.append(icon.cloneNode(true));
+    temporaryTarget.append(document.createTextNode('Pedido'));
+    document.body.append(temporaryTarget);
+  }
+  const destination = visibleRect(target || temporaryTarget);
+  if (!destination) { temporaryTarget?.remove(); return; }
   const clone = document.createElement('img');
   clone.className = 'francisco-cart-flight';
   clone.alt = '';
-  clone.setAttribute('aria-hidden', 'true');
+  clone.setAttribute('aria-hidden','true');
   clone.src = image.currentSrc || image.src;
-  const size = Math.min(64, source.width, source.height);
-  const left = source.left + (source.width - size) / 2;
-  const top = source.top + (source.height - size) / 2;
-  Object.assign(clone.style, { left: left + 'px', top: top + 'px', width: size + 'px', height: size + 'px' });
-  const dx = destination.left + destination.width / 2 - left - size / 2;
-  const dy = destination.top + destination.height / 2 - top - size / 2;
+  const size = Math.min(88, Math.max(44, Math.min(source.width,source.height)));
+  const left = Math.max(0, Math.min(window.innerWidth-size, source.left+(source.width-size)/2));
+  const top = Math.max(0, Math.min(window.innerHeight-size, source.top+(source.height-size)/2));
+  Object.assign(clone.style,{left:left+'px',top:top+'px',width:size+'px',height:size+'px'});
+  const dx = destination.left + destination.width/2 - left - size/2;
+  const dy = destination.top + destination.height/2 - top - size/2;
   document.body.append(clone);
   try {
     const motion = clone.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 1 },
-      { transform: 'translate(' + dx * .5 + 'px,' + (dy * .45 - 28) + 'px) scale(.75)', opacity: 1, offset: .52 },
-      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity: 0 }
-    ], { duration: 480, easing: 'cubic-bezier(.2,.65,.3,1)' });
+      {transform:'translate(0,0) scale(1)',opacity:1},
+      {transform:'translate('+dx*.52+'px,'+(dy*.42-32)+'px) scale(.78)',opacity:1,offset:.52},
+      {transform:'translate('+dx+'px,'+dy+'px) scale(.25)',opacity:0}
+    ],{duration:680,easing:'cubic-bezier(.2,.65,.3,1)'});
     activeFlight = motion;
-    const cleanup = () => { clone.remove(); if (activeFlight === motion) activeFlight = undefined; };
-    motion.finished.then(cleanup, cleanup);
-  } catch { clone.remove(); }
+    const cleanup = () => {
+      clone.remove();
+      temporaryTarget?.remove();
+      if(activeFlight===motion) activeFlight=undefined;
+    };
+    motion.finished.then(cleanup,cleanup);
+  } catch {clone.remove();temporaryTarget?.remove();}
 }
