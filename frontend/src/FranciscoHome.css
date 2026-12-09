@@ -1200,6 +1200,3 @@
 .francisco-home .francisco-legal .legal-contact {display:block;background:var(--store-surface);border:1px solid var(--store-line);padding:1.2rem;border-radius:.4rem;margin-block:1.5rem;}
 .francisco-home .francisco-legal .legal-action {display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--store-line);padding:.6rem 1rem;border-radius:.3rem;background:var(--store-surface);color:var(--store-ink);font:inherit;}
 .francisco-home .order-privacy-notice {font-size:.8rem;line-height:1.55;}
-
-.francisco-home .academic-notice,.storefront-preview .academic-notice {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem .8rem;padding:.55rem 1rem;text-align:center;background:#17382c;color:#faf8f3;font-size:.78rem;line-height:1.5;}
-.francisco-home .academic-notice strong,.storefront-preview .academic-notice strong {color:#e6c17a;font-weight:700;}

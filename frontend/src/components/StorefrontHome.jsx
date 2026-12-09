@@ -113,7 +113,7 @@ function InstitutionalBand() {
   );
 }
 
-function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssistant, onOpenAdmin, onCategory, whatsappHref, academicMode }) {
+function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssistant, onOpenAdmin, onCategory, whatsappHref }) {
   return (
     <>
       <footer className="francisco-footer">
@@ -144,7 +144,7 @@ function StorefrontFooter({ categories, storeName, onHome, onExplore, onOpenAssi
               <a className="francisco-contact" href={whatsappHref} target="_blank" rel="noopener noreferrer">
                 <StorefrontIcon name="message" /> WhatsApp do Revendedor
               </a>
-            ) : <p>{academicMode ? 'Atendimento comercial temporariamente indisponível.' : 'WhatsApp do revendedor ainda não configurado.'}</p>}
+            ) : <p>WhatsApp do revendedor ainda não configurado.</p>}
             <button type="button" onClick={onOpenAdmin}>Área administrativa</button>
           </div>
           <div className="francisco-footer-partner">
@@ -237,7 +237,7 @@ function StorefrontHome({
   categories, allProducts, products, selectedFilterKey, onSelectFilterKey, onCategory,
   showFullCatalog, onExplore, onShowHighlights, onHome, catalogSectionRef, isLoading, error,
   onRetry, onResetFilters, onAddToCart, onOpenQuickView, onOpenAssistant, onOpenAdmin,
-  storeName, whatsappHref, academicMode, favoriteIds = [], onToggleFavorite, favoritesOnly = false,
+  storeName, whatsappHref, favoriteIds = [], onToggleFavorite, favoritesOnly = false,
 }) {
   useScrollReveal(catalogSectionRef);
   const [volume, setVolume] = useState('');
@@ -512,7 +512,6 @@ function StorefrontHome({
         onOpenAdmin={onOpenAdmin}
         onCategory={onCategory}
         whatsappHref={whatsappHref}
-        academicMode={academicMode}
       />
     </>
   );
