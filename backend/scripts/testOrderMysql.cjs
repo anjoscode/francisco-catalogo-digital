@@ -46,6 +46,15 @@ async function run() {
       address: { postal_code: '12345678', street: 'Rua Fictícia', number: '10', district: 'Bairro Teste', city: 'Cidade Teste', state: 'SP' },
       payment_method: 'cash', change_for: 'R$ 80', items: [{ product_id: 1, price: 50, quantity: 1 }],
     };
+    // O modo acadêmico deve bloquear escrita e recuperação antes de habilitar
+    // o fluxo comercial exclusivamente nesta instância descartável.
+    process.env.ENABLE_COMMERCIAL_ORDERS = 'false';
+    const features = await (await fetch(origin + '/api/features')).json();
+    assert.equal(features.commercialOrders, false);
+    assert.equal((await post('/api/orders', body)).status, 403);
+    assert.equal((await post('/api/orders/recover', { request_key: body.request_key })).status, 403);
+    assert.equal((await db.query('SELECT COUNT(*) AS total FROM orders'))[0].total, 1);
+    process.env.ENABLE_COMMERCIAL_ORDERS = 'true';
     const first = await Promise.all([post('/api/orders', body), post('/api/orders', body)]);
     assert.deepEqual(first.map(row => row.status).sort(), [200, 201], JSON.stringify(first));
     assert.deepEqual(first[0].body, first[1].body);
