@@ -11,13 +11,13 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
   const canOrder = price != null && String(price).trim() !== '' && Number.isFinite(Number(price)) && Number(price) > 0 && Number(product.is_active ?? 1) === 1;
 
   return (
-    <article className="store-card">
+    <article className="store-card" data-scroll-reveal={editorial ? "card" : undefined}>
       {onToggleFavorite && <button type="button" className="store-favorite-toggle" aria-pressed={isFavorite} aria-label={`${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}: ${name}`} onClick={() => onToggleFavorite(product.id)}><StorefrontIcon name="heart" /></button>}
       <button
         className="store-card-photo"
         type="button"
         aria-label={`Ver detalhes de ${name}`}
-        onClick={() => onOpenQuickView(product)}
+        onClick={(event) => onOpenQuickView(product, event.currentTarget.querySelector("img"))}
       >
         {imageUrl && imageUrl !== failedImage ? (
           <img src={imageUrl} alt="" loading="lazy" decoding="async" onError={() => setFailedImage(imageUrl)} />

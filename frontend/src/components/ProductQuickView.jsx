@@ -3,11 +3,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 import { productPhotos } from '../config/productMedia';
+import { animateProductDetails } from '../config/scrollReveal';
 import { StorefrontIcon } from './StorefrontIcon';
 import ProductReviews from './ProductReviews';
 
 function ProductQuickView({
   product,
+  motionOrigin,
   isOpen,
   onClose,
   onAddToCart,
@@ -34,6 +36,16 @@ function ProductQuickView({
     closeRef.current?.focus({ preventScroll: true });
     return () => previousFocus?.focus({ preventScroll: true });
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !motionOrigin || motionOrigin.id !== product?.id) return;
+    let cancel;
+    const frame = requestAnimationFrame(() => {
+      const image = dialogRef.current?.querySelector('.quickview-img');
+      cancel = animateProductDetails(motionOrigin, image);
+    });
+    return () => { cancelAnimationFrame(frame); cancel?.(); };
+  }, [isOpen, motionOrigin, product?.id]);
 
   const handleDialogKey = (event) => {
     if (event.key === 'Escape') {
