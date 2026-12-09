@@ -6,6 +6,7 @@ require('dotenv').config();
 
 // Módulo de banco de dados
 const db = require('./src/config/database');
+const { commercialOrdersEnabled, customerAccountsEnabled } = require('./src/config/storeFeatures');
 
 // Importação das rotas da aplicação
 const categoriesRoutes = require('./src/routes/categoriesRoutes');
@@ -59,7 +60,7 @@ app.use('/api/orders', ordersRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/reviews', reviewsRoutes);
 
-app.get('/api/features', (req, res) => res.json({ customerAccounts: process.env.ENABLE_CUSTOMER_ACCOUNTS === 'true' }));
+app.get('/api/features', (req, res) => res.json({ customerAccounts: customerAccountsEnabled(), commercialOrders: commercialOrdersEnabled() }));
 
 // Rota de saúde e status do sistema
 app.get('/api/status', (req, res) => {

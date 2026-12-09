@@ -34,7 +34,7 @@ http.createServer(async (req,res)=>{
  const json = (data,status=200)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify(data));};
  if(url.pathname==='/api/products') return json(products);
  if(url.pathname==='/api/categories') return json(categories);
- if(url.pathname==='/api/features') return json({customerAccounts:false});
+ if(url.pathname==='/api/features') return json({customerAccounts:false, commercialOrders:true});
  if(url.pathname==='/api/admin/settings') return json({store_name:'FRANCISCO — Auditoria',whatsapp_number:phone,greeting_message:''});
  if(url.pathname.startsWith('/api/reviews/products/')) return json({total:0,average:0,reviews:[]});
  if(url.pathname==='/api/status') return json({status:'ok',modo_banco:'Fixture de teste'});

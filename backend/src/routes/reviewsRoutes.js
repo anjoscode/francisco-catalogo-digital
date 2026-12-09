@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../config/database');
 const { verifyToken, requireAdmin } = require('../middlewares/authMiddleware');
 const router = express.Router();
+const { customerAccountsEnabled } = require('../config/storeFeatures');
 
 const validId = value => /^\d+$/.test(String(value)) && Number.isSafeInteger(Number(value)) && Number(value) > 0 && Number(value) <= 2147483647;
 const persistent = (req, res, next) => db.isUsingFallback()
@@ -27,7 +28,7 @@ router.get('/products/:id', persistent, safe(async (req, res) => {
 }));
 
 // Uma avaliação por cliente e produto. Qualquer alteração volta para moderação.
-router.put('/products/:id', (req, res, next) => process.env.ENABLE_CUSTOMER_ACCOUNTS === 'true' ? next() : res.status(403).json({ erro: 'Envio de avaliações temporariamente desativado.' }), verifyToken, persistent, safe(async (req, res) => {
+router.put('/products/:id', (req, res, next) => customerAccountsEnabled() ? next() : res.status(403).json({ erro: 'Envio de avaliações temporariamente desativado.' }), verifyToken, persistent, safe(async (req, res) => {
   if (req.user.role !== 'client' || !validId(req.user.id)) return res.status(403).json({ erro: 'Apenas clientes podem avaliar.' });
   const { rating, comment = '' } = req.body || {};
   if (!validId(req.params.id) || !Number.isInteger(rating) || rating < 1 || rating > 5 || typeof comment !== 'string' || comment.length > 500) {

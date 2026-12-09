@@ -84,7 +84,7 @@ function OrderField({ id, label, icon, error, optional, children }) {
 
 function OrderDrawer({
   isOpen, onClose, onExplore, cartItems, onUpdateQuantity, onRemoveItem, onClearCart,
-  storeSettings, currentUser = null, onShowToast, catalogProducts = [],
+  storeSettings, currentUser = null, onShowToast, catalogProducts = [], academicMode = true,
 }) {
   const [draftName, setCustomerName] = useState(null);
   const customerName = draftName ?? currentUser?.name ?? '';
@@ -304,7 +304,13 @@ function OrderDrawer({
 
   const handleCheckout = (event) => {
     event.preventDefault();
-    if (!cartItems.length || submitting.current || !whatsappNumber) return;
+    if (!cartItems.length || submitting.current) return;
+    if (academicMode) {
+      setPreparedMessage({ demo: true, method, payment: paymentMethod, total: formatPrice(total), items: cartItems.reduce((count,item)=>count+item.quantity,0) });
+      onClearCart();
+      return;
+    }
+    if (!whatsappNumber) return;
     setSubmitError('');
     if (!validateForm()) return;
 
@@ -328,15 +334,15 @@ function OrderDrawer({
     });
   };
 
-  const recover = () => void performRequest('/orders/recover', { request_key: requestKey });
+  const recover = () => { if (!academicMode) void performRequest('/orders/recover', { request_key: requestKey }); };
 
   const selectedCount = pricedItems.reduce((count, item) => count + item.quantity, 0);
-  const messageReady = preparedMessage;
+  const messageReady = preparedMessage && (preparedMessage.demo || !academicMode);
   const totalLabel = formatPrice(total);
   const explore = () => {
     setPreparedMessage(null);
     if (messageReady) {
-      storeRequest(null);
+      if (!academicMode) storeRequest(null);
       postalLookup.current?.abort();
       postalLookup.current = null;
       setLookingUpPostal(false);
@@ -398,7 +404,11 @@ function OrderDrawer({
           {messageReady ? (
             <div className="order-empty">
               <div className="order-illustration"><StorefrontIcon name="message" /><StorefrontMark /></div>
-              {preparedMessage.whatsappUrl ? <>
+              {preparedMessage.demo ? <>
+                <h3 aria-live="polite">Simulação concluída</h3>
+                <p>Nenhum pedido foi registrado ou enviado ao WhatsApp. Esta é uma demonstração educacional.</p>
+                <dl><div><dt>Itens</dt><dd>{preparedMessage.items}</dd></div><div><dt>Recebimento</dt><dd>{preparedMessage.method === 'delivery' ? 'Entrega em domicílio' : 'Retirada no local'}</dd></div><div><dt>Pagamento simulado</dt><dd>{{pix:'PIX',card:'Cartão',cash:'Dinheiro'}[preparedMessage.payment]}</dd></div><div><dt>Total dos produtos</dt><dd>{preparedMessage.total}</dd></div></dl>
+              </> : preparedMessage.whatsappUrl ? <>
                 <h3 aria-live="polite">Mensagem pronta para o WhatsApp</h3>
                 <p>Pedido #{preparedMessage.id} registrado. Abra o WhatsApp do Revendedor, confira os dados e envie a mensagem para {preparedMessage.method === 'delivery' ? 'combinar a entrega' : 'confirmar o horário de retirada'}.</p>
                 <a className="order-primary" href={preparedMessage.whatsappUrl}><StorefrontIcon name="message" /> Abrir WhatsApp do Revendedor</a>
@@ -415,8 +425,8 @@ function OrderDrawer({
             <div className="order-empty">
               <div className="order-illustration"><StorefrontIcon name="bag" /><StorefrontMark /></div>
               <h3>Seu pedido está vazio</h3>
-              <p>Adicione perfumes e produtos de bem-estar ao seu pedido e finalize pelo WhatsApp.</p>
-              {requestKey && <button type="button" className="order-text-button" disabled={isSubmitting} onClick={recover}>Consultar pedido anterior</button>}
+              <p>{academicMode ? 'Adicione produtos para experimentar o fluxo de pedido.' : 'Adicione perfumes e produtos de bem-estar ao seu pedido e finalize pelo WhatsApp.'}</p>
+              {!academicMode && requestKey && <button type="button" className="order-text-button" disabled={isSubmitting} onClick={recover}>Consultar pedido anterior</button>}
               {submitError && <p className="order-error" role="alert">{submitError}</p>}
               <button className="order-primary" type="button" onClick={explore}>
                 <StorefrontIcon name="bag" /> Explorar catálogo <span aria-hidden="true">→</span>
@@ -460,18 +470,18 @@ function OrderDrawer({
                   <div><dt>Taxa de entrega</dt><dd>{delivery ? 'A combinar' : 'Sem cobrança'}</dd></div>
                   <div><dt>{delivery ? 'Total dos produtos' : 'Total do pedido'}</dt><dd>{totalLabel}</dd></div>
                 </dl>
-                {delivery && <p>O valor final será confirmado pelo revendedor.</p>}
+                {delivery && <p>{academicMode ? 'Frete apenas ilustrativo; nenhum valor será cobrado.' : 'O valor final será confirmado pelo revendedor.'}</p>}
               </section>
 
               <form id="order-delivery-form" className="order-form" onSubmit={handleCheckout} noValidate>
                 <div className="order-form-heading">
                   <h3 className="order-section-title"><StorefrontIcon name="pin" /> Dados do pedido</h3>
-                  <p>Campos obrigatórios marcados com *</p>
+                  <p>{academicMode ? 'Simule o recebimento e o pagamento, sem informar dados pessoais.' : 'Campos obrigatórios marcados com *'}</p>
                 </div>
-                <OrderField id="drawer-name" label="Seu nome" icon="user" error={errors.name}>
+                {academicMode ? <p className="order-privacy-notice">Cliente de demonstração · Nenhuma compra real.</p> : <OrderField id="drawer-name" label="Seu nome" icon="user" error={errors.name}>
                   <input id="drawer-name" name="name" autoComplete="name" maxLength={100} required value={customerName} placeholder="Nome e sobrenome"
                     {...errorAttributes('drawer-name', errors.name)} onChange={(event) => updateField(setCustomerName, 'name', event.target.value)} />
-                </OrderField>
+                </OrderField>}
                 <fieldset className="order-payments">
                   <legend><StorefrontIcon name="pin" /> Forma de recebimento</legend>
                   {fulfillmentOptions.map(({ value, icon, title }) => (
@@ -483,7 +493,7 @@ function OrderDrawer({
                     </label>
                   ))}
                 </fieldset>
-                {delivery ? (
+                {academicMode ? <section className="order-summary" aria-label="Recebimento simulado"><p>{delivery ? 'Endereço fictício de demonstração. Nenhum CEP ou endereço pessoal é necessário.' : 'Retirada na portaria — demonstração, sem agendamento real.'}</p></section> : delivery ? (
                   <section className="order-delivery" aria-label="Endereço de entrega">
                     <p>{DELIVERY_NOTICE}</p>
                     {addressFields.map(({ name, label, autoComplete, maxLength, optional }) => (
@@ -513,19 +523,19 @@ function OrderDrawer({
                       <input type="radio" id={`drawer-${value}`} name="paymentMethod" value={value} required
                         checked={paymentMethod === value} disabled={isSubmitting} onChange={() => updateField(setPaymentMethod, 'payment', value)} />
                       <StorefrontIcon name={icon} />
-                      <span><strong>{delivery ? { pix: 'PIX', card: 'Cartão', cash: 'Dinheiro' }[value] : title}</strong><small>{delivery ? 'Confirme com o revendedor pelo WhatsApp' : description}</small></span>
+                      <span><strong>{delivery ? { pix: 'PIX', card: 'Cartão', cash: 'Dinheiro' }[value] : title}</strong><small>{academicMode ? 'Forma de pagamento simulada' : delivery ? 'Confirme com o revendedor pelo WhatsApp' : description}</small></span>
                     </label>
                   ))}
                   {errors.payment && <p className="order-error" id="order-payment-error">{errors.payment}</p>}
                 </fieldset>
-                {paymentMethod === 'cash' && (
+                {!academicMode && paymentMethod === 'cash' && (
                   <OrderField id="drawer-change" label="Precisa de troco para quanto?" icon="cash" error={errors.change}>
                     <input id="drawer-change" name="change" maxLength={30} required value={changeFor}
                       placeholder="Ex.: R$ 100,00 ou Não preciso de troco" {...errorAttributes('drawer-change', errors.change)}
                       onChange={(event) => updateField(setChangeFor, 'change', event.target.value)} />
                   </OrderField>
                 )}
-                <OrderField id="drawer-notes" label="Observações do pedido" icon="message" error={errors.notes} optional>
+                {!academicMode && <><OrderField id="drawer-notes" label="Observações do pedido" icon="message" error={errors.notes} optional>
                   <textarea id="drawer-notes" name="notes" maxLength={1000} rows={2} value={orderNotes}
                     placeholder="Ex.: horário de preferência ou embrulho para presente"
                     {...errorAttributes('drawer-notes', errors.notes)} onChange={(event) => updateField(setOrderNotes, 'notes', event.target.value)} />
@@ -535,7 +545,8 @@ function OrderDrawer({
                   <summary>Privacidade do pedido</summary>
                   <p>Ao finalizar, a loja registra seu nome, os itens, a modalidade, a forma de pagamento e os dados adicionais informados para atender o pedido. O endereço só é solicitado para entrega. A equipe autorizada consulta o pedido pelo painel.</p>
                   <p>Se você usar a busca de endereço, o CEP é consultado no ViaCEP. Ao abrir o WhatsApp, os dados do pedido compõem a mensagem. Você pode conferir a mensagem antes de enviá-la ao revendedor. Para solicitações de acesso, correção ou exclusão de dados, consulte <a href="/meus-dados" target="_blank" rel="noopener noreferrer">Meus dados pessoais</a> (nova aba).</p>
-                </details>
+                </details></>}
+                {academicMode && <p className="order-privacy-notice">A simulação não envia dados nem gera pedidos reais. <a href="/privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> (nova aba).</p>}
               </form>
             </>
           )}
@@ -543,15 +554,15 @@ function OrderDrawer({
 
         {selectedCount > 0 && !messageReady && (
           <footer className="order-footer">
-            {!whatsappNumber && <p className="order-error">O WhatsApp do Revendedor ainda não está configurado.</p>}
+            {!academicMode && !whatsappNumber && <p className="order-error">O WhatsApp do Revendedor ainda não está configurado.</p>}
             {submitError && <p className="order-error" role="alert">{submitError}</p>}
-            {requestKey && <button className="order-text-button" type="button" disabled={isSubmitting} onClick={recover}>Consultar se o pedido foi registrado</button>}
+            {!academicMode && requestKey && <button className="order-text-button" type="button" disabled={isSubmitting} onClick={recover}>Consultar se o pedido foi registrado</button>}
             {isSubmitting && <p className="order-sr-only" role="status">Preparando o pedido.</p>}
             <div className="order-footer-row">
               <div className="order-total"><span>{delivery ? 'Total dos produtos' : 'Total do pedido'}</span><strong>{totalLabel}</strong></div>
-              <button className="order-primary" type="submit" form="order-delivery-form" disabled={isSubmitting || !whatsappNumber}>
+              <button className="order-primary" type="submit" form="order-delivery-form" disabled={isSubmitting || (!academicMode && !whatsappNumber)}>
                 <StorefrontIcon name="message" />
-                <span>{isSubmitting ? 'Preparando pedido…' : 'Finalizar pedido pelo WhatsApp'}</span>
+                <span>{isSubmitting ? 'Preparando pedido…' : academicMode ? 'Concluir simulação' : 'Finalizar pedido pelo WhatsApp'}</span>
               </button>
             </div>
           </footer>
