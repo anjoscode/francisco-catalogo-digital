@@ -8,6 +8,7 @@ const StorefrontPreview = lazy(() => import('./components/StorefrontPreview'));
 const ProductQuickView = lazy(() => import('./components/ProductQuickView'));
 import MobileCatalogNav from './components/MobileCatalogNav';
 const ProductAssistantModal = lazy(() => import('./components/ProductAssistantModal'));
+const PrivacyPage = lazy(() => import('./components/PrivacyPage'));
 const OrderDrawer = lazy(() => import('./components/OrderDrawer'));
 const AuthModal = lazy(() => import('./components/AuthModal'));
 import {
@@ -77,6 +78,8 @@ class ErrorBoundary extends React.Component {
 function readStoreRoute() {
   const { pathname } = window.location;
   if (pathname === '/admin' || pathname === '/admin/') return '/admin';
+  const legal = pathname.replace(/\/$/, '');
+  if (['/privacidade', '/termos', '/meus-dados'].includes(legal)) return legal;
   return pathname === '/previa' ? '/previa' : '/';
 }
 
@@ -525,6 +528,18 @@ function App() {
               theme={theme}
               onToggleTheme={toggleTheme}
             />
+          </Suspense>
+        </div>
+      </ErrorBoundary>
+    );
+  }
+
+  if (['/privacidade', '/termos', '/meus-dados'].includes(currentRoute)) {
+    return (
+      <ErrorBoundary>
+        <div className={`boutique-app storefront francisco-home theme-${theme}`} data-theme={theme}>
+          <Suspense fallback={<p role="status">Carregando informações…</p>}>
+            <PrivacyPage route={currentRoute} whatsappNumber={whatsappNumber} theme={theme} onToggleTheme={toggleTheme} />
           </Suspense>
         </div>
       </ErrorBoundary>

@@ -1183,3 +1183,20 @@
 @media (prefers-reduced-motion:reduce) {
   .francisco-detail-flight {display:none;}
 }
+
+/* Informações legais acessíveis nos dois temas, sem alterar a loja. */
+.francisco-home .francisco-privacy-footer {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:center;border-top:1px solid var(--store-line);padding-block:1rem;margin-top:1rem;}
+.francisco-home .francisco-privacy-footer a,.francisco-home .order-privacy-notice a {color:inherit;text-decoration:underline;text-underline-offset:.2em;}
+.francisco-home .francisco-privacy-footer a {min-height:44px;display:flex;align-items:center;font-size:.85rem;}
+.francisco-home .francisco-legal {min-height:100vh;padding-block:clamp(1.5rem,5vw,4rem);max-width:880px;margin-inline:auto;color:var(--store-ink);overflow-wrap:anywhere;}
+.francisco-home .francisco-legal-top {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--store-line);padding-bottom:1rem;}
+.francisco-home .francisco-legal nav {display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1rem;}
+.francisco-home .francisco-legal a {color:inherit;text-decoration:underline;text-underline-offset:.2em;}
+.francisco-home .francisco-legal a:focus-visible,.francisco-home .francisco-privacy-footer a:focus-visible {outline:2px solid var(--store-gold);outline-offset:3px;}
+.francisco-home .francisco-legal h1 {font:400 clamp(2rem,5vw,3.5rem)/1.15 var(--francisco-title);margin-block:1.4rem 1rem;}
+.francisco-home .francisco-legal h2 {font:400 1.4rem/1.3 var(--francisco-title);margin-block:1.8rem .6rem;}
+.francisco-home .francisco-legal p,.francisco-home .francisco-legal li {font-size:.95rem;line-height:1.75;margin-block:.6rem;}
+.francisco-home .francisco-legal ul {padding-inline-start:1.5rem;list-style:disc;}
+.francisco-home .francisco-legal .legal-contact {display:block;background:var(--store-surface);border:1px solid var(--store-line);padding:1.2rem;border-radius:.4rem;margin-block:1.5rem;}
+.francisco-home .francisco-legal .legal-action {display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--store-line);padding:.6rem 1rem;border-radius:.3rem;background:var(--store-surface);color:var(--store-ink);font:inherit;}
+.francisco-home .order-privacy-notice {font-size:.8rem;line-height:1.55;}
