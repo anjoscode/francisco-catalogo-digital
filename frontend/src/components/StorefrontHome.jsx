@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import CategoryFilter from './CategoryFilter';
+import { useScrollReveal } from '../config/scrollReveal';
 import HeroSection from './HeroSection';
 import ProductCard from './ProductCard';
 import { productMainPhoto } from '../config/productMedia';
@@ -101,7 +102,7 @@ function CategoryArtwork({ images, icon }) {
 
 function InstitutionalBand() {
   return (
-      <section className="francisco-institutional" aria-label="Sobre a loja">
+      <section className="francisco-institutional" data-scroll-reveal="editorial" aria-label="Sobre a loja">
         <div className="francisco-shell">
           <div><StorefrontMark /><h2>Revenda Oficial<br />Atlântica Natural</h2></div>
           <div><StorefrontIcon name="shield" /><p>Produtos da<br />Atlântica Natural</p></div>
@@ -169,7 +170,7 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
   const [limit, setLimit] = useState(PAGE_SIZE);
   return (
     <>
-      <div className={`store-grid${progressively ? ' catalog-grid-motion' : ''}`}>
+      <div className="store-grid">
         {(progressively ? products.slice(0, limit) : products).map((product) => (
           <ProductCard editorial isFavorite={favoriteIds?.includes(String(product.id))} onToggleFavorite={onToggleFavorite} key={product.id} product={product} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
         ))}
@@ -186,31 +187,16 @@ function CatalogGrid({ products, onAddToCart, onOpenQuickView, progressively, fa
 
 function EditorialCampaign({ variant, kicker, title, description, products, action, onExplore }) {
   const [failed, setFailed] = useState([]);
-  const scene = useRef(null);
   const visible = products.filter(product => !failed.includes(String(product.id))).slice(0, 3);
-  const hasProducts = visible.length > 0;
-  useEffect(() => {
-    const element = scene.current;
-    if (!hasProducts || !element || !('IntersectionObserver' in window) ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        element.classList.add('campaign-entered');
-        observer.disconnect();
-      }
-    }, { threshold: .12 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [hasProducts]);
-  if (!hasProducts) return null;
-  return <section ref={scene} className={`francisco-campaign campaign-${variant}`} aria-label={title}>
-    <div className="francisco-campaign-copy">
+  if (!visible.length) return null;
+  return <section className={`francisco-campaign campaign-${variant}`} aria-label={title}>
+    <div className="francisco-campaign-copy" data-scroll-reveal="editorial">
       <p className="francisco-shelf-kicker">{kicker}</p>
       <h2>{title}</h2>
       <p>{description}</p>
       <button type="button" className="francisco-campaign-action" onClick={onExplore}>{action} <span aria-hidden="true">→</span></button>
     </div>
-    <div className="francisco-campaign-scene" aria-hidden="true">
+    <div className="francisco-campaign-scene" data-scroll-reveal="scene" aria-hidden="true">
       {visible.map(product => <div className="francisco-campaign-product" key={product.id}>
         <img src={productMainPhoto(product)} alt="" loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, String(product.id)])} />
       </div>)}
@@ -227,7 +213,7 @@ function ProductShelf({ title, subtitle, products, onExplore, favoriteIds, onTog
   if (!products.length) return null;
   return (
     <section className="francisco-shelf" aria-label={title}>
-      <div className="francisco-shelf-heading">
+      <div className="francisco-shelf-heading" data-scroll-reveal="editorial">
         <div><p className="francisco-shelf-kicker">Descubra nossa seleção</p><h2>{title}</h2><p>{subtitle}</p></div>
         <button className="francisco-text-action" type="button" onClick={onExplore}>Ver coleção →</button>
       </div>
@@ -248,6 +234,7 @@ function StorefrontHome({
   onRetry, onResetFilters, onAddToCart, onOpenQuickView, onOpenAssistant, onOpenAdmin,
   storeName, whatsappHref, favoriteIds = [], onToggleFavorite, favoritesOnly = false,
 }) {
+  useScrollReveal(catalogSectionRef);
   const [volume, setVolume] = useState('');
   const [family, setFamily] = useState('');
   const [aroma, setAroma] = useState('');
@@ -370,6 +357,7 @@ function StorefrontHome({
               return (
                 <button
                   key={category.id}
+                  data-scroll-reveal="card"
                   type="button"
                   aria-pressed={selectedFilterKey === `cat-${category.id}`}
                   onClick={() => onCategory(category.id)}
@@ -482,13 +470,13 @@ function StorefrontHome({
         {showingHighlights && !isLoading && !error && (
           <>
             <section className="francisco-editorial" aria-label="Universo das fragrâncias">
-              <div className="francisco-shelf-heading"><div><p className="francisco-shelf-kicker">Perfumaria</p><h2>Universo das fragrâncias</h2><p>Descubra a fragrância que combina com você.</p></div></div>
+              <div className="francisco-shelf-heading" data-scroll-reveal="editorial"><div><p className="francisco-shelf-kicker">Perfumaria</p><h2>Universo das fragrâncias</h2><p>Descubra a fragrância que combina com você.</p></div></div>
               <div className="francisco-editorial-grid">
                 {sortedCategories.filter(category => category.slug?.startsWith('perfumes-')).map(category => {
                   const candidates = categoryProducts(category.id).filter(item => Number(item.is_active ?? 1) === 1 && productMainPhoto(item));
                   const photos = firstDistinctPhotos([...candidates.filter(item => perfumeVolume(item) === '100'), ...candidates]);
                   const feminine = category.slug === 'perfumes-femininos';
-                  return <button type="button" className={`francisco-editorial-tile ${feminine ? 'collection-feminine' : 'collection-masculine'}`} key={category.id} onClick={() => openEditorialCategory(category.id)}>
+                  return <button type="button" data-scroll-reveal="tile" className={`francisco-editorial-tile ${feminine ? 'collection-feminine' : 'collection-masculine'}`} key={category.id} onClick={() => openEditorialCategory(category.id)}>
                     <span className="collection-copy"><em>Linha Bortoletto</em><strong>{categoryDetails(category).label}</strong><small>Explorar coleção →</small></span>
                     <CategoryArtwork images={photos} icon="perfume" />
                   </button>;
@@ -503,7 +491,7 @@ function StorefrontHome({
             <ProductShelf title="Bem-estar e cuidados pessoais" subtitle="Produtos para diferentes momentos do seu dia."
               products={shelfSelection(false)} onExplore={openEditorialCatalog}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
-            <section className="francisco-discovery">
+            <section className="francisco-discovery" data-scroll-reveal="editorial">
               <div><p className="francisco-shelf-kicker">Atendimento personalizado</p><h2>Encontre sua próxima fragrância</h2><p>Explore o catálogo de acordo com suas preferências e descubra produtos que combinam com você.</p></div>
               <button type="button" className="store-primary" onClick={onOpenAssistant}>Abrir assistente de produtos</button>
             </section>

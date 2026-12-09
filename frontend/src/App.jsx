@@ -258,6 +258,14 @@ function App() {
   );
 
   const catalogSectionRef = useRef(null);
+  const productMotionOrigin = useRef(null);
+  const openProductDetails = (product, image) => {
+    const rect = image?.complete && image.naturalWidth && image.getBoundingClientRect();
+    productMotionOrigin.current = rect && rect.width && rect.height && rect.bottom > 0 && rect.top < window.innerHeight
+      ? { id: product.id, src: image.currentSrc || image.src, left: rect.left, top: rect.top, width: rect.width, height: rect.height, time: performance.now() }
+      : null;
+    setQuickViewProduct(product);
+  };
 
   /* ── Requisições à API ────────────────────────────────────────────────── */
   const loadCategories = useCallback(async () => {
@@ -585,7 +593,7 @@ function App() {
             isLoading={isLoading}
             error={error}
             onAddToCart={handleAddToCart}
-            onOpenQuickView={setQuickViewProduct}
+            onOpenQuickView={openProductDetails}
           /></Suspense>
         ) : (
           <StorefrontHome
@@ -608,7 +616,7 @@ function App() {
             onRetry={retryCatalog}
             onResetFilters={resetCatalogFilters}
             onAddToCart={handleAddToCart}
-            onOpenQuickView={setQuickViewProduct}
+            onOpenQuickView={openProductDetails}
             onOpenAssistant={() => setIsAssistantOpen(true)}
             onOpenAdmin={() => navigateTo('/admin')}
             storeName={storeSettings.store_name}
@@ -646,6 +654,7 @@ function App() {
         {quickViewProduct && <Suspense fallback={<p role="status" className="store-loading-message">Carregando detalhes…</p>}><ProductQuickView
           key={quickViewProduct?.id || 'none'}
           product={quickViewProduct}
+          motionOrigin={productMotionOrigin.current}
           remainingQuantity={Math.max(0, 100 - totalCartCount)}
           apiBase={API_BASE_URL}
           token={authToken}
@@ -664,7 +673,7 @@ function App() {
           onClose={() => setIsAssistantOpen(false)}
           products={allProducts}
           onAddToCart={handleAddToCart}
-          onSelectProductDetails={(prod) => setQuickViewProduct(prod)}
+          onSelectProductDetails={openProductDetails}
           onExploreCatalog={isPreview ? scrollToCatalog : openCatalog}
         /></Suspense>}
 

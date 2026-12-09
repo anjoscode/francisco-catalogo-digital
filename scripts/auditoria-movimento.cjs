@@ -9,6 +9,15 @@ const assert = require('node:assert/strict');
       await page.goto('http://127.0.0.1:4173/', {waitUntil:'domcontentloaded'});
       const card = page.locator('.store-card').first();
       await card.waitFor();
+      const discovery = page.locator('.francisco-discovery');
+      await discovery.waitFor({state:'attached'});
+      assert.equal(await discovery.getAttribute('data-reveal-state'),null);
+      await discovery.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      if (reducedMotion === 'no-preference') {
+        await page.waitForFunction(()=>document.querySelector('.francisco-discovery')?.dataset.revealState==='entered');
+      } else {
+        assert.equal(await discovery.getAttribute('data-reveal-state'),null);
+      }
       await card.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => {
         const img = document.querySelector('.store-card .store-card-photo img');
@@ -27,6 +36,10 @@ const assert = require('node:assert/strict');
       else assert.equal(await page.evaluate(() => window.__cartFlightSeen),false);
       await page.locator('.francisco-cart-flight').waitFor({state:'detached'});
       await page.locator('.francisco-flight-destination').waitFor({state:'detached'});
+      await card.locator('.store-card-photo').click();
+      await page.getByRole('dialog').waitFor();
+      await page.getByRole('button',{name:'Fechar detalhes do produto'}).click();
+      await page.locator('.francisco-detail-flight').waitFor({state:'detached'});
       await page.close();
       console.log('Movimento:', viewport.width, reducedMotion, 'OK');
     }
