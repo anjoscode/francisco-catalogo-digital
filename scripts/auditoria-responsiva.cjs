@@ -2,7 +2,7 @@ const { chromium, firefox, webkit } = require('playwright');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const url = process.env.AUDIT_URL || 'http://127.0.0.1:4173/';
-const sizes = [[320,640],[360,800],[390,844],[768,1024],[1024,768],[1366,768],[1920,1080]];
+const sizes = [[320,640],[360,800],[390,844],[414,896],[768,1024],[1024,768],[1366,768],[1920,1080]];
 const engines = Object.entries({ chromium, firefox, webkit }).filter(([name]) => !process.env.AUDIT_BROWSER || process.env.AUDIT_BROWSER === name);
 assert.ok(engines.length, 'Navegador de auditoria desconhecido');
 

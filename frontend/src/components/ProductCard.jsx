@@ -8,6 +8,7 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
   const [failedImage, setFailedImage] = useState(null);
   const { name, category_name: category, price } = product;
   const imageUrl = productMainPhoto(product);
+  const hasPhoto = Boolean(imageUrl && imageUrl !== failedImage);
   const canOrder = price != null && String(price).trim() !== '' && Number.isFinite(Number(price)) && Number(price) > 0 && Number(product.is_active ?? 1) === 1;
 
   return (
@@ -16,10 +17,10 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
       <button
         className="store-card-photo"
         type="button"
-        aria-label={`Ver detalhes de ${name}`}
+        aria-label={`Ver detalhes de ${name}${hasPhoto ? '' : ' (Foto indisponível)'}`}
         onClick={(event) => onOpenQuickView(product, event.currentTarget.querySelector("img"))}
       >
-        {imageUrl && imageUrl !== failedImage ? (
+        {hasPhoto ? (
           <img src={imageUrl} alt="" loading="lazy" decoding="async" onError={() => setFailedImage(imageUrl)} />
         ) : (
           <span>Foto indisponível</span>

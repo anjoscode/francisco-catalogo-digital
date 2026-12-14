@@ -26,8 +26,9 @@ function Header({
   return (
     <header className="store-header">
       <div className="store-header-inner">
-        <button className="store-brand" type="button" onClick={onNavigateHome} aria-label={`${storeName}, início`}>
+        <button className="store-brand" type="button" onClick={onNavigateHome}>
           {storefrontNavigation ? <StorefrontWordmark storeName={storeName} /> : storeName}
+          <span className="store-sr-only">, início</span>
         </button>
         <nav className="store-nav" aria-label="Navegação da loja">
           {storefrontNavigation || (
