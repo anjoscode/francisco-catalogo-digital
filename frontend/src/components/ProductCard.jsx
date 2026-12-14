@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import CatalogPhoto from './CatalogPhoto';
 import { flyProductToOrder } from '../config/storeMotion';
 import { productMainPhoto } from '../config/productMedia';
 import { formatPrice } from '../config/storeConfig';
@@ -17,11 +18,11 @@ function ProductCard({ product, onAddToCart, onOpenQuickView, editorial = false,
       <button
         className="store-card-photo"
         type="button"
-        aria-label={`Ver detalhes de ${name}${hasPhoto ? '' : ' (Foto indisponível)'}`}
+        aria-label={hasPhoto ? `Ver detalhes de ${name}` : `Foto indisponível. Ver detalhes de ${name}`}
         onClick={(event) => onOpenQuickView(product, event.currentTarget.querySelector("img"))}
       >
         {hasPhoto ? (
-          <img src={imageUrl} alt="" loading="lazy" decoding="async" onError={() => setFailedImage(imageUrl)} />
+          <CatalogPhoto src={imageUrl} onError={() => setFailedImage(imageUrl)} />
         ) : (
           <span>Foto indisponível</span>
         )}

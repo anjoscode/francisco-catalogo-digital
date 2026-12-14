@@ -11,6 +11,9 @@ const assert = require('node:assert/strict');
       await card.waitFor();
       const discovery = page.locator('.francisco-discovery');
       await discovery.waitFor({state:'attached'});
+      const shelfPhoto = page.locator('.francisco-shelf').last().locator('.store-card-photo img').first();
+      await shelfPhoto.waitFor({state:'attached'});
+      assert.equal(await shelfPhoto.getAttribute('src'),null);
       assert.equal(await discovery.getAttribute('data-reveal-state'),null);
       await discovery.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
       if (reducedMotion === 'no-preference') {
@@ -18,6 +21,9 @@ const assert = require('node:assert/strict');
       } else {
         assert.equal(await discovery.getAttribute('data-reveal-state'),null);
       }
+      await shelfPhoto.scrollIntoViewIfNeeded();
+      await shelfPhoto.and(page.locator('img[src]')).waitFor({state:'attached'});
+      await shelfPhoto.evaluate(image => image.decode());
       await card.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => {
         const img = document.querySelector('.store-card .store-card-photo img');

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import CategoryFilter from './CategoryFilter';
+import CatalogPhoto from './CatalogPhoto';
 import { useScrollReveal } from '../config/scrollReveal';
 import HeroSection from './HeroSection';
 import ProductCard from './ProductCard';
@@ -95,7 +96,7 @@ function CategoryArtwork({ images, icon }) {
   const photo = images.find(url => !failed.includes(url));
   return (
     <span className="francisco-category-artwork" aria-hidden="true">
-      {photo ? <img key={photo} src={photo} alt="" loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, photo])} /> : <StorefrontIcon name={icon} />}
+      {photo ? <CatalogPhoto key={photo} src={photo} onError={() => setFailed(previous => [...previous, photo])} /> : <StorefrontIcon name={icon} />}
     </span>
   );
 }
@@ -203,7 +204,7 @@ function EditorialCampaign({ variant, kicker, title, description, products, acti
     </div>
     <div className="francisco-campaign-scene" data-scroll-reveal="scene" aria-hidden="true">
       {visible.map(product => <div className="francisco-campaign-product" key={product.id}>
-        <img src={productMainPhoto(product)} alt="" loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, String(product.id)])} />
+        <CatalogPhoto src={productMainPhoto(product)} onError={() => setFailed(previous => [...previous, String(product.id)])} />
       </div>)}
     </div>
   </section>;
