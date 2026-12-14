@@ -18,6 +18,11 @@ async function main() {
     assert.equal(data.status, 'ok');
     assert.equal(data.modo_banco, 'MySQL Ativo');
   });
+  await check('Checkout comercial sem cadastro de clientes', async () => {
+    const features = await (await get(api + '/features', 200)).json();
+    assert.equal(features.commercialOrders, true, 'Checkout comercial indisponível');
+    assert.equal(features.customerAccounts, false, 'Cadastro de clientes habilitado');
+  });
   await check('Catálogo público', async () => {
     const data = await (await get(api + '/products', 200)).json();
     assert.ok(Array.isArray(data) && data.length > 0, 'Catálogo vazio');

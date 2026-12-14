@@ -10,26 +10,31 @@ export function useScrollReveal(rootRef) {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const seen = new WeakSet();
     const observed = new Set();
-    const stop = element => { observer.unobserve(element); observed.delete(element); };
+    const offscreen = new WeakSet();
+    const stop = element => {
+      observer.unobserve(element);
+      observed.delete(element);
+      offscreen.delete(element);
+    };
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
         const element = entry.target;
+        if (!observed.has(element)) continue;
+        if (!entry.isIntersecting || entry.intersectionRatio === 0) {
+          offscreen.add(element);
+          continue;
+        }
+        // Conteúdo já visível na primeira medição fica estático.
+        const shouldReveal = offscreen.has(element);
         stop(element);
         seen.add(element);
-        if (!preference.matches && !element.contains(document.activeElement)) {
+        if (shouldReveal && !preference.matches && !element.contains(document.activeElement)) {
           element.dataset.revealState = 'entered';
         }
       }
     }, {threshold: .02});
     const register = element => {
       if (seen.has(element) || observed.has(element) || preference.matches) return;
-      const rect = element.getBoundingClientRect();
-      // Não anima o conteúdo que já está na tela ao carregar, incluindo o LCP.
-      if (rect.top < window.innerHeight && rect.bottom > 0 && rect.left < window.innerWidth && rect.right > 0) {
-        seen.add(element);
-        return;
-      }
       observed.add(element);
       observer.observe(element);
     };
@@ -57,6 +62,7 @@ export function useScrollReveal(rootRef) {
     const motionChange = () => {
       if (preference.matches) {
         observer.disconnect();
+        observed.forEach(element => offscreen.delete(element));
         observed.clear();
         root.querySelectorAll('[data-reveal-state]').forEach(el => el.removeAttribute('data-reveal-state'));
       } else scan();

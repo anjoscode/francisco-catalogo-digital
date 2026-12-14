@@ -250,7 +250,8 @@ function App() {
   const [hasOpenedOrder, setHasOpenedOrder] = useState(false);
   const openOrder = () => { setHasOpenedOrder(true); setIsOrderDrawerOpen(true); };
   const [isAssistantOpen, setIsAssistantOpen]     = useState(false);
-  const [quickViewProduct, setQuickViewProduct]   = useState(null);
+  const [quickView, setQuickView] = useState(null);
+  const quickViewProduct = quickView?.product;
 
   // ── Configurações da Loja ──────────────────────────────────────────────
   const [storeSettings, setStoreSettings]         = useState({
@@ -265,13 +266,12 @@ function App() {
   );
 
   const catalogSectionRef = useRef(null);
-  const productMotionOrigin = useRef(null);
   const openProductDetails = (product, image) => {
     const rect = image?.complete && image.naturalWidth && image.getBoundingClientRect();
-    productMotionOrigin.current = rect && rect.width && rect.height && rect.bottom > 0 && rect.top < window.innerHeight
+    const motionOrigin = rect && rect.width && rect.height && rect.bottom > 0 && rect.top < window.innerHeight
       ? { id: product.id, src: image.currentSrc || image.src, left: rect.left, top: rect.top, width: rect.width, height: rect.height, time: performance.now() }
       : null;
-    setQuickViewProduct(product);
+    setQuickView({ product, motionOrigin });
   };
 
   /* ── Requisições à API ────────────────────────────────────────────────── */
@@ -674,17 +674,17 @@ function App() {
         {quickViewProduct && <Suspense fallback={<p role="status" className="store-loading-message">Carregando detalhes…</p>}><ProductQuickView
           key={quickViewProduct?.id || 'none'}
           product={quickViewProduct}
-          motionOrigin={productMotionOrigin.current}
+          motionOrigin={quickView.motionOrigin}
           remainingQuantity={Math.max(0, 100 - totalCartCount)}
           apiBase={API_BASE_URL}
           token={authToken}
           currentUser={currentUser}
           customerAccountsEnabled={customerAccountsEnabled}
-          onLogin={() => { if (customerAccountsEnabled) { setQuickViewProduct(null); setIsAuthModalOpen(true); } }}
+          onLogin={() => { if (customerAccountsEnabled) { setQuickView(null); setIsAuthModalOpen(true); } }}
           isFavorite={favoriteIds.includes(String(quickViewProduct?.id))}
           onToggleFavorite={toggleFavorite}
           isOpen={!!quickViewProduct}
-          onClose={() => setQuickViewProduct(null)}
+          onClose={() => setQuickView(null)}
           onAddToCart={handleAddToCart}
         /></Suspense>}
 
