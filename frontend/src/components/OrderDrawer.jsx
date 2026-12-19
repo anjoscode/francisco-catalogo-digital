@@ -6,11 +6,11 @@ import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
 import './OrderDrawer.css';
 
 const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria';
-const DELIVERY_NOTICE = 'Disponibilidade, valor e prazo da entrega serão combinados com o revendedor pelo WhatsApp.';
+const DELIVERY_NOTICE = 'Frete e prazo a combinar pelo WhatsApp.';
 const REQUEST_STORAGE = 'francisco_order_request';
 const fulfillmentOptions = [
   { value: 'pickup', icon: 'pin', title: 'Retirada no local' },
-  { value: 'delivery', icon: 'truck', title: 'Entrega por transporte' },
+  { value: 'delivery', icon: 'truck', title: 'Entrega via correio', description: DELIVERY_NOTICE },
 ];
 const addressFields = [
   { name: 'postal_code', label: 'CEP', autoComplete: 'postal-code', maxLength: 9 },
@@ -457,7 +457,7 @@ function OrderDrawer({
                 <h3 className="order-section-title" id="order-summary-title"><StorefrontIcon name="tag" /> Resumo do pedido</h3>
                 <dl>
                   <div><dt>Subtotal</dt><dd>{totalLabel}</dd></div>
-                  <div><dt>Taxa de entrega</dt><dd>{delivery ? 'A combinar' : 'Sem cobrança'}</dd></div>
+                  <div><dt>Frete</dt><dd>{delivery ? 'A combinar' : 'Sem cobrança'}</dd></div>
                   <div><dt>{delivery ? 'Total dos produtos' : 'Total do pedido'}</dt><dd>{totalLabel}</dd></div>
                 </dl>
                 {delivery && <p>O valor final será confirmado pelo revendedor.</p>}
@@ -474,18 +474,22 @@ function OrderDrawer({
                 </OrderField>
                 <fieldset className="order-payments">
                   <legend><StorefrontIcon name="pin" /> Forma de recebimento</legend>
-                  {fulfillmentOptions.map(({ value, icon, title }) => (
+                  {fulfillmentOptions.map(({ value, icon, title, description }) => (
                     <label className={'order-payment' + (method === value ? ' is-selected' : '')} key={value}>
                       <input type="radio" name="fulfillment" value={value} checked={method === value} disabled={isSubmitting}
+                        aria-labelledby={`order-fulfillment-${value}`}
+                        aria-describedby={description ? `order-fulfillment-${value}-description` : undefined}
                         onChange={() => setMethod(value)} />
                       <StorefrontIcon name={icon} />
-                      <strong>{title}</strong>
+                      <span>
+                        <strong id={`order-fulfillment-${value}`}>{title}</strong>
+                        {description && <small id={`order-fulfillment-${value}-description`}>{description}</small>}
+                      </span>
                     </label>
                   ))}
                 </fieldset>
                 {delivery ? (
                   <section className="order-delivery" aria-label="Endereço de entrega">
-                    <p>{DELIVERY_NOTICE}</p>
                     {addressFields.map(({ name, label, autoComplete, maxLength, optional }) => (
                       <OrderField key={name} id={'drawer-' + name} label={label} icon="pin" error={errors[name]} optional={optional}>
                         <input id={'drawer-' + name} name={name} autoComplete={autoComplete} maxLength={maxLength}

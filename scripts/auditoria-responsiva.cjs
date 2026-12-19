@@ -18,7 +18,7 @@ async function verifyDelivery(page, name) {
   await page.getByRole('button', { name: 'Voltar ao catálogo', exact: true }).click();
   await openCheckout(page);
   await page.locator('#drawer-name').fill('Cliente fictício de entrega');
-  await page.getByRole('radio', { name: 'Entrega em domicílio' }).check();
+  await page.getByRole('radio', { name: 'Entrega via correio' }).check();
   if (name === 'chromium') {
     await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
     const results = await page.evaluate(() => window.axe.run('.order-drawer', {
@@ -45,7 +45,7 @@ async function verifyDelivery(page, name) {
   await page.locator('#drawer-number').fill('5');
   await page.getByRole('radio', { name: 'Retirada no local' }).check();
   assert.equal(await page.locator('#drawer-postal_code').count(), 0);
-  await page.getByRole('radio', { name: 'Entrega em domicílio' }).check();
+  await page.getByRole('radio', { name: 'Entrega via correio' }).check();
   assert.equal(await page.locator('#drawer-number').inputValue(), '5');
   await page.locator('#drawer-card').check();
 
@@ -68,7 +68,8 @@ async function verifyDelivery(page, name) {
   const message = new URL(link).searchParams.get('text');
   assert.match(message, /Rua Fictícia, 5/);
   assert.match(message, /Cartão/);
-  assert.match(message, /Taxa de entrega: a combinar/);
+  assert.match(message, /Entrega via correio/);
+  assert.match(message, /Frete e prazo a combinar pelo WhatsApp/);
   assert.equal(writes, 1);
   assert.ok([200,201].includes(recordedStatus), 'Registro ou repetição idempotente esperados');
   assert.ok(Number.isSafeInteger(recorded?.order_id));

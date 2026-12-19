@@ -15,7 +15,7 @@ const orderLabels = {
   pronto_retirada: 'Pronto para retirada', retirado: 'Retirado',
   saiu_entrega: 'Saiu para entrega', entregue: 'Entregue', cancelado: 'Cancelado',
 };
-const fulfillmentLabels = { pickup: 'Retirada no local', delivery: 'Entrega em domicílio', legacy: 'Modalidade não registrada' };
+const fulfillmentLabels = { pickup: 'Retirada no local', delivery: 'Entrega', legacy: 'Modalidade não registrada' };
 const paymentLabels = { pix: 'PIX', card: 'Cartão', cash: 'Dinheiro' };
 const labelsForOrder = (method) => {
   if (method === 'pickup') return { ...orderLabels, saiu_entrega: undefined, entregue: undefined };

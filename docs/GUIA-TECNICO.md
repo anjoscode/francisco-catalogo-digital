@@ -100,7 +100,7 @@ Frontend React e backend Express publicados separadamente na Vercel, com persist
 - Alteração de quantidades.
 - Cálculo dos valores do pedido.
 - Persistência do carrinho no navegador.
-- Checkout sem cadastro, com retirada na portaria ou entrega em domicílio.
+- Checkout sem cadastro, com retirada na portaria ou entrega via correio.
 - Consulta opcional de CEP por ViaCEP e preenchimento manual do endereço.
 - Recuperação de pedidos com a mesma chave de envio após falha de conexão.
 - Preparação de pedidos para envio pelo WhatsApp.
@@ -108,7 +108,7 @@ Frontend React e backend Express publicados separadamente na Vercel, com persist
 Ao finalizar, a API valida os produtos ativos, as quantidades e os preços no banco. O cliente vê o número do pedido registrado e abre o WhatsApp do Revendedor por uma ação explícita. O próprio cliente envia a mensagem.
 
 - **Retirada no local** é a opção inicial. A retirada ocorre na portaria do Condomínio Ipês, Av. Papa João Paulo, 5444, Vila Aeroporto. Nenhum endereço residencial é solicitado. Confirme o horário pelo WhatsApp.
-- **Entrega em domicílio** exige CEP, rua ou avenida, número, bairro, cidade e UF. Complemento e referência são opcionais. A busca de CEP apenas sugere campos e o endereço pode ser preenchido ou corrigido manualmente. Disponibilidade, valor e prazo são combinados pelo WhatsApp. O total exibido representa os produtos.
+- **Entrega via correio** exige CEP, rua ou avenida, número, bairro, cidade e UF. Complemento e referência são opcionais. A busca de CEP apenas sugere campos e o endereço pode ser preenchido ou corrigido manualmente. Frete e prazo são combinados pelo WhatsApp. O total exibido representa os produtos.
 - **Pagamento** pode ser PIX, cartão ou dinheiro. Em dinheiro, indique se precisa de troco e para quanto. As condições da entrega são confirmadas com o revendedor.
 - **Recuperação** mantém a chave da tentativa na sessão do navegador. Se a conexão falhar, use **Consultar se o pedido foi registrado**. A API responde com o mesmo pedido se já tiver sido gravado. Evite divulgar a chave, que permite recuperar os dados da tentativa.
 

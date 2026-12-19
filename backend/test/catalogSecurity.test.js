@@ -131,7 +131,8 @@ test('valida campos da entrega e prepara endereço e total a combinar', async ()
   assert.equal(db.mockData.orders[0].address_details.state, 'SP');
   const message = new URL(response.body.whatsapp_url).searchParams.get('text');
   assert.match(message, /Rua Fictícia, 10.*Bloco A.*CEP 12345-678.*Praça de teste/);
-  assert.match(message, /Taxa de entrega: a combinar/);
+  assert.match(message, /Entrega via correio/);
+  assert.match(message, /Frete e prazo a combinar pelo WhatsApp/);
   assert.match(message, /Troco: R\$ 120/);
   assert.doesNotMatch(message, /portaria|sem cobrança/);
 });
