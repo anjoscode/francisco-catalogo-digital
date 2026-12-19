@@ -4,7 +4,7 @@ const { createHash } = require('node:crypto');
 const db = require('../config/database');
 
 const PICKUP_ADDRESS = 'Av. Papa João Paulo, 5444, Vila Aeroporto, Condomínio Ipês — retirada na portaria';
-const DELIVERY_NOTICE = 'Disponibilidade, valor e prazo da entrega serão combinados com o revendedor pelo WhatsApp.';
+const DELIVERY_NOTICE = 'Frete e prazo a combinar pelo WhatsApp.';
 const ADDRESS_LIMITS = { street: 160, number: 20, district: 100, city: 100, state: 2, complement: 120, reference: 160 };
 const BRAZIL_STATES = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const REQUEST_KEY = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -313,7 +313,7 @@ function formatWhatsAppLink(
   if (clientPhone && clientPhone !== 'Direto no WhatsApp') {
     texto += `📱 *Telefone:* ${clientPhone}\n`;
   }
-  texto += `📍 *Recebimento:* ${delivery ? 'Entrega em domicílio' : 'Retirada no local'}\n`;
+  texto += `📍 *Recebimento:* ${delivery ? 'Entrega via correio' : 'Retirada no local'}\n`;
   texto += `*${delivery ? 'Endereço de entrega' : 'Local de retirada'}:* ${address}\n`;
   texto += `💳 *Forma de Pagamento:* ${paymentText}\n`;
   if (notes) {
@@ -332,7 +332,7 @@ function formatWhatsAppLink(
   const subtotal = total.toFixed(2).replace('.', ',');
   texto += `\n💰 *Subtotal dos produtos: R$ ${subtotal}*\n`;
   texto += delivery
-    ? `Taxa de entrega: a combinar\nTotal dos produtos: R$ ${subtotal}\nO valor final será confirmado pelo revendedor.\n${DELIVERY_NOTICE}`
+    ? `Total dos produtos: R$ ${subtotal}\nO valor final será confirmado pelo revendedor.\n${DELIVERY_NOTICE}`
     : `Entrega: sem cobrança\n*Total do pedido: R$ ${subtotal}*\nConfirme o horário de retirada pelo WhatsApp.`;
 
   return `https://wa.me/${phoneClean}?text=${encodeURIComponent(Buffer.from(texto, 'utf8').toString('utf8'))}`;

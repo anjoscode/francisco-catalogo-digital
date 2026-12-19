@@ -45,7 +45,7 @@ function PrivacyPage({ route, whatsappNumber, theme, onToggleTheme }) {
       <h2>Produtos e pedidos</h2>
       <p>Consulte os detalhes e preços apresentados. O registro do pedido e a abertura do WhatsApp não confirmam o pagamento, a disponibilidade física nem a entrega. O cliente pode revisar seus itens antes do envio e deve confirmar as condições com o revendedor. Não há necessidade de cadastro para preparar o pedido.</p>
       <h2>Pagamento, retirada e entrega</h2>
-      <p>A retirada ocorre no local informado pelo catálogo, com horário a confirmar. Para entrega, confirme disponibilidade, valor, prazo e modalidade pelo WhatsApp antes de concluir a compra. O total de produtos não inclui uma taxa de entrega ainda não definida. As formas de pagamento devem ser confirmadas com o revendedor; o catálogo não processa cartões ou pagamentos online.</p>
+      <p>A retirada ocorre no local informado pelo catálogo, com horário a confirmar. Na entrega via correio, confirme disponibilidade, frete e prazo pelo WhatsApp antes de concluir a compra. O total dos produtos não inclui o frete. As formas de pagamento devem ser confirmadas com o revendedor; o catálogo não processa cartões ou pagamentos online.</p>
       <h2>Atendimento e direitos do consumidor</h2>
       <p>Para dúvidas, correção do pedido, cancelamento, troca, devolução ou exercício do direito de arrependimento quando aplicável, utilize o canal de atendimento. Estes termos não restringem direitos previstos no Código de Defesa do Consumidor ou em outras normas aplicáveis.</p>
       <p>Para saber como seus dados são utilizados, consulte a <a href="/privacidade">Política de Privacidade</a>.</p>
