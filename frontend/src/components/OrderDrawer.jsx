@@ -10,7 +10,7 @@ const DELIVERY_NOTICE = 'Disponibilidade, valor e prazo da entrega serão combin
 const REQUEST_STORAGE = 'francisco_order_request';
 const fulfillmentOptions = [
   { value: 'pickup', icon: 'pin', title: 'Retirada no local' },
-  { value: 'delivery', icon: 'truck', title: 'Entrega em domicílio' },
+  { value: 'delivery', icon: 'truck', title: 'Entrega por transporte' },
 ];
 const addressFields = [
   { name: 'postal_code', label: 'CEP', autoComplete: 'postal-code', maxLength: 9 },
