@@ -44,6 +44,11 @@
       "handle": "filesystem"
     },
     {
+      "src": "/catalogo-previa/(products|categories)$",
+      "methods": ["GET", "HEAD"],
+      "dest": "https://francisco-catalogo-digital-q4g7.vercel.app/api/$1"
+    },
+    {
       "src": "/admin/?",
       "dest": "/index.html"
     },
