@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 const selector = '[data-scroll-reveal]';
 
 // Um observador para todo o catálogo. Nenhum conteúdo é ocultado à espera do JS.
-export function useScrollReveal(rootRef) {
+export function useScrollReveal(rootRef, enabled = true) {
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !('IntersectionObserver' in window)) return;
+    if (!enabled || !root || !('IntersectionObserver' in window)) return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const seen = new WeakSet();
     const observed = new Set();
@@ -77,11 +77,12 @@ export function useScrollReveal(rootRef) {
       root.removeEventListener('focusin', focus);
       preference.removeEventListener?.('change', motionChange);
     };
-  }, [rootRef]);
+  }, [rootRef, enabled]);
 }
 
 // Transição compartilhada decorativa: a abertura do diálogo nunca depende dela.
 export function animateProductDetails(origin, image) {
+  if (image?.closest('[data-motion="light"]')) return;
   if (!origin || !image || performance.now()-origin.time > 1500 ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
   const rect = image.getBoundingClientRect();

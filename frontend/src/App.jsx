@@ -88,6 +88,16 @@ function normalizeSearch(value) {
 }
 
 function App() {
+  const [lightMotion, setLightMotion] = useState(() => {
+    try { return localStorage.getItem('francisco_light_motion') === 'true'; }
+    catch { return false; }
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem('francisco_light_motion', String(lightMotion)); }
+    catch { /* mantém a preferência durante a sessão */ }
+  }, [lightMotion]);
+
   // ── Suporte a Dark / Light Mode (Tema Claro e Escuro) ───────────────────
   const [theme, setTheme] = useState(() => {
     try {
@@ -553,7 +563,7 @@ function App() {
   // ── SE ESTIVER NA ROTA DO CATÁLOGO PRINCIPAL (ÁREA DO CLIENTE) ───────────
   return (
     <ErrorBoundary>
-      <div className={`boutique-app storefront${isPreview ? ' storefront-preview' : ' francisco-home'} theme-${theme}`} data-theme={theme}>
+      <div className={`boutique-app storefront${isPreview ? ' storefront-preview' : ' francisco-home'} theme-${theme}`} data-theme={theme} data-motion={lightMotion ? 'light' : undefined}>
 
         <Header
           searchTerm={searchTerm}
@@ -616,6 +626,8 @@ function App() {
           /></Suspense>
         ) : (
           <StorefrontHome
+            lightMotion={lightMotion}
+            onToggleLightMotion={() => setLightMotion(value => !value)}
             categories={catalogCategories}
             allProducts={allProducts}
             favoriteIds={favoriteIds}
