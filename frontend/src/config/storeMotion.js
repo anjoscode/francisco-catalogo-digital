@@ -1,5 +1,18 @@
 // Efeito decorativo. O pedido e seu feedback são independentes desta animação.
 let activeFlight;
+let activeOrderPulse;
+
+function pulseOrder(target) {
+  const icon = target?.querySelector('svg');
+  if (!icon || !visibleRect(icon) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  activeOrderPulse?.cancel();
+  activeOrderPulse = icon.animate([
+    { transform: 'scale(1)' },
+    { transform: 'scale(1.24)', offset: .4 },
+    { transform: 'scale(1)' },
+  ], { duration: 340, easing: 'ease-out' });
+}
+
 function visibleRect(element) {
   if (!element || !element.getClientRects().length) return null;
   const r = element.getBoundingClientRect();
@@ -8,17 +21,18 @@ function visibleRect(element) {
   return right > left && bottom > top ? {left, top, width:right-left, height:bottom-top} : null;
 }
 export function flyProductToOrder(image, button) {
+  if (button?.closest('[data-motion="light"]')) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function') return;
   // Mesmo se a foto não estiver carregada, o clique bem-sucedido tem feedback.
   button?.animate([{transform:'scale(1)'},{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],
     {duration:320,easing:'ease-out'});
-  if (!image?.complete || !image.naturalWidth) return;
-  const source = visibleRect(image) || visibleRect(button);
-  if (!source) return;
   const targets = [...document.querySelectorAll('.mobile-catalog-nav [data-order-motion-target], header [data-order-motion-target]')];
   const target = targets.find(el => visibleRect(el));
-  let temporaryTarget;
   activeFlight?.cancel();
+  if (!image?.complete || !image.naturalWidth) { pulseOrder(target); return; }
+  const source = visibleRect(image) || visibleRect(button);
+  if (!source) { pulseOrder(target); return; }
+  let temporaryTarget;
   // No desktop, o cabeçalho sai da área visível ao rolar. Use um indicador
   // decorativo temporário, sem criar outro botão nem alterar o carrinho.
   if (!target) {
@@ -56,6 +70,9 @@ export function flyProductToOrder(image, button) {
       temporaryTarget?.remove();
       if(activeFlight===motion) activeFlight=undefined;
     };
-    motion.finished.then(cleanup,cleanup);
-  } catch {clone.remove();temporaryTarget?.remove();}
+    motion.finished.then(() => {
+      cleanup();
+      pulseOrder(target);
+    }, cleanup);
+  } catch {clone.remove();temporaryTarget?.remove();pulseOrder(target);}
 }

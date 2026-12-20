@@ -3,6 +3,7 @@ import CategoryFilter from './CategoryFilter';
 import CatalogPhoto from './CatalogPhoto';
 import { useScrollReveal } from '../config/scrollReveal';
 import HeroSection from './HeroSection';
+import { useShelfArc } from '../config/useShelfArc';
 import ProductCard from './ProductCard';
 import { productMainPhoto } from '../config/productMedia';
 import { StorefrontIcon, StorefrontMark } from './StorefrontIcon';
@@ -210,11 +211,18 @@ function EditorialCampaign({ variant, kicker, title, description, products, acti
   </section>;
 }
 
-function ProductShelf({ title, subtitle, products, onExplore, favoriteIds, onToggleFavorite, onAddToCart, onOpenQuickView }) {
+function ProductShelf({ title, subtitle, products, onExplore, favoriteIds, onToggleFavorite, onAddToCart, onOpenQuickView, lightMotion }) {
   const track = useRef(null);
+  useShelfArc(track, products, !lightMotion);
   const move = direction => {
     const element = track.current;
-    if (element) element.scrollBy({ left: direction * element.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const first = element?.firstElementChild;
+    const next = first?.nextElementSibling;
+    if (!next) return;
+    element.scrollBy({
+      left: direction * (next.offsetLeft - first.offsetLeft),
+      behavior: lightMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
   };
   if (!products.length) return null;
   return (
@@ -224,11 +232,13 @@ function ProductShelf({ title, subtitle, products, onExplore, favoriteIds, onTog
         <button className="francisco-text-action" type="button" onClick={onExplore}>Ver coleção →</button>
       </div>
       <div className="francisco-shelf-controls">
-        <button type="button" aria-label={`Produtos anteriores: ${title}`} onClick={() => move(-1)}>‹</button>
-        <button type="button" aria-label={`Próximos produtos: ${title}`} onClick={() => move(1)}>›</button>
+        <button type="button" disabled={products.length < 2} aria-label={`Produtos anteriores: ${title}`} onClick={() => move(-1)}>‹</button>
+        <button type="button" disabled={products.length < 2} aria-label={`Próximos produtos: ${title}`} onClick={() => move(1)}>›</button>
       </div>
-      <div className="francisco-shelf-track" ref={track} tabIndex={0} aria-label={`Vitrine: ${title}`}>
-        {products.slice(0, 12).map(product => <ProductCard editorial key={product.id} product={product} isFavorite={favoriteIds.includes(String(product.id))} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />)}
+      <div className="francisco-shelf-track francisco-shelf-arc" ref={track} tabIndex={0} aria-label={`Vitrine: ${title}`}>
+        {products.slice(0, 12).map(product => <div className="francisco-shelf-slot" key={product.id}>
+          <ProductCard editorial product={product} isFavorite={favoriteIds.includes(String(product.id))} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
+        </div>)}
       </div>
     </section>
   );
@@ -238,9 +248,9 @@ function StorefrontHome({
   categories, allProducts, products, selectedFilterKey, onSelectFilterKey, onCategory,
   showFullCatalog, onExplore, onShowHighlights, onHome, catalogSectionRef, isLoading, error,
   onRetry, onResetFilters, onAddToCart, onOpenQuickView, onOpenAssistant, onOpenAdmin,
-  storeName, whatsappHref, favoriteIds = [], onToggleFavorite, favoritesOnly = false,
+  storeName, whatsappHref, favoriteIds = [], onToggleFavorite, favoritesOnly = false, lightMotion, onToggleLightMotion,
 }) {
-  useScrollReveal(catalogSectionRef);
+  useScrollReveal(catalogSectionRef, !lightMotion);
   const [volume, setVolume] = useState('');
   const [family, setFamily] = useState('');
   const [aroma, setAroma] = useState('');
@@ -343,7 +353,7 @@ function StorefrontHome({
 
   return (
     <>
-      {showingHighlights && <HeroSection onExploreClick={onExplore} onOpenAssistant={onOpenAssistant} />}
+      {showingHighlights && <HeroSection onExploreClick={onExplore} onOpenAssistant={onOpenAssistant} lightMotion={lightMotion} onToggleLightMotion={onToggleLightMotion} />}
       <main className="francisco-catalog francisco-shell" ref={catalogSectionRef} tabIndex={-1} aria-labelledby="store-catalog-title">
         {showingHighlights && !sortedCategories.length && isLoading && (
           <div className="francisco-category-tiles" aria-hidden="true">
@@ -491,10 +501,12 @@ function StorefrontHome({
             </section>
             <EditorialCampaign variant="perfumery" kicker="Coleção de 100 ml" title="Fragrâncias que deixam sua assinatura." description="Descubra a perfumaria Bortoletto e encontre a fragrância que expressa sua personalidade." products={campaignProducts(true)} action="Explorar perfumes de 100 ml" onExplore={() => { clearLocalFilters(); setVolume('100'); onExplore(); }} />
             <ProductShelf title="Descubra novas fragrâncias" subtitle="Uma seleção de perfumes femininos e masculinos."
+              lightMotion={lightMotion}
               products={shelfSelection(true)} onExplore={openEditorialCatalog}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
             <EditorialCampaign variant="wellness" kicker="Cuidado no cotidiano" title="Seu momento de bem-estar." description="Conheça os produtos de cuidados pessoais e bem-estar disponíveis no nosso catálogo." products={campaignProducts(false)} action="Explorar cuidados pessoais" onExplore={() => { const category = sortedCategories.find(item => item.slug === 'cuidados-pessoais'); if (category) openEditorialCategory(category.id); else openEditorialCatalog(); }} />
             <ProductShelf title="Bem-estar e cuidados pessoais" subtitle="Produtos para diferentes momentos do seu dia."
+              lightMotion={lightMotion}
               products={shelfSelection(false)} onExplore={openEditorialCatalog}
               favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} onOpenQuickView={onOpenQuickView} />
             <section className="francisco-discovery" data-scroll-reveal="editorial">
