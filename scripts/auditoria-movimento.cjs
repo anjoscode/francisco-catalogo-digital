@@ -48,36 +48,23 @@ const assert = require('node:assert/strict');
       await page.locator('.francisco-detail-flight').waitFor({state:'detached'});
       const art = page.locator('.francisco-rouge-art');
       const still = page.locator('.francisco-rouge-still');
-      const object = page.locator('.francisco-rouge-object');
       const track = page.locator('.francisco-shelf-arc').first();
+      assert.ok(await track.evaluate(el => el.scrollHeight <= el.clientHeight + 1));
+      assert.ok(await track.locator('.store-card').first().evaluate(el=>!getComputedStyle(el).transform.startsWith('matrix3d(')));
       if (reducedMotion === 'no-preference') {
         await art.evaluate(figure => {
-          const rail = figure.parentElement;
-          const distance = rail.offsetHeight - figure.offsetHeight;
-          window.scrollTo({top:window.scrollY + rail.getBoundingClientRect().top - 24 + distance * .52,behavior:'instant'});
+          window.scrollTo({top:window.scrollY + figure.getBoundingClientRect().top - 40,behavior:'instant'});
         });
-        await page.waitForFunction(() => Number(document.querySelector('.francisco-rouge-art').style.getPropertyValue('--rouge-open')) > .85);
+        await page.waitForFunction(() => parseFloat(document.querySelector('.francisco-rouge-art').style.getPropertyValue('--rouge-scale')) > 1.025);
         const next = page.getByRole('button',{name:'Próximos produtos: Descubra novas fragrâncias'});
         await next.click();
         await track.evaluate(el => {
-          if (!el.firstElementChild.style.getPropertyValue('--arc-depth')) throw new Error('Perspectiva ausente');
+          if (!el.firstElementChild.style.getPropertyValue('--arc-tilt')) throw new Error('Perspectiva ausente');
         });
         await page.waitForFunction(() => document.querySelector('.francisco-shelf-arc').scrollLeft > 30);
-        if (viewport.width === 390) {
-          const toggle = page.getByRole('button',{name:'Modo leve'});
-          await toggle.click();
-          await still.waitFor({state:'visible'});
-          assert.equal(await object.isVisible(),false);
-          await page.waitForFunction(() => localStorage.getItem('francisco_light_motion') === 'true');
-          await page.reload();
-          assert.equal(await toggle.getAttribute('aria-pressed'),'true');
-          assert.equal(await track.locator('.store-card').first().evaluate(el=>getComputedStyle(el).transform),'none');
-          await toggle.click();
-          await object.waitFor({state:'visible'});
-        }
       } else {
         await still.waitFor({state:'visible'});
-        assert.equal(await object.isVisible(),false);
+        assert.equal(await still.evaluate(el=>getComputedStyle(el).transform),'none');
         assert.equal(await track.locator('.store-card').first().evaluate(el=>getComputedStyle(el).transform),'none');
       }
       await page.close();

@@ -21,7 +21,6 @@ function visibleRect(element) {
   return right > left && bottom > top ? {left, top, width:right-left, height:bottom-top} : null;
 }
 export function flyProductToOrder(image, button) {
-  if (button?.closest('[data-motion="light"]')) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function') return;
   // Mesmo se a foto não estiver carregada, o clique bem-sucedido tem feedback.
   button?.animate([{transform:'scale(1)'},{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],
