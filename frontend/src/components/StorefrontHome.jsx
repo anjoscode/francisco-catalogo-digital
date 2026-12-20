@@ -305,8 +305,8 @@ function StorefrontHome({
     const usedNames = new Set(['rouge', ...highlights.map(perfumeName)]);
     const usedPhotos = new Set(highlights.map(productMainPhoto));
     const collections = categories.map(category => withStorefrontPhoto(productsByCategory.get(String(category.id)) || []));
-    const take = (candidates) => {
-      const product = candidates.find(item => !usedNames.has(perfumeName(item)) && !usedPhotos.has(productMainPhoto(item)));
+    const take = (candidates, distinctPhoto = true) => {
+      const product = candidates.find(item => !usedNames.has(perfumeName(item)) && (!distinctPhoto || !usedPhotos.has(productMainPhoto(item))));
       if (product) {
         usedNames.add(perfumeName(product));
         usedPhotos.add(productMainPhoto(product));
@@ -320,12 +320,12 @@ function StorefrontHome({
     });
     const fullSize = collections.map(collection => collection.filter(product => perfumeVolume(product) === '100'));
     const covers = collections.map((collection, index) => take([...fullSize[index], ...collection]));
-    const alternate = (groups, limit) => {
+    const alternate = (groups, limit, distinctPhoto = true) => {
       const selection = [];
       while (selection.length < limit) {
         const previousCount = selection.length;
         for (const group of groups) {
-          const product = take(group);
+          const product = take(group, distinctPhoto);
           if (product) selection.push(product);
           if (selection.length === limit) break;
         }
@@ -333,11 +333,15 @@ function StorefrontHome({
       }
       return selection;
     };
+    const campaign = alternate(fullSize, 3);
+    const shelf = alternate(collections, 12);
+    // Em catálogos pequenos, uma foto compartilhada ainda pode representar perfumes diferentes.
+    if (shelf.length < 2) shelf.push(...alternate(collections, 12 - shelf.length, false));
     return {
       thumbnails: new Map(categories.map((category, index) => [category.id, thumbnails[index]])),
       covers: new Map(categories.map((category, index) => [category.id, covers[index]])),
-      campaign: alternate(fullSize, 3),
-      shelf: alternate(collections, 12),
+      campaign,
+      shelf,
     };
   }, [showingHighlights, sortedCategories, productsByCategory, highlights]);
   const shelfSelection = () => {
